@@ -8,7 +8,6 @@ import androidx.compose.material3.ListItem
 import androidx.compose.material3.ListItemDefaults
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.Stable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.style.TextDecoration
@@ -16,7 +15,6 @@ import androidx.compose.ui.tooling.preview.Preview
 import com.example.shoppinglist.R
 import com.example.shoppinglist.ui.theme.SLTheme
 
-@Stable
 @Composable
 fun SLButton.CheckboxListItem(
     modifier: Modifier = Modifier,

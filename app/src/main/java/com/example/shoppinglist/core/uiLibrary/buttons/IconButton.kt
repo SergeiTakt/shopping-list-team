@@ -9,7 +9,6 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.IconButtonDefaults
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.Stable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.painterResource
@@ -18,9 +17,8 @@ import androidx.compose.ui.unit.dp
 import com.example.shoppinglist.R
 import com.example.shoppinglist.ui.theme.SLTheme
 
-@Stable
 @Composable
-fun SLButton.IconButton(
+fun SLButton.ToolbarIconButton(
     modifier: Modifier = Modifier,
     @DrawableRes iconRes: Int,
     contentDescription: String? = null,
@@ -50,15 +48,15 @@ private fun PreviewIconButtonLight() {
             horizontalArrangement = Arrangement.Center,
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            SLButton.IconButton(
+            SLButton.ToolbarIconButton(
                 iconRes = R.drawable.ic_search_24,
                 onClick = {}
             )
-            SLButton.IconButton(
+            SLButton.ToolbarIconButton(
                 iconRes = R.drawable.ic_delete_24,
                 onClick = {}
             )
-            SLButton.IconButton(
+            SLButton.ToolbarIconButton(
                 iconRes = R.drawable.ic_theme_24,
                 onClick = {}
             )
@@ -75,15 +73,15 @@ private fun PreviewIconButtonDark() {
             horizontalArrangement = Arrangement.Center,
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            SLButton.IconButton(
+            SLButton.ToolbarIconButton(
                 iconRes = R.drawable.ic_search_24,
                 onClick = {}
             )
-            SLButton.IconButton(
+            SLButton.ToolbarIconButton(
                 iconRes = R.drawable.ic_delete_24,
                 onClick = {}
             )
-            SLButton.IconButton(
+            SLButton.ToolbarIconButton(
                 iconRes = R.drawable.ic_theme_24,
                 onClick = {}
             )
