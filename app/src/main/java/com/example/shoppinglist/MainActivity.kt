@@ -11,15 +11,19 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
-import com.example.shoppinglist.ui.theme.ShoppingListTheme
+import com.example.shoppinglist.ui.theme.SLTheme
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         setContent {
-            ShoppingListTheme {
-                Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
+            SLTheme {
+                Scaffold(
+                    modifier = Modifier
+                        .fillMaxSize(),
+                    containerColor = SLTheme.colors.surface
+                ) { innerPadding ->
                     Greeting(
                         name = "Android",
                         modifier = Modifier.padding(innerPadding)
@@ -34,14 +38,16 @@ class MainActivity : ComponentActivity() {
 fun Greeting(name: String, modifier: Modifier = Modifier) {
     Text(
         text = "Hello $name!",
-        modifier = modifier
+        style = SLTheme.typography.titleLarge,
+        color = SLTheme.colors.onSurface,
+        modifier = modifier,
     )
 }
 
 @Preview(showBackground = true)
 @Composable
 fun GreetingPreview() {
-    ShoppingListTheme {
+    SLTheme {
         Greeting("Android")
     }
 }
