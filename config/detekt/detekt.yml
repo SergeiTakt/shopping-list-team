@@ -130,12 +130,14 @@ complexity:
   LongMethod:
     active: true
     threshold: 50
+    ignoreAnnotated: ['Composable', 'Preview']
   LongParameterList:
     active: true
     functionThreshold: 6
     constructorThreshold: 7
     ignoreDefaultParameters: true
     ignoreDataClasses: true
+    ignoreAnnotated: ['Composable', 'Preview', 'Stable']
     ignoreAnnotatedParameter: []
   MethodOverloading:
     active: false
@@ -389,7 +391,7 @@ naming:
     minimumVariableNameLength: 1
   VariableNaming:
     active: true
-    variablePattern: '[a-z][A-Za-z0-9]*'
+    variablePattern: '(_)?[a-z][A-Za-z0-9]*'
     privateVariablePattern: '(_)?[a-z][A-Za-z0-9]*'
     excludeClassPattern: '$^'
 
