@@ -5,25 +5,26 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import com.example.shoppinglist.R
 import com.example.shoppinglist.ui.theme.SLTheme
 
 @Composable
 fun CreateListTextField(
-    text: String,
-    onValueChange: (String) -> Unit
+    modifier: Modifier = Modifier,
 ) {
     // Сохраняю состояние только пока нет viewModel
+    // здесь можно оставить сохранение, т.к. у нас нет логики для контроля содержимого поля ввода
     var curText by remember { mutableStateOf("") }
 
     SLTextField(
+        modifier = modifier,
         value = curText,
         placeholder = stringResource(R.string.new_list_placeholder),
         label = stringResource(R.string.new_list_label),
         onValueChange = { newText ->
             curText = newText
-            onValueChange(newText)
         },
         colorDetails = TextFieldColorDetails(
             emptyUnfocusedLabelTextColor = SLTheme.colors.onSurfaceVariant,

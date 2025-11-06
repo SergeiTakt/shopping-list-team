@@ -5,12 +5,14 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import com.example.shoppinglist.R
 import com.example.shoppinglist.ui.theme.SLTheme
 
 @Composable
 fun CountTextField(
+    modifier: Modifier = Modifier,
     text: String,
     onValueChange: (String) -> Unit
 ) {
@@ -18,6 +20,7 @@ fun CountTextField(
     var curText by remember { mutableStateOf("") }
 
     SLTextField(
+        modifier = modifier,
         value = curText,
         placeholder = stringResource(R.string.count_placeholder),
         label = stringResource(R.string.count_label),

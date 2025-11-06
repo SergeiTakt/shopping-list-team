@@ -1,9 +1,6 @@
 package com.example.shoppinglist.core.uilibrary.dialog
 
-import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
-import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
@@ -11,9 +8,6 @@ import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
-import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
@@ -23,11 +17,10 @@ import com.example.shoppinglist.R
 import com.example.shoppinglist.ui.theme.SLTheme
 
 @Composable
-fun SLAlertDialog(
+fun SLDeleteDialog(
     onDismissRequest: () -> Unit,
     onConfirmation: () -> Unit,
     dialogTitle: String,
-    dialogText: String? = null,
     iconId: Int,
 ) {
     AlertDialog(
@@ -45,9 +38,6 @@ fun SLAlertDialog(
                 color = SLTheme.colors.onSurface,
                 textAlign = TextAlign.Center
             )
-        },
-        text = dialogText?.let {
-            { Text(it, style = SLTheme.typography.bodyLarge, color = SLTheme.colors.onSurface) }
         },
         onDismissRequest = {
             onDismissRequest()
@@ -99,39 +89,5 @@ fun DialogButton(
             text = text,
             style = SLTheme.typography.labelLarge,
         )
-    }
-}
-
-@Composable
-fun DialogExamples() {
-    val openAlertDialog = remember { mutableStateOf(false) }
-
-    Column(
-        modifier = Modifier
-            .fillMaxSize()
-            .padding(16.dp)
-    ) {
-        Button(
-            onClick = { openAlertDialog.value = true },
-            modifier = Modifier.padding(top = 32.dp)
-        ) {
-            Text(
-                text = "Открыть диалог",
-                color = Color.Black
-            )
-        }
-
-        when {
-            openAlertDialog.value -> {
-                SLAlertDialog(
-                    onDismissRequest = { openAlertDialog.value = false },
-                    onConfirmation = {
-                        openAlertDialog.value = false
-                    },
-                    dialogTitle = stringResource(R.string.dialog_delete_product_list_title, "Продукты"),
-                    iconId = R.drawable.ic_warring_24
-                )
-            }
-        }
     }
 }
