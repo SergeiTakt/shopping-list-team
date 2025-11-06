@@ -1,5 +1,10 @@
 <resources>
     <string name="app_name">Shopping List</string>
+    <string name="back">Назад</string>
+    <string name="more_option">Больше опций</string>
+    <string name="copy">Копировать</string>
+    <string name="edit">Редактировать</string>
+    <string name="delete">Удалить</string>
 
     <string name="alert_dialog_icon_description">Предупреждение</string>
     <string name="unit_text_field_icon_description">Открыть/свернуть список единиц измерения</string>

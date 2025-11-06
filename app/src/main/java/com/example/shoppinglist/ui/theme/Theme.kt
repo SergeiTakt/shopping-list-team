@@ -35,6 +35,7 @@ private val LightColorPalette = SLColors(
     errorContainer = Pink100,
     info = Green400,
     infoVariant = Blue800,
+    schemesOutlineVariant = Gray400,
     isDark = false
 )
 
@@ -60,6 +61,7 @@ private val DarkColorPalette = SLColors(
     errorContainer = Red900,
     info = Green400,
     infoVariant = Green900,
+    schemesOutlineVariant = Gray400,
     isDark = true
 )
 
