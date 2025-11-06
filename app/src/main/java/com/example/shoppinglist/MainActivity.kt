@@ -23,13 +23,14 @@ class MainActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         setContent {
-            SLTheme(darkTheme = false) {
+            SLTheme(darkTheme = true) {
                 Scaffold(
                     modifier = Modifier
                         .fillMaxSize(),
                     containerColor = SLTheme.colors.surface
                 ) { innerPadding ->
-                    DialogExamples()
+                    SLTextFields()
+                    //DialogExamples()
                     /*Greeting(
                         name = "Android",
                         modifier = Modifier.padding(innerPadding)
