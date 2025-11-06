@@ -18,7 +18,7 @@ import com.example.shoppinglist.R
 import com.example.shoppinglist.ui.theme.SLTheme
 
 @Composable
-fun SLButton.CircleIconButton(
+fun SLButton.SLCircularIconButton(
     modifier: Modifier = Modifier,
     @DrawableRes iconRes: Int,
     contentDescription: String? = null,
@@ -44,23 +44,26 @@ fun SLButton.CircleIconButton(
     }
 }
 
-
 @Preview(showBackground = true, showSystemUi = true, backgroundColor = 0xFFF1E7)
 @Composable
-private fun PreviewCircleIconButtonLight() {
+private fun PreviewSLCircularIconButtonLight() {
     SLTheme(darkTheme = false) {
         Row(
             modifier = Modifier.fillMaxSize(),
             horizontalArrangement = Arrangement.Center,
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            SLButton.CircleIconButton(
+            SLButton.SLCircularIconButton(
                 iconRes = R.drawable.ic_minus_24,
                 enabled = false,
                 onClick = {}
             )
-            SLButton.CircleIconButton(
+            SLButton.SLCircularIconButton(
                 iconRes = R.drawable.ic_add_24,
+                onClick = {}
+            )
+            SLButton.SLCircularIconButton(
+                iconRes = R.drawable.ic_directions_car_24,
                 onClick = {}
             )
         }
@@ -69,20 +72,24 @@ private fun PreviewCircleIconButtonLight() {
 
 @Preview(showBackground = true, showSystemUi = true, backgroundColor = 0x211A14)
 @Composable
-private fun PreviewCircleIconButtonDark() {
+private fun PreviewSLCircularIconButtonDark() {
     SLTheme(darkTheme = true) {
         Row(
             modifier = Modifier.fillMaxSize(),
             horizontalArrangement = Arrangement.Center,
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            SLButton.CircleIconButton(
+            SLButton.SLCircularIconButton(
                 iconRes = R.drawable.ic_minus_24,
                 enabled = false,
                 onClick = {}
             )
-            SLButton.CircleIconButton(
+            SLButton.SLCircularIconButton(
                 iconRes = R.drawable.ic_add_24,
+                onClick = {}
+            )
+            SLButton.SLCircularIconButton(
+                iconRes = R.drawable.ic_directions_car_24,
                 onClick = {}
             )
         }

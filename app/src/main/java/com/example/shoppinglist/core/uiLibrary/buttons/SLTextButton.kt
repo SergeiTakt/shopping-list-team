@@ -3,10 +3,8 @@ package com.example.shoppinglist.core.uiLibrary.buttons
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.Button
-import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -15,23 +13,19 @@ import androidx.compose.ui.unit.dp
 import com.example.shoppinglist.ui.theme.SLTheme
 
 @Composable
-fun SLButton.PrimaryButton(
+fun SLButton.SLTextButton(
     modifier: Modifier = Modifier,
     text: String,
     onClick: () -> Unit
 ) {
-    Button(
+    TextButton(
         modifier = modifier,
         onClick = onClick,
-        colors = ButtonDefaults.buttonColors(
-            containerColor = SLTheme.colors.primary,
-            contentColor = SLTheme.colors.onPrimary
-        ),
-        shape = RoundedCornerShape(100),
-        contentPadding = PaddingValues(horizontal = 24.dp, vertical = 10.dp)
+        contentPadding = PaddingValues(horizontal = 12.dp, vertical = 8.dp)
     ) {
         Text(
             text = text,
+            color = SLTheme.colors.primary,
             style = SLTheme.typography.labelLarge
         )
     }
@@ -39,14 +33,14 @@ fun SLButton.PrimaryButton(
 
 @Preview(showBackground = true, showSystemUi = true)
 @Composable
-private fun PreviewPrimaryButtonLight() {
+private fun PreviewSLTextButtonLight() {
     SLTheme(darkTheme = false) {
         Box(
             modifier = Modifier.fillMaxSize(),
             contentAlignment = Alignment.Center,
         ) {
-            SLButton.PrimaryButton(
-                text = "Удалить",
+            SLButton.SLTextButton(
+                text = "Отмена",
                 onClick = {}
             )
         }
@@ -55,14 +49,14 @@ private fun PreviewPrimaryButtonLight() {
 
 @Preview(showBackground = true, showSystemUi = true)
 @Composable
-private fun PreviewPrimaryButtonDark() {
+private fun PreviewSLTextButtonDark() {
     SLTheme(darkTheme = true) {
         Box(
             modifier = Modifier.fillMaxSize(),
             contentAlignment = Alignment.Center,
         ) {
-            SLButton.PrimaryButton(
-                text = "Удалить",
+            SLButton.SLTextButton(
+                text = "Создать",
                 onClick = {}
             )
         }

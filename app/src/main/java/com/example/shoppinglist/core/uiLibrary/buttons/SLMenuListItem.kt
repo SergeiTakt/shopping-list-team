@@ -18,7 +18,7 @@ import com.example.shoppinglist.R
 import com.example.shoppinglist.ui.theme.SLTheme
 
 @Composable
-fun SLButton.MenuListItem(
+fun SLButton.SLMenuListItem(
     modifier: Modifier = Modifier,
     title: String,
     @DrawableRes leadingIcon: Int,
@@ -57,15 +57,15 @@ fun SLButton.MenuListItem(
 
 @Preview(showBackground = true, showSystemUi = true)
 @Composable
-private fun PreviewMenuListItemLight() {
+private fun PreviewSLMenuListItemLight() {
     SLTheme(darkTheme = false) {
         Column {
-            SLButton.MenuListItem(
+            SLButton.SLMenuListItem(
                 title = "Сортировка",
                 leadingIcon = R.drawable.ic_swap_vert_24,
                 onClick = {}
             )
-            SLButton.MenuListItem(
+            SLButton.SLMenuListItem(
                 title = "Удалить все",
                 leadingIcon = R.drawable.ic_delete_24,
                 onClick = {}
@@ -76,15 +76,15 @@ private fun PreviewMenuListItemLight() {
 
 @Preview(showBackground = true, showSystemUi = true)
 @Composable
-private fun PreviewMenuListItemDark() {
+private fun PreviewSLMenuListItemDark() {
     SLTheme(darkTheme = true) {
         Column {
-            SLButton.MenuListItem(
+            SLButton.SLMenuListItem(
                 title = "Сортировка",
                 leadingIcon = R.drawable.ic_swap_vert_24,
                 onClick = {}
             )
-            SLButton.MenuListItem(
+            SLButton.SLMenuListItem(
                 title = "Удалить все",
                 leadingIcon = R.drawable.ic_delete_24,
                 onClick = {}

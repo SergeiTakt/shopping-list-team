@@ -1,53 +1,53 @@
 package com.example.shoppinglist.core.uiLibrary.buttons
 
+import androidx.annotation.DrawableRes
 import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.Button
-import androidx.compose.material3.ButtonDefaults
-import androidx.compose.material3.Text
+import androidx.compose.material3.FloatingActionButton
+import androidx.compose.material3.FloatingActionButtonDefaults
+import androidx.compose.material3.Icon
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import com.example.shoppinglist.R
 import com.example.shoppinglist.ui.theme.SLTheme
 
-
 @Composable
-fun SLButton.SecondaryButton(
+fun SLButton.SlFloatingActionButton(
     modifier: Modifier = Modifier,
-    text: String,
+    @DrawableRes iconRes: Int,
+    contentDescription: String? = null,
     onClick: () -> Unit
 ) {
-    Button(
+    FloatingActionButton(
         modifier = modifier,
-        onClick = onClick,
-        colors = ButtonDefaults.buttonColors(
-            containerColor = SLTheme.colors.secondaryContainer,
-            contentColor = SLTheme.colors.onSecondaryContainer
+        containerColor = SLTheme.colors.primaryContainer,
+        contentColor = SLTheme.colors.onPrimaryContainer,
+        elevation = FloatingActionButtonDefaults.elevation(
+            defaultElevation = 6.dp,
         ),
-        shape = RoundedCornerShape(100),
-        contentPadding = PaddingValues(horizontal = 24.dp, vertical = 10.dp)
+        onClick = onClick,
     ) {
-        Text(
-            text = text,
-            style = SLTheme.typography.labelLarge
+        Icon(
+            painter = painterResource(iconRes),
+            contentDescription = contentDescription
         )
     }
 }
 
 @Preview(showBackground = true, showSystemUi = true)
 @Composable
-private fun PreviewSecondaryButtonLight() {
+private fun PreviewSlFloatingActionButtonLight() {
     SLTheme(darkTheme = false) {
         Box(
             modifier = Modifier.fillMaxSize(),
             contentAlignment = Alignment.Center,
         ) {
-            SLButton.SecondaryButton(
-                text = "Отмена",
+            SLButton.SlFloatingActionButton(
+                iconRes = R.drawable.ic_add_24,
                 onClick = {}
             )
         }
@@ -56,14 +56,14 @@ private fun PreviewSecondaryButtonLight() {
 
 @Preview(showBackground = true, showSystemUi = true)
 @Composable
-private fun PreviewSecondaryButtonDark() {
+private fun PreviewSlFloatingActionButtonDark() {
     SLTheme(darkTheme = true) {
         Box(
             modifier = Modifier.fillMaxSize(),
             contentAlignment = Alignment.Center,
         ) {
-            SLButton.SecondaryButton(
-                text = "Отмена",
+            SLButton.SlFloatingActionButton(
+                iconRes = R.drawable.ic_add_24,
                 onClick = {}
             )
         }

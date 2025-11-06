@@ -3,6 +3,7 @@ package com.example.shoppinglist.core.uiLibrary.buttons
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.ListItem
 import androidx.compose.material3.ListItemDefaults
@@ -12,15 +13,16 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.unit.dp
 import com.example.shoppinglist.R
 import com.example.shoppinglist.ui.theme.SLTheme
 
 @Composable
-fun SLButton.CheckboxListItem(
+fun SLButton.SLCheckableListItem(
     modifier: Modifier = Modifier,
     title: String,
     subtitle: String? = null,
-    checked: Boolean,
+    checked: Boolean = false,
     onCheckedChange: (Boolean) -> Unit
 ) {
     ListItem(
@@ -53,8 +55,11 @@ fun SLButton.CheckboxListItem(
             containerColor = SLTheme.colors.surface,
             headlineColor = SLTheme.colors.onSurface,
             supportingColor = SLTheme.colors.onSurface,
-            overlineColor = SLTheme.colors.onSurfaceVariant,
         ),
+    )
+    HorizontalDivider(
+        thickness = 1.dp,
+        color = SLTheme.colors.schemesOutlineVariant
     )
 }
 
@@ -74,16 +79,16 @@ fun CircularCheckBox(
 
 @Preview(showBackground = true, showSystemUi = true)
 @Composable
-private fun PreviewCheckboxListItemLight() {
+private fun PreviewSLCheckableListItemLight() {
     SLTheme(darkTheme = false) {
         Column {
-            SLButton.CheckboxListItem(
+            SLButton.SLCheckableListItem(
                 title = "Яйца",
                 subtitle = "1 кг",
                 checked = true,
                 onCheckedChange = {}
             )
-            SLButton.CheckboxListItem(
+            SLButton.SLCheckableListItem(
                 title = "Яйца",
                 subtitle = "1 кг",
                 checked = false,
@@ -95,22 +100,21 @@ private fun PreviewCheckboxListItemLight() {
 
 @Preview(showBackground = true, showSystemUi = true)
 @Composable
-private fun PreviewCheckboxListItemDark() {
+private fun PreviewSLCheckableListItemDark() {
     SLTheme(darkTheme = true) {
         Column {
-            SLButton.CheckboxListItem(
+            SLButton.SLCheckableListItem(
                 title = "Яйца",
                 subtitle = "1 кг",
                 checked = true,
                 onCheckedChange = {}
             )
-            SLButton.CheckboxListItem(
+            SLButton.SLCheckableListItem(
                 title = "Яйца",
                 subtitle = "1 кг",
                 checked = false,
                 onCheckedChange = {}
             )
         }
-
     }
 }

@@ -18,7 +18,7 @@ import com.example.shoppinglist.R
 import com.example.shoppinglist.ui.theme.SLTheme
 
 @Composable
-fun SLButton.ToolbarIconButton(
+fun SLButton.SLIconButton(
     modifier: Modifier = Modifier,
     @DrawableRes iconRes: Int,
     contentDescription: String? = null,
@@ -41,22 +41,22 @@ fun SLButton.ToolbarIconButton(
 
 @Preview(showBackground = true, showSystemUi = true)
 @Composable
-private fun PreviewIconButtonLight() {
+private fun PreviewSLIconButtonLight() {
     SLTheme(darkTheme = false) {
         Row(
             modifier = Modifier.fillMaxSize(),
             horizontalArrangement = Arrangement.Center,
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            SLButton.ToolbarIconButton(
+            SLButton.SLIconButton(
                 iconRes = R.drawable.ic_search_24,
                 onClick = {}
             )
-            SLButton.ToolbarIconButton(
+            SLButton.SLIconButton(
                 iconRes = R.drawable.ic_delete_24,
                 onClick = {}
             )
-            SLButton.ToolbarIconButton(
+            SLButton.SLIconButton(
                 iconRes = R.drawable.ic_theme_24,
                 onClick = {}
             )
@@ -66,22 +66,22 @@ private fun PreviewIconButtonLight() {
 
 @Preview(showBackground = true, showSystemUi = true)
 @Composable
-private fun PreviewIconButtonDark() {
+private fun PreviewSLIconButtonDark() {
     SLTheme(darkTheme = true) {
         Row(
             modifier = Modifier.fillMaxSize(),
             horizontalArrangement = Arrangement.Center,
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            SLButton.ToolbarIconButton(
+            SLButton.SLIconButton(
                 iconRes = R.drawable.ic_search_24,
                 onClick = {}
             )
-            SLButton.ToolbarIconButton(
+            SLButton.SLIconButton(
                 iconRes = R.drawable.ic_delete_24,
                 onClick = {}
             )
-            SLButton.ToolbarIconButton(
+            SLButton.SLIconButton(
                 iconRes = R.drawable.ic_theme_24,
                 onClick = {}
             )

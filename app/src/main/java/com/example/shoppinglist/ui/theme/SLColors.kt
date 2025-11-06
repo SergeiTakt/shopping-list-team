@@ -38,6 +38,8 @@ class SLColors(
     info: Color,
     infoVariant: Color,
 
+    schemesOutlineVariant: Color,
+
     isDark: Boolean
 ) {
     var surface by mutableStateOf(surface)
@@ -82,6 +84,8 @@ class SLColors(
         private set
     var infoVariant by mutableStateOf(infoVariant)
         private set
+    var schemesOutlineVariant by mutableStateOf(schemesOutlineVariant)
+        private set
     var isDark by mutableStateOf(isDark)
         private set
 
@@ -107,6 +111,7 @@ class SLColors(
         errorContainer = other.errorContainer
         info = other.info
         infoVariant = other.infoVariant
+        schemesOutlineVariant = other.schemesOutlineVariant
         isDark = other.isDark
     }
 }
