@@ -30,9 +30,9 @@ fun ProductTextField(
         },
         colorDetails = TextFieldColorDetails(
             emptyUnfocusedLabelTextColor = SLTheme.colors.onSurfaceVariant,
-            notEmptyUnfocusedLabelTextColor = SLTheme.colors.primary,
+            notEmptyUnfocusedLabelTextColor = SLTheme.colors.secondary,
             emptyUnfocusedBorderColor = SLTheme.colors.outline,
-            notEmptyUnfocusedBorderColor = SLTheme.colors.primary,
+            notEmptyUnfocusedBorderColor = SLTheme.colors.secondary,
             focusedTextColor = SLTheme.colors.onSurface,
         ),
     )

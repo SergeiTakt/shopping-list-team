@@ -64,7 +64,7 @@ fun SLTextButton(
         Text(
             text = text,
             style = SLTheme.typography.labelLarge,
-            color = SLTheme.colors.primary
+            color = SLTheme.colors.secondary
         )
     }
 }

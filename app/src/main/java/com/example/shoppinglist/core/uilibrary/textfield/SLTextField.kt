@@ -67,7 +67,7 @@ fun SLTextField(
         textStyle = typography.bodyLarge,
         trailingIcon = trailingIcon,
         colors = OutlinedTextFieldDefaults.colors(
-            focusedBorderColor = colors.primary,
+            focusedBorderColor = colors.secondary,
             unfocusedBorderColor = if (value.isEmpty()) {
                 colorDetails.emptyUnfocusedBorderColor
             } else {
@@ -105,11 +105,11 @@ fun SLTextField(
         label = {
             Column(
                 modifier = Modifier.background(
-                    color = colors.surface
+                    color = if (!isFocused && value.isEmpty()) Color.Transparent else colors.surface
                 )
             ) {
                 Text(
-                    text = label,
+                    text = if (!isFocused && value.isEmpty()) placeholder else label,
                     style = typography.bodySmall
                 )
             }
@@ -117,4 +117,3 @@ fun SLTextField(
         maxLines = 2
     )
 }
-

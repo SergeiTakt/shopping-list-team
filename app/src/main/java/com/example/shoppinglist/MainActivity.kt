@@ -11,6 +11,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
 import com.example.shoppinglist.core.uilibrary.dialog.SLDialogExamples
+import com.example.shoppinglist.core.uilibrary.textfield.SLTextFieldExamples
 import com.example.shoppinglist.ui.theme.SLTheme
 
 class MainActivity : ComponentActivity() {
@@ -18,13 +19,13 @@ class MainActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         setContent {
-            SLTheme(darkTheme = true) {
+            SLTheme(darkTheme = false) {
                 Scaffold(
                     modifier = Modifier
                         .fillMaxSize(),
                     containerColor = SLTheme.colors.surface
                 ) { innerPadding ->
-                    //SLTextFields()
+                    //SLTextFieldExamples()
                     SLDialogExamples()
                     /*Greeting(
                         name = "Android",
