@@ -11,6 +11,11 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
+import com.example.shoppinglist.core.uilibrary.dialog.DialogExamples
+import com.example.shoppinglist.core.uilibrary.textfield.CreateListTextField
+import com.example.shoppinglist.core.uilibrary.textfield.ProductTextField
+import com.example.shoppinglist.core.uilibrary.textfield.SLTextFields
+import com.example.shoppinglist.core.uilibrary.textfield.UnitTextField
 import com.example.shoppinglist.ui.theme.SLTheme
 
 class MainActivity : ComponentActivity() {
@@ -18,16 +23,17 @@ class MainActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         setContent {
-            SLTheme {
+            SLTheme(darkTheme = false) {
                 Scaffold(
                     modifier = Modifier
                         .fillMaxSize(),
                     containerColor = SLTheme.colors.surface
                 ) { innerPadding ->
-                    Greeting(
+                    DialogExamples()
+                    /*Greeting(
                         name = "Android",
                         modifier = Modifier.padding(innerPadding)
-                    )
+                    )*/
                 }
             }
         }

@@ -1,3 +1,21 @@
 <resources>
     <string name="app_name">Shopping List</string>
+    <string name="alert_dialog_icon_description">Предупреждение</string>
+    <string name="unit_text_field_icon_description">открыть/свернуть список единиц измерения</string>
+
+    <string name="dialog_new_list_title">Добавление нового списка</string>
+    <string name="dialog_rename_list_text">Переименование списка</string>
+    <string name="dialog_delete_lists_title">Удалить все списки?</string>
+    <string name="dialog_delete_product_list_title">Удалить список «%1$s»?</string>
+
+    <string name="new_list_placeholder">Новый список</string>
+    <string name="new_list_label">Название списка</string>
+
+    <string name="product_placeholder">Добавить новый товар</string>
+    <string name="product_label">Товар</string>
+    <string name="count_placeholder">Количество</string>
+    <string name="count_label">Количество</string>
+    <string name="unit_placeholder">Единицы</string>
+    <string name="unit_label">Единицы</string>
+
 </resources>
