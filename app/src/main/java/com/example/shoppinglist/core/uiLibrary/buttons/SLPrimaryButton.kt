@@ -1,4 +1,4 @@
-package com.example.shoppinglist.core.uiLibrary.buttons
+package com.example.shoppinglist.core.uilibrary.buttons
 
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.PaddingValues

@@ -1,4 +1,4 @@
-package com.example.shoppinglist.core.uiLibrary.buttons
+package com.example.shoppinglist.core.uilibrary.buttons
 
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Column

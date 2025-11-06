@@ -1,4 +1,4 @@
-package com.example.shoppinglist.core.uiLibrary.buttons
+package com.example.shoppinglist.core.uilibrary.buttons
 
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.PaddingValues
@@ -25,7 +25,7 @@ fun SLButton.SLTextButton(
     ) {
         Text(
             text = text,
-            color = SLTheme.colors.primary,
+            color = SLTheme.colors.secondary,
             style = SLTheme.typography.labelLarge
         )
     }

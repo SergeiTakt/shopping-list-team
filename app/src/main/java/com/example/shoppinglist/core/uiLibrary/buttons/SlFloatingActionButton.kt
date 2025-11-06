@@ -1,4 +1,4 @@
-package com.example.shoppinglist.core.uiLibrary.buttons
+package com.example.shoppinglist.core.uilibrary.buttons
 
 import androidx.annotation.DrawableRes
 import androidx.compose.foundation.layout.Box

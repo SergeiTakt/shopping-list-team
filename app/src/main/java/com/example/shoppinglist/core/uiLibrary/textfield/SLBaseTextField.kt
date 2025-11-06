@@ -24,7 +24,7 @@ import androidx.compose.ui.unit.dp
 import com.example.shoppinglist.ui.theme.SLTheme
 
 @Composable
-fun SLTextField(
+fun SLBaseTextField(
     modifier: Modifier = Modifier,
     value: String,
     placeholder: String,

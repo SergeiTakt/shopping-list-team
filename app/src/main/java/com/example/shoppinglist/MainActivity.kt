@@ -19,7 +19,7 @@ class MainActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         setContent {
-            SLTheme(darkTheme = false) {
+            SLTheme {
                 Scaffold(
                     modifier = Modifier
                         .fillMaxSize(),

@@ -18,7 +18,7 @@ fun SLTextFieldExamples() {
             text = "Поле ввода для создание нового списка",
             modifier = Modifier.padding(vertical = 8.dp)
         )
-        CreateListTextField()
+        SLTextField.SLCreateListTextField()
 
         Spacer(modifier = Modifier.height(24.dp))
 
@@ -26,7 +26,7 @@ fun SLTextFieldExamples() {
             text = "Поле ввода для переименования старого списка",
             modifier = Modifier.padding(vertical = 8.dp)
         )
-        RenameListTextField(text = "", onValueChange = {})
+        SLTextField.SLRenameListTextField(text = "", onValueChange = {})
 
         Spacer(modifier = Modifier.height(24.dp))
 
@@ -34,7 +34,7 @@ fun SLTextFieldExamples() {
             text = "Поле ввода для создания товара",
             modifier = Modifier.padding(vertical = 8.dp)
         )
-        ProductTextField(text = "", onValueChange = {})
+        SLTextField.SLProductTextField(text = "", onValueChange = {})
 
         Spacer(modifier = Modifier.height(24.dp))
 
@@ -42,7 +42,7 @@ fun SLTextFieldExamples() {
             text = "Поле ввода для количества",
             modifier = Modifier.padding(vertical = 8.dp)
         )
-        CountTextField(text = "", onValueChange = {})
+        SLTextField.SLCountTextField(text = "", onValueChange = {})
 
         Spacer(modifier = Modifier.height(24.dp))
 
@@ -50,6 +50,6 @@ fun SLTextFieldExamples() {
             text = "Поле ввода для единиц измерения",
             modifier = Modifier.padding(vertical = 8.dp)
         )
-        UnitTextField(text = "", onValueChange = {})
+        SLTextField.SLUnitTextField(text = "", onValueChange = {})
     }
 }

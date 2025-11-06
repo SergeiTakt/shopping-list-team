@@ -11,7 +11,7 @@ import com.example.shoppinglist.R
 import com.example.shoppinglist.ui.theme.SLTheme
 
 @Composable
-fun RenameListTextField(
+fun SLTextField.SLUnitTextField(
     modifier: Modifier = Modifier,
     text: String,
     onValueChange: (String) -> Unit
@@ -19,20 +19,22 @@ fun RenameListTextField(
     // Сохраняю состояние только пока нет viewModel
     var curText by remember { mutableStateOf("") }
 
-    SLTextField(
+    SLBaseTextField(
         modifier = modifier,
         value = curText,
-        placeholder = stringResource(R.string.new_list_label),
-        label = stringResource(R.string.new_list_label),
+        placeholder = stringResource(R.string.unit_placeholder),
+        label = stringResource(R.string.unit_label),
         onValueChange = { newText ->
             curText = newText
             onValueChange(newText)
         },
         colorDetails = TextFieldColorDetails(
             emptyUnfocusedLabelTextColor = SLTheme.colors.onSurfaceVariant,
+            notEmptyUnfocusedLabelTextColor = SLTheme.colors.onSurfaceVariant,
             emptyUnfocusedBorderColor = SLTheme.colors.outline,
             focusedTextColor = SLTheme.colors.onSurface,
-            unfocusedTextColor = SLTheme.colors.onSurfaceVariant
         ),
+        // нужно добавить иконки ic_arrow_up_24/ic_arrow_down_24 и реализовать функционал выбора
+        // единиц измерения в выпадающем списке
     )
 }

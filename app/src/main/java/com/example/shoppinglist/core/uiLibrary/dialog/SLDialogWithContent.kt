@@ -3,7 +3,6 @@ package com.example.shoppinglist.core.uilibrary.dialog
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.style.TextAlign
@@ -11,7 +10,7 @@ import com.example.shoppinglist.R
 import com.example.shoppinglist.ui.theme.SLTheme
 
 @Composable
-fun SLDialog(
+fun SLDialog.SLDialogWithContent(
     onDismissRequest: () -> Unit,
     dialogTitle: String? = null,
     dialogContent: @Composable() (() -> Unit)? = null,
@@ -52,20 +51,4 @@ fun SLDialog(
     )
 }
 
-// потом убрать и взять кнопку из библиотеки Димы
-@Composable
-fun SLTextButton(
-    text: String,
-    onClick: () -> Unit
-) {
-    TextButton(
-        onClick = onClick,
-    ) {
-        Text(
-            text = text,
-            style = SLTheme.typography.labelLarge,
-            color = SLTheme.colors.secondary
-        )
-    }
-}
 

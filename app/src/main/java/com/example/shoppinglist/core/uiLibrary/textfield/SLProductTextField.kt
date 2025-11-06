@@ -11,27 +11,29 @@ import com.example.shoppinglist.R
 import com.example.shoppinglist.ui.theme.SLTheme
 
 @Composable
-fun CreateListTextField(
+fun SLTextField.SLProductTextField(
     modifier: Modifier = Modifier,
+    text: String,
+    onValueChange: (String) -> Unit
 ) {
     // Сохраняю состояние только пока нет viewModel
-    // здесь можно оставить сохранение, т.к. у нас нет логики для контроля содержимого поля ввода
     var curText by remember { mutableStateOf("") }
 
-    SLTextField(
+    SLBaseTextField(
         modifier = modifier,
         value = curText,
-        placeholder = stringResource(R.string.new_list_placeholder),
-        label = stringResource(R.string.new_list_label),
+        placeholder = stringResource(R.string.product_placeholder),
+        label = stringResource(R.string.product_label),
         onValueChange = { newText ->
             curText = newText
+            onValueChange(newText)
         },
         colorDetails = TextFieldColorDetails(
             emptyUnfocusedLabelTextColor = SLTheme.colors.onSurfaceVariant,
+            notEmptyUnfocusedLabelTextColor = SLTheme.colors.secondary,
             emptyUnfocusedBorderColor = SLTheme.colors.outline,
+            notEmptyUnfocusedBorderColor = SLTheme.colors.secondary,
             focusedTextColor = SLTheme.colors.onSurface,
-            unfocusedTextColor = SLTheme.colors.onSurfaceVariant
         ),
     )
-
 }

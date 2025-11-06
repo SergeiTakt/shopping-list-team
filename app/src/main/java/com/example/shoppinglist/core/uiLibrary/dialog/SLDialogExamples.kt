@@ -41,7 +41,7 @@ fun SLDialogExamples() {
 
         when {
             openCreateListDialog.value -> {
-                CreateListDialog(
+                SLDialog.SLCreateListDialog(
                     onDismissRequest = {
                         openCreateListDialog.value = false
                     },
@@ -65,7 +65,7 @@ fun SLDialogExamples() {
 
         when {
             openRenameListDialog.value -> {
-                RenameListDialog(
+                SLDialog.SLRenameListDialog(
                     onDismissRequest = {
                         openRenameListDialog.value = false
                     },
@@ -89,7 +89,7 @@ fun SLDialogExamples() {
 
         when {
             openDeleteDialog.value -> {
-                SLDeleteDialog(
+                SLDialog.SLDeleteDialog(
                     onDismissRequest = { openDeleteDialog.value = false },
                     onConfirmation = {
                         openDeleteDialog.value = false
