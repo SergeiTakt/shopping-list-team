@@ -57,7 +57,7 @@ private fun PreviewSLIconButtonLight() {
                 onClick = {}
             )
             SLButton.SLIconButton(
-                iconRes = R.drawable.ic_theme_24,
+                iconRes = R.drawable.ic_theme_dark_24,
                 onClick = {}
             )
         }
@@ -82,7 +82,7 @@ private fun PreviewSLIconButtonDark() {
                 onClick = {}
             )
             SLButton.SLIconButton(
-                iconRes = R.drawable.ic_theme_24,
+                iconRes = R.drawable.ic_theme_dark_24,
                 onClick = {}
             )
         }
