@@ -1,0 +1,5 @@
+package com.example.shoppinglist.feature.shoppinglist.model
+
+sealed interface ShoppingListAction {
+    data object ShowThemeChanged : ShoppingListAction
+}
