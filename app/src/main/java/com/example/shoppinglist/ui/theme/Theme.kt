@@ -22,6 +22,7 @@ private val LightColorPalette = SLColors(
     surfaceContainerHighest = Brown50,
     onSurface = Gray900,
     onSurfaceVariant = Brown800,
+    inverseOnSurface = Pink50,
     primary = Brown500,
     primaryContainer = Orange100,
     onPrimary = White,
@@ -36,6 +37,7 @@ private val LightColorPalette = SLColors(
     info = Green400,
     infoVariant = Blue800,
     schemesOutlineVariant = Gray400,
+    black = Black,
     isDark = false
 )
 
@@ -48,6 +50,7 @@ private val DarkColorPalette = SLColors(
     surfaceContainerHighest = Brown800_2,
     onSurface = Gray50,
     onSurfaceVariant = Brown100_3,
+    inverseOnSurface = Brown900_3,
     primary = Orange200,
     primaryContainer = Yellow900,
     onPrimary = Brown900_5,
@@ -62,6 +65,7 @@ private val DarkColorPalette = SLColors(
     info = Green400,
     infoVariant = Green900,
     schemesOutlineVariant = Gray400,
+    black = Black,
     isDark = true
 )
 
