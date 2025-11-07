@@ -1,26 +1,29 @@
-package com.example.shoppinglist.core.uilibrary.dialog
+package com.example.shoppinglist.core.uiLibrary.dialog
 
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
 import com.example.shoppinglist.R
-import com.example.shoppinglist.core.uilibrary.buttons.SLButton
-import com.example.shoppinglist.core.uilibrary.buttons.SLPrimaryButton
-import com.example.shoppinglist.core.uilibrary.buttons.SLSecondaryButton
+import com.example.shoppinglist.core.uiLibrary.buttons.SLButton
+import com.example.shoppinglist.core.uiLibrary.buttons.SLPrimaryButton
+import com.example.shoppinglist.core.uiLibrary.buttons.SLSecondaryButton
 import com.example.shoppinglist.ui.theme.SLTheme
 
 @Composable
 fun SLDialog.SLDeleteDialog(
-    onDismissRequest: () -> Unit,
-    onConfirmation: () -> Unit,
     dialogTitle: String,
     iconId: Int,
+    modifier: Modifier = Modifier,
+    onDismissRequest: () -> Unit,
+    onConfirmation: () -> Unit,
 ) {
     AlertDialog(
+        modifier = modifier,
         icon = {
             Icon(
                 painterResource(iconId),

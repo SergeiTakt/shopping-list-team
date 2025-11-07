@@ -1,4 +1,4 @@
-package com.example.shoppinglist.core.uilibrary.textfield
+package com.example.shoppinglist.core.uiLibrary.textField
 
 import androidx.compose.runtime.Immutable
 import androidx.compose.ui.graphics.Color

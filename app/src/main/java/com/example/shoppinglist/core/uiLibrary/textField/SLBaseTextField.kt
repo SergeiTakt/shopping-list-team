@@ -1,4 +1,4 @@
-package com.example.shoppinglist.core.uilibrary.textfield
+package com.example.shoppinglist.core.uiLibrary.textField
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Column
@@ -25,15 +25,15 @@ import com.example.shoppinglist.ui.theme.SLTheme
 
 @Composable
 fun SLBaseTextField(
-    modifier: Modifier = Modifier,
     value: String,
     placeholder: String,
     label: String,
-    onValueChange: (String) -> Unit,
     // Цвет рамки и текста label, в зависимости от того в фокусе/нет, пустое/нет поле ввода
     colorDetails: TextFieldColorDetails,
+    modifier: Modifier = Modifier,
     focusManager: FocusManager = LocalFocusManager.current,
     onlyNumbers: Boolean = false,
+    onValueChange: (String) -> Unit,
     trailingIcon: @Composable() (() -> Unit)? = null,
 ) {
     var isFocused by remember { mutableStateOf(false) }

@@ -1,4 +1,4 @@
-package com.example.shoppinglist.core.uilibrary.buttons
+package com.example.shoppinglist.core.uiLibrary.buttons
 
 import androidx.annotation.DrawableRes
 import androidx.compose.animation.AnimatedVisibility
@@ -49,8 +49,8 @@ import com.example.shoppinglist.ui.theme.SLTheme
 
 @Composable
 fun SLButton.SLSortSelector(
-    modifier: Modifier = Modifier,
     current: SortOption,
+    modifier: Modifier = Modifier,
     onChange: (SortOption) -> Unit
 ) {
     var expanded by remember { mutableStateOf(false) }

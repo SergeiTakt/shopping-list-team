@@ -1,4 +1,4 @@
-package com.example.shoppinglist.core.uilibrary.buttons
+package com.example.shoppinglist.core.uiLibrary.buttons
 
 import androidx.annotation.DrawableRes
 import androidx.compose.foundation.clickable
@@ -19,9 +19,9 @@ import com.example.shoppinglist.ui.theme.SLTheme
 
 @Composable
 fun SLButton.SLMenuListItem(
-    modifier: Modifier = Modifier,
     title: String,
     @DrawableRes leadingIcon: Int,
+    modifier: Modifier = Modifier,
     leadingContentDescription: String? = null,
     onClick: () -> Unit
 ) {

@@ -1,4 +1,4 @@
-package com.example.shoppinglist.core.uilibrary.dialog
+package com.example.shoppinglist.core.uiLibrary.dialog
 
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
@@ -9,18 +9,20 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.example.shoppinglist.R
-import com.example.shoppinglist.core.uilibrary.buttons.SLButton
-import com.example.shoppinglist.core.uilibrary.buttons.SLTextButton
-import com.example.shoppinglist.core.uilibrary.textfield.SLCreateListTextField
-import com.example.shoppinglist.core.uilibrary.textfield.SLTextField
+import com.example.shoppinglist.core.uiLibrary.buttons.SLButton
+import com.example.shoppinglist.core.uiLibrary.buttons.SLTextButton
+import com.example.shoppinglist.core.uiLibrary.textField.SLCreateListTextField
+import com.example.shoppinglist.core.uiLibrary.textField.SLTextField
 import com.example.shoppinglist.ui.theme.SLTheme
 
 @Composable
 fun SLDialog.SLRenameListDialog(
+    modifier: Modifier = Modifier,
     onDismissRequest: () -> Unit,
     onConfirmation: () -> Unit
 ) {
     SLDialog.SLDialogWithContent(
+        modifier = modifier,
         onDismissRequest = onDismissRequest,
         dialogContent = {
             Column {

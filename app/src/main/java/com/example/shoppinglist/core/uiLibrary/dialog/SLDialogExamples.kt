@@ -1,4 +1,4 @@
-package com.example.shoppinglist.core.uilibrary.dialog
+package com.example.shoppinglist.core.uiLibrary.dialog
 
 import android.widget.Toast
 import androidx.compose.foundation.layout.Column

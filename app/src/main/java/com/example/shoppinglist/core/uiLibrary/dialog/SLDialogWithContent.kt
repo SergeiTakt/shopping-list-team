@@ -1,9 +1,10 @@
-package com.example.shoppinglist.core.uilibrary.dialog
+package com.example.shoppinglist.core.uiLibrary.dialog
 
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.style.TextAlign
 import com.example.shoppinglist.R
@@ -11,14 +12,16 @@ import com.example.shoppinglist.ui.theme.SLTheme
 
 @Composable
 fun SLDialog.SLDialogWithContent(
+    modifier: Modifier = Modifier,
     onDismissRequest: () -> Unit,
     dialogTitle: String? = null,
-    dialogContent: @Composable() (() -> Unit)? = null,
     iconId: Int? = null,
+    dialogContent: @Composable() (() -> Unit)? = null,
     dismissButton: @Composable () -> Unit,
     confirmButton: @Composable () -> Unit,
 ) {
     AlertDialog(
+        modifier = modifier,
         icon = if (iconId != null) {
             {
                 Icon(

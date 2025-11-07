@@ -1,3 +1,3 @@
-package com.example.shoppinglist.core.uilibrary.buttons
+package com.example.shoppinglist.core.uiLibrary.buttons
 
 object SLButton

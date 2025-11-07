@@ -1,4 +1,4 @@
-package com.example.shoppinglist.core.uilibrary.buttons
+package com.example.shoppinglist.core.uiLibrary.buttons
 
 import androidx.annotation.DrawableRes
 import androidx.compose.foundation.layout.Arrangement
@@ -19,8 +19,8 @@ import com.example.shoppinglist.ui.theme.SLTheme
 
 @Composable
 fun SLButton.SLIconButton(
-    modifier: Modifier = Modifier,
     @DrawableRes iconRes: Int,
+    modifier: Modifier = Modifier,
     contentDescription: String? = null,
     onClick: () -> Unit
 ) {

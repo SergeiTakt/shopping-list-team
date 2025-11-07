@@ -1,4 +1,4 @@
-package com.example.shoppinglist.core.uilibrary.buttons
+package com.example.shoppinglist.core.uiLibrary.buttons
 
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.PaddingValues
@@ -16,8 +16,8 @@ import com.example.shoppinglist.ui.theme.SLTheme
 
 @Composable
 fun SLButton.SLPrimaryButton(
-    modifier: Modifier = Modifier,
     text: String,
+    modifier: Modifier = Modifier,
     onClick: () -> Unit
 ) {
     Button(

@@ -1,4 +1,4 @@
-package com.example.shoppinglist.core.uilibrary.textfield
+package com.example.shoppinglist.core.uiLibrary.textField
 
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -11,22 +11,20 @@ import com.example.shoppinglist.R
 import com.example.shoppinglist.ui.theme.SLTheme
 
 @Composable
-fun SLTextField.SLRenameListTextField(
+fun SLTextField.SLCreateListTextField(
     modifier: Modifier = Modifier,
-    text: String,
-    onValueChange: (String) -> Unit
 ) {
     // Сохраняю состояние только пока нет viewModel
+    // здесь можно оставить сохранение, т.к. у нас нет логики для контроля содержимого поля ввода
     var curText by remember { mutableStateOf("") }
 
     SLBaseTextField(
         modifier = modifier,
         value = curText,
-        placeholder = stringResource(R.string.new_list_label),
+        placeholder = stringResource(R.string.new_list_placeholder),
         label = stringResource(R.string.new_list_label),
         onValueChange = { newText ->
             curText = newText
-            onValueChange(newText)
         },
         colorDetails = TextFieldColorDetails(
             emptyUnfocusedLabelTextColor = SLTheme.colors.onSurfaceVariant,
@@ -35,4 +33,5 @@ fun SLTextField.SLRenameListTextField(
             unfocusedTextColor = SLTheme.colors.onSurfaceVariant
         ),
     )
+
 }

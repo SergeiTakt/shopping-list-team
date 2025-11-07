@@ -1,3 +1,3 @@
-package com.example.shoppinglist.core.uilibrary.dialog
+package com.example.shoppinglist.core.uiLibrary.dialog
 
 object SLDialog

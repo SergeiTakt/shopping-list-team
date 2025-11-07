@@ -1,19 +1,22 @@
-package com.example.shoppinglist.core.uilibrary.dialog
+package com.example.shoppinglist.core.uiLibrary.dialog
 
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import com.example.shoppinglist.R
-import com.example.shoppinglist.core.uilibrary.buttons.SLButton
-import com.example.shoppinglist.core.uilibrary.buttons.SLTextButton
-import com.example.shoppinglist.core.uilibrary.textfield.SLCreateListTextField
-import com.example.shoppinglist.core.uilibrary.textfield.SLTextField
+import com.example.shoppinglist.core.uiLibrary.buttons.SLButton
+import com.example.shoppinglist.core.uiLibrary.buttons.SLTextButton
+import com.example.shoppinglist.core.uiLibrary.textField.SLCreateListTextField
+import com.example.shoppinglist.core.uiLibrary.textField.SLTextField
 
 @Composable
 fun SLDialog.SLCreateListDialog(
+    modifier: Modifier = Modifier,
     onDismissRequest: () -> Unit,
     onConfirmation: () -> Unit
 ) {
     SLDialog.SLDialogWithContent(
+        modifier = modifier,
         onDismissRequest = onDismissRequest,
         dialogTitle = stringResource(R.string.dialog_new_list_title),
         dialogContent = { SLTextField.SLCreateListTextField() },

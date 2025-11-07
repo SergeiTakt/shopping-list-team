@@ -1,4 +1,4 @@
-package com.example.shoppinglist.core.uilibrary.buttons
+package com.example.shoppinglist.core.uiLibrary.buttons
 
 import androidx.annotation.DrawableRes
 import androidx.compose.foundation.layout.Box
@@ -17,8 +17,8 @@ import com.example.shoppinglist.ui.theme.SLTheme
 
 @Composable
 fun SLButton.SlFloatingActionButton(
-    modifier: Modifier = Modifier,
     @DrawableRes iconRes: Int,
+    modifier: Modifier = Modifier,
     contentDescription: String? = null,
     onClick: () -> Unit
 ) {

@@ -1,4 +1,4 @@
-package com.example.shoppinglist.core.uilibrary.textfield
+package com.example.shoppinglist.core.uiLibrary.textField
 
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -11,9 +11,9 @@ import com.example.shoppinglist.R
 import com.example.shoppinglist.ui.theme.SLTheme
 
 @Composable
-fun SLTextField.SLProductTextField(
-    modifier: Modifier = Modifier,
+fun SLTextField.SLCountTextField(
     text: String,
+    modifier: Modifier = Modifier,
     onValueChange: (String) -> Unit
 ) {
     // Сохраняю состояние только пока нет viewModel
@@ -22,8 +22,8 @@ fun SLTextField.SLProductTextField(
     SLBaseTextField(
         modifier = modifier,
         value = curText,
-        placeholder = stringResource(R.string.product_placeholder),
-        label = stringResource(R.string.product_label),
+        placeholder = stringResource(R.string.count_placeholder),
+        label = stringResource(R.string.count_label),
         onValueChange = { newText ->
             curText = newText
             onValueChange(newText)
@@ -35,5 +35,6 @@ fun SLTextField.SLProductTextField(
             notEmptyUnfocusedBorderColor = SLTheme.colors.secondary,
             focusedTextColor = SLTheme.colors.onSurface,
         ),
+        onlyNumbers = true
     )
 }
