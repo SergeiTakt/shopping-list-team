@@ -19,11 +19,11 @@ import com.example.shoppinglist.ui.theme.SLTheme
 
 @Composable
 fun SLButton.SLMenuListItem(
-    modifier: Modifier = Modifier,
     title: String,
     @DrawableRes leadingIcon: Int,
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier,
     leadingContentDescription: String? = null,
-    onClick: () -> Unit
 ) {
     ListItem(
         modifier = modifier
