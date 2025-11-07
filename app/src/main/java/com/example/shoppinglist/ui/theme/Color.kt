@@ -53,3 +53,5 @@ val Brown300_2 = Color(0xFFA78C70) // dark/secondary-container
 val Pink300 = Color(0xFFFA7561) // dark/error-primary
 val Red900 = Color(0xFF8B1604) // dark/error-secondary
 val Green900 = Color(0xFF3B4722)// dark/primary/info-variant
+
+val Gray400 = Color(0xFFCAC4D0)
