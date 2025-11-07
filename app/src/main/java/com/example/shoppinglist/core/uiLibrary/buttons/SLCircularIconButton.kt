@@ -22,22 +22,22 @@ fun SLButton.SLCircularIconButton(
     modifier: Modifier = Modifier,
     @DrawableRes iconRes: Int,
     contentDescription: String? = null,
-    enabled: Boolean = true,
     onClick: () -> Unit
 ) {
     IconButton(
         modifier = modifier
-            .size(height = 48.dp, width = 48.dp),
-        enabled = enabled,
+            .size(40.dp),
         colors = IconButtonDefaults.iconButtonColors(
             containerColor = SLTheme.colors.secondaryContainer,
-            contentColor = SLTheme.colors.onSurface,
+                contentColor = SLTheme.colors.onSecondaryContainer,
             disabledContainerColor = SLTheme.colors.onSurface.copy(alpha = 0.12f),
             disabledContentColor = SLTheme.colors.onSecondaryContainer,
         ),
         onClick = onClick,
     ) {
         Icon(
+            modifier = Modifier
+                .size(24.dp),
             painter = painterResource(iconRes),
             contentDescription = contentDescription
         )
@@ -55,7 +55,6 @@ private fun PreviewSLCircularIconButtonLight() {
         ) {
             SLButton.SLCircularIconButton(
                 iconRes = R.drawable.ic_minus_24,
-                enabled = false,
                 onClick = {}
             )
             SLButton.SLCircularIconButton(
@@ -81,7 +80,6 @@ private fun PreviewSLCircularIconButtonDark() {
         ) {
             SLButton.SLCircularIconButton(
                 iconRes = R.drawable.ic_minus_24,
-                enabled = false,
                 onClick = {}
             )
             SLButton.SLCircularIconButton(
