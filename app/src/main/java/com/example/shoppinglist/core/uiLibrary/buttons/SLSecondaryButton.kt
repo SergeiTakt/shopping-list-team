@@ -18,8 +18,8 @@ import com.example.shoppinglist.ui.theme.SLTheme
 @Composable
 fun SLButton.SLSecondaryButton(
     text: String,
+    onClick: () -> Unit,
     modifier: Modifier = Modifier,
-    onClick: () -> Unit
 ) {
     Button(
         modifier = modifier,

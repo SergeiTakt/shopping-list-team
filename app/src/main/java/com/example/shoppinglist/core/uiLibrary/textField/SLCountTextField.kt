@@ -13,8 +13,8 @@ import com.example.shoppinglist.ui.theme.SLTheme
 @Composable
 fun SLTextField.SLCountTextField(
     text: String,
+    onValueChange: (String) -> Unit,
     modifier: Modifier = Modifier,
-    onValueChange: (String) -> Unit
 ) {
     // Сохраняю состояние только пока нет viewModel
     var curText by remember { mutableStateOf("") }

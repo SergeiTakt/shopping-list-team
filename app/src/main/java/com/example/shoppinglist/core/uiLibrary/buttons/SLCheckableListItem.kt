@@ -20,10 +20,10 @@ import com.example.shoppinglist.ui.theme.SLTheme
 @Composable
 fun SLButton.SLCheckableListItem(
     title: String,
+    onCheckedChange: (Boolean) -> Unit,
     modifier: Modifier = Modifier,
     subtitle: String? = null,
     checked: Boolean = false,
-    onCheckedChange: (Boolean) -> Unit
 ) {
     ListItem(
         modifier = modifier

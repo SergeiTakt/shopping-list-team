@@ -20,9 +20,9 @@ import com.example.shoppinglist.ui.theme.SLTheme
 @Composable
 fun SLButton.SLIconButton(
     @DrawableRes iconRes: Int,
+    onClick: () -> Unit,
     modifier: Modifier = Modifier,
     contentDescription: String? = null,
-    onClick: () -> Unit
 ) {
     IconButton(
         modifier = modifier

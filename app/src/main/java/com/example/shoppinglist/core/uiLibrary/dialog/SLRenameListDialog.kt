@@ -17,9 +17,9 @@ import com.example.shoppinglist.ui.theme.SLTheme
 
 @Composable
 fun SLDialog.SLRenameListDialog(
-    modifier: Modifier = Modifier,
     onDismissRequest: () -> Unit,
-    onConfirmation: () -> Unit
+    onConfirmation: () -> Unit,
+    modifier: Modifier = Modifier,
 ) {
     SLDialog.SLDialogWithContent(
         modifier = modifier,

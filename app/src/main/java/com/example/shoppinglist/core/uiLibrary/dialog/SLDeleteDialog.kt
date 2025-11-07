@@ -18,9 +18,9 @@ import com.example.shoppinglist.ui.theme.SLTheme
 fun SLDialog.SLDeleteDialog(
     dialogTitle: String,
     iconId: Int,
-    modifier: Modifier = Modifier,
     onDismissRequest: () -> Unit,
     onConfirmation: () -> Unit,
+    modifier: Modifier = Modifier,
 ) {
     AlertDialog(
         modifier = modifier,

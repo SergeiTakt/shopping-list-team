@@ -15,8 +15,8 @@ import com.example.shoppinglist.ui.theme.SLTheme
 @Composable
 fun SLButton.SLTextButton(
     text: String,
+    onClick: () -> Unit,
     modifier: Modifier = Modifier,
-    onClick: () -> Unit
 ) {
     TextButton(
         modifier = modifier,

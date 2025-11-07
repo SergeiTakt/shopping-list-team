@@ -11,9 +11,9 @@ import com.example.shoppinglist.core.uiLibrary.textField.SLTextField
 
 @Composable
 fun SLDialog.SLCreateListDialog(
-    modifier: Modifier = Modifier,
     onDismissRequest: () -> Unit,
-    onConfirmation: () -> Unit
+    onConfirmation: () -> Unit,
+    modifier: Modifier = Modifier,
 ) {
     SLDialog.SLDialogWithContent(
         modifier = modifier,

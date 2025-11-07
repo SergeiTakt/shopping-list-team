@@ -30,10 +30,10 @@ fun SLBaseTextField(
     label: String,
     // Цвет рамки и текста label, в зависимости от того в фокусе/нет, пустое/нет поле ввода
     colorDetails: TextFieldColorDetails,
+    onValueChange: (String) -> Unit,
     modifier: Modifier = Modifier,
     focusManager: FocusManager = LocalFocusManager.current,
     onlyNumbers: Boolean = false,
-    onValueChange: (String) -> Unit,
     trailingIcon: @Composable() (() -> Unit)? = null,
 ) {
     var isFocused by remember { mutableStateOf(false) }

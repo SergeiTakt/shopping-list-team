@@ -50,8 +50,8 @@ import com.example.shoppinglist.ui.theme.SLTheme
 @Composable
 fun SLButton.SLSortSelector(
     current: SortOption,
+    onChange: (SortOption) -> Unit,
     modifier: Modifier = Modifier,
-    onChange: (SortOption) -> Unit
 ) {
     var expanded by remember { mutableStateOf(false) }
     Box(

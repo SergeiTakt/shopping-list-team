@@ -18,9 +18,9 @@ import com.example.shoppinglist.ui.theme.SLTheme
 @Composable
 fun SLButton.SlFloatingActionButton(
     @DrawableRes iconRes: Int,
+    onClick: () -> Unit,
     modifier: Modifier = Modifier,
     contentDescription: String? = null,
-    onClick: () -> Unit
 ) {
     FloatingActionButton(
         modifier = modifier,

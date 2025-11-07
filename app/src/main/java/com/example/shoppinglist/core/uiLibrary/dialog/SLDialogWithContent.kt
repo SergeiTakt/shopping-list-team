@@ -12,13 +12,13 @@ import com.example.shoppinglist.ui.theme.SLTheme
 
 @Composable
 fun SLDialog.SLDialogWithContent(
-    modifier: Modifier = Modifier,
     onDismissRequest: () -> Unit,
+    dismissButton: @Composable () -> Unit,
+    confirmButton: @Composable () -> Unit,
+    modifier: Modifier = Modifier,
     dialogTitle: String? = null,
     iconId: Int? = null,
     dialogContent: @Composable() (() -> Unit)? = null,
-    dismissButton: @Composable () -> Unit,
-    confirmButton: @Composable () -> Unit,
 ) {
     AlertDialog(
         modifier = modifier,
