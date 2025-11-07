@@ -70,7 +70,63 @@ fun ShoppingListScreen(
             is ShoppingListAction.ShowThemeChanged -> {
                 onShowSnackBarRequested("Тема изменена")
             }
+
             null -> {}
+            ShoppingListAction.ShowAddClick -> {
+                onShowSnackBarRequested("Нажата кнопка добавления")
+            }
+
+            ShoppingListAction.ShowAddConfirm -> {
+                onShowSnackBarRequested("Потдвержение диалога доабвления")
+            }
+
+            ShoppingListAction.ShowAddDismiss -> {
+                onShowSnackBarRequested("Отмена диалога доабвления")
+            }
+
+            ShoppingListAction.ShowCopyClick -> {
+                onShowSnackBarRequested("Нажата кнопка копирования")
+            }
+
+            ShoppingListAction.ShowDeleteAll -> {
+                onShowSnackBarRequested("Нажата кнопка удаления всего")
+            }
+
+            ShoppingListAction.ShowDeleteConfirm -> {
+                onShowSnackBarRequested("Нажата кнопка подтверждения удаления")
+            }
+
+            ShoppingListAction.ShowDeleteDismiss -> {
+                onShowSnackBarRequested("Нажата кнопка отмены удаления")
+            }
+
+            ShoppingListAction.ShowDeleteItem -> {
+                onShowSnackBarRequested("Нажата кнопка удаления итема")
+            }
+
+            ShoppingListAction.ShowEditClick -> {
+                onShowSnackBarRequested("Нажата кнопка редактирования")
+            }
+
+            ShoppingListAction.ShowEditConfirm -> {
+                onShowSnackBarRequested("Нажата кнопка подтверждения изменения")
+            }
+
+            ShoppingListAction.ShowEditDismiss -> {
+                onShowSnackBarRequested("Нажата кнопка отмены изменения")
+            }
+
+            is ShoppingListAction.ShowIconSelected -> {
+                onShowSnackBarRequested("Выбрана иконка с id ${action.iconId}")
+            }
+
+            ShoppingListAction.ShowItemClick -> {
+                onShowSnackBarRequested("Выбран элемент списка")
+            }
+
+            ShoppingListAction.ShowSearch -> {
+                onShowSnackBarRequested("Нажата кнопка поиска")
+            }
         }
     }
 
@@ -92,14 +148,17 @@ fun ShoppingListScreen(
                 actions = {
                     Row {
                         SLButton.SLIconButton(
+                            modifier = Modifier.padding(4.dp),
                             iconRes = R.drawable.ic_search_24,
                             onClick = { viewModel.obtainEvent(ShoppingListEvent.Search) }
                         )
                         SLButton.SLIconButton(
+                            modifier = Modifier.padding(4.dp),
                             iconRes = R.drawable.ic_delete_24,
                             onClick = { viewModel.obtainEvent(ShoppingListEvent.DeleteAll) }
                         )
                         SLButton.SLIconButton(
+                            modifier = Modifier.padding(4.dp),
                             iconRes = if (SLTheme.colors.isDark) {
                                 R.drawable.ic_theme_light_24
                             } else {
@@ -148,11 +207,13 @@ fun ShoppingListScreen(
                 onCopy = { onEvent(ShoppingListEvent.CopyClick) },
                 onEdit = { onEvent(ShoppingListEvent.EditClick) },
                 onDelete = { onEvent(ShoppingListEvent.DeleteItem) },
+                onIconClick = { onEvent(ShoppingListEvent.IconClick(it)) },
             )
 
             if (state.isOpenedIconPicker) {
                 IconPickerBottomSheet(
-                    onPick = { onEvent(ShoppingListEvent.IconSelected(it)) }
+                    onPick = { onEvent(ShoppingListEvent.IconSelected(it)) },
+                    onDismiss = { onEvent(ShoppingListEvent.IconSheetDismiss) }
                 )
             }
         }
@@ -204,6 +265,7 @@ private fun Lists(
     onCopy: () -> Unit,
     onEdit: () -> Unit,
     onDelete: () -> Unit,
+    onIconClick: (Long) -> Unit,
 ) {
     LazyColumn(
         modifier = modifier.fillMaxSize(),
@@ -225,7 +287,7 @@ private fun Lists(
                 ) {
                     SLButton.SLCircularIconSwitchableButton(
                         iconRes = item.icon,
-                        onClick = {}
+                        onClick = { onIconClick(item.id) }
                     )
                     Spacer(Modifier.width(8.dp))
                     Text(
@@ -236,9 +298,9 @@ private fun Lists(
                     )
                     Spacer(Modifier.width(8.dp))
                     SLButton.SLOverflowMenuButton(
-                        onCopy = { onCopy },
-                        onEdit = { onEdit },
-                        onDelete = { onDelete }
+                        onCopy = onCopy,
+                        onEdit = onEdit,
+                        onDelete = onDelete
                     )
                 }
             }
@@ -250,6 +312,7 @@ private fun Lists(
 @Composable
 private fun IconPickerBottomSheet(
     onPick: (Int) -> Unit,
+    onDismiss: () -> Unit,
 ) {
     val context = LocalContext.current
     val iconIds = remember {
@@ -262,7 +325,7 @@ private fun IconPickerBottomSheet(
     ModalBottomSheet(
         modifier = Modifier
             .padding(horizontal = 6.dp),
-        onDismissRequest = {},
+        onDismissRequest = onDismiss,
         sheetState = sheetState,
         containerColor = SLTheme.colors.surfaceContainerLow,
         scrimColor = SLTheme.colors.black.copy(alpha = .32f),
@@ -312,10 +375,24 @@ private fun PreviewShoppingListScreenLight() {
                         icon = R.drawable.ic_minus_24
                     )
                 ),
-                isOpenedIconPicker = true
+                isOpenedIconPicker = false
             ),
             action = null,
             onEvent = {}
+        )
+    }
+}
+
+@Preview(showBackground = true, showSystemUi = true)
+@Composable
+private fun PreviewShoppingListScreen() {
+    SLTheme(darkTheme = false) {
+        ShoppingListScreen(
+
+            viewModel = ShoppingListViewModel(),
+            onShowSnackBarRequested = {
+
+            }
         )
     }
 }

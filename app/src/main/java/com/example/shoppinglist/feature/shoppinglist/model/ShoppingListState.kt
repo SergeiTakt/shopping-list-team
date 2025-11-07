@@ -15,6 +15,6 @@ data class ShoppingListState(
 
     val isOpenedDeleteItemDialog: Boolean = false,
 
-    val isOpenedIconPicker: Boolean = true,
+    val isOpenedIconPicker: Boolean = false,
     val iconTargetId: Long? = null,
 )
