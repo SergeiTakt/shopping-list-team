@@ -19,11 +19,11 @@ import com.example.shoppinglist.ui.theme.SLTheme
 
 @Composable
 fun SLButton.SLCircularIconButton(
-    modifier: Modifier = Modifier,
     @DrawableRes iconRes: Int,
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier,
     contentDescription: String? = null,
     enabled: Boolean = true,
-    onClick: () -> Unit
 ) {
     IconButton(
         modifier = modifier
