@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <array name="selectable_icons">
+        <item>@drawable/ic_basket_24</item>
+        <item>@drawable/ic_package_24</item>
+        <item>@drawable/ic_flowers_24</item>
+        <item>@drawable/ic_construction_24</item>
+        <item>@drawable/ic_celebration_24</item>
+        <item>@drawable/ic_cake_24</item>
+        <item>@drawable/ic_present_24</item>
+        <item>@drawable/ic_drinks_24</item>
+        <item>@drawable/ic_pet_paw_24</item>
+        <item>@drawable/ic_journey_24</item>
+        <item>@drawable/ic_medication_24</item>
+        <item>@drawable/ic_education_24</item>
+        <item>@drawable/ic_snowboard_24</item>
+        <item>@drawable/ic_house_24</item>
+        <item>@drawable/ic_sport_24</item>
+        <item>@drawable/ic_child_care_24</item>
+        <item>@drawable/ic_palette_24</item>
+        <item>@drawable/ic_apparel_24</item>
+        <item>@drawable/ic_directions_car_24</item>
+        <item>@drawable/ic_luggage_24</item>
+        <item>@drawable/ic_self_care_24</item>
+        <item>@drawable/ic_photo_camera_24</item>
+        <item>@drawable/ic_book_24</item>
+        <item>@drawable/ic_self_improvement_24</item>
+        <item>@drawable/ic_toys_and_games_24</item>
+        <item>@drawable/ic_technology_24</item>
+        <item>@drawable/ic_child_wheelchair_24</item>
+        <item>@drawable/ic_list_alt_24</item>
+    </array>
+</resources>
