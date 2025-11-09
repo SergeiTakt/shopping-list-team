@@ -1,9 +1,10 @@
-package com.example.shoppinglist.core.uiLibrary.swipe
+package com.example.shoppinglist.core.uiLibrary.swipe.model
 
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.TweenSpec
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
@@ -20,8 +21,8 @@ class SwipeableItemState(
 
     // Переменные для ширины всей строки и ширины блока кнопок
     //(нужны для определения якорей и анимации)
-    var rowWidthPx by mutableStateOf(0)
-    var buttonsWidthPx by mutableStateOf(0)
+    var rowWidthPx by mutableIntStateOf(0)
+    var buttonsWidthPx by mutableIntStateOf(0)
     var showDeleteIndicator by mutableStateOf(false)
 
     private suspend fun animateTo(target: Float, duration: Int = ANIMATION_DURATION) {
@@ -30,16 +31,21 @@ class SwipeableItemState(
 
     fun close() {
         scope.launch { animateTo(START_DURATION) }
+        // при завершении свайпа сообщаем, что элемент не активен
+        SwipeManager.clear(this)
     }
 
     // обработка смещения при свайпе
     fun handleDrag(dragAmount: Float) {
+        // При начале движения — сообщаем, что этот элемент сейчас активный
+        SwipeManager.registerOpen(this)
+
         // разрешаем свайпать до самого крайнего левого положения
         val min = -(buttonsWidthPx.coerceAtLeast(rowWidthPx))
         // запрещаем свайпать вправо
         val max = START_DURATION
-        val new = (offsetX.value + dragAmount).coerceIn(min.toFloat(), max)
-        scope.launch { offsetX.snapTo(new) }
+        val curOffsetWithLimits = (offsetX.value + dragAmount).coerceIn(min.toFloat(), max)
+        scope.launch { offsetX.snapTo(curOffsetWithLimits) }
         showDeleteIndicator = offsetX.value < -rowWidthPx * DISMISS_THRESHOLD_FRACTION
     }
 
