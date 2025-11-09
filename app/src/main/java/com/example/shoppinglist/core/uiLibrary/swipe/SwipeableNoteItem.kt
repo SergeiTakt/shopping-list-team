@@ -32,8 +32,7 @@ fun SwipeableNoteItem(
         SwipeAction(
             iconRes = R.drawable.ic_edit_24,
             contentDescription = stringResource(R.string.edit),
-            // reset - callback из SwipeableItem с анимацией закрытия элемента после нажатия на иконку
-            onClick = { reset -> onEdit(); reset() },
+            onClick = onEdit,
             iconButton = { iconRes, desc, onClick ->
                 SLButton.SLNoteCircularIconButton(
                     iconRes = iconRes,
@@ -46,8 +45,7 @@ fun SwipeableNoteItem(
         SwipeAction(
             iconRes = R.drawable.ic_content_copy_24,
             contentDescription = stringResource(R.string.copy),
-            // reset - callback из SwipeableItem с анимацией закрытия элемента после нажатия на иконку
-            onClick = { reset -> onCopy(); reset() },
+            onClick = onCopy,
             iconButton = { iconRes, desc, onClick ->
                 SLButton.SLNoteCircularIconButton(
                     iconRes = iconRes,
@@ -60,8 +58,7 @@ fun SwipeableNoteItem(
         SwipeAction(
             iconRes = R.drawable.ic_delete_24,
             contentDescription = stringResource(R.string.delete),
-            // reset - callback из SwipeableItem с анимацией закрытия элемента после нажатия на иконку
-            onClick = { reset -> onConfirmDeleteRequest?.invoke(reset) ?: reset() },
+            onClick = { onConfirmDeleteRequest?.invoke {} },
             iconButton = { iconRes, desc, onClick ->
                 SLButton.SLNoteCircularIconButton(
                     iconRes = iconRes,

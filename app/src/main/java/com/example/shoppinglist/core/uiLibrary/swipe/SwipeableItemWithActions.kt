@@ -32,7 +32,7 @@ fun SwipeableItemWithActions(
                     action.iconButton(
                         action.iconRes,
                         action.contentDescription
-                    ) { action.onClick(animation) }
+                    ) { action.onClick(); animation() }
                 }
             }
         },

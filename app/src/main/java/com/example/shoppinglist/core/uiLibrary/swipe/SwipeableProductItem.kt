@@ -45,7 +45,7 @@ fun SwipeableProductItem(
         SwipeAction(
             iconRes = R.drawable.ic_edit_24,
             contentDescription = stringResource(R.string.edit),
-            onClick = { reset -> onEdit(); reset() },
+            onClick = onEdit,
             iconButton = { icon, desc, onClick ->
                 SLButton.SLProductCircularIconButton(
                     iconRes = icon,
@@ -58,7 +58,7 @@ fun SwipeableProductItem(
         SwipeAction(
             iconRes = R.drawable.ic_delete_24,
             contentDescription = stringResource(R.string.delete),
-            onClick = { reset -> onConfirmDeleteRequest?.invoke(reset) ?: reset() },
+            onClick = { onConfirmDeleteRequest?.invoke { } },
             iconButton = { icon, desc, onClick ->
                 SLButton.SLProductCircularIconButton(
                     iconRes = icon,
