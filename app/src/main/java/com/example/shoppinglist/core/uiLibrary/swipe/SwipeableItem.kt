@@ -18,8 +18,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.unit.IntOffset
-import com.example.shoppinglist.core.uiLibrary.swipe.model.SwipeableItemState
-import com.example.shoppinglist.core.uiLibrary.swipe.model.rememberSwipeableItemState
+import com.example.shoppinglist.core.uiLibrary.swipe.logic.SwipeableItemState
+import com.example.shoppinglist.core.uiLibrary.swipe.logic.rememberSwipeableItemState
 import kotlin.math.roundToInt
 
 /**
@@ -68,7 +68,7 @@ fun SwipeableItem(
                     isAwaitingConfirmation = true
                     // возвращаем элемент в начальную позицию при любом дейтсвии пользователя,
                     // но строго после действия пользователя
-                    onConfirmDeleteRequest {
+                    onConfirmDeleteRequest { // callback, который используется на уровне конкретного примера
                         isAwaitingConfirmation = false
                         state.close()
                     }

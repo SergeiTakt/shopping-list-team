@@ -18,13 +18,13 @@ import com.example.shoppinglist.ui.theme.SLTheme
 
 @Composable
 fun SwipeableNoteItem(
+    title: String,
     onEdit: () -> Unit,
     onCopy: () -> Unit,
     modifier: Modifier = Modifier,
     // действие с callback из SwipeableItem который запускается после
     // любого действия пользователя в диалоговом окне удаления
     onConfirmDeleteRequest: ((() -> Unit) -> Unit)? = null,
-    title: String,
     subtitle: String? = null,
     checked: Boolean = false,
 ) {

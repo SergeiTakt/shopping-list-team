@@ -1,4 +1,4 @@
-package com.example.shoppinglist.core.uiLibrary.swipe.model
+package com.example.shoppinglist.core.uiLibrary.swipe.logic
 
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.TweenSpec

@@ -1,4 +1,4 @@
-package com.example.shoppinglist.core.uiLibrary.swipe.model
+package com.example.shoppinglist.core.uiLibrary.swipe.logic
 
 object SwipeManager {
     private var curOpen: SwipeableItemState? = null
