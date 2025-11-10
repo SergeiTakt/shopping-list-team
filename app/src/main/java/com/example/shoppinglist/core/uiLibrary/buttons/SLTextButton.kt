@@ -14,9 +14,9 @@ import com.example.shoppinglist.ui.theme.SLTheme
 
 @Composable
 fun SLButton.SLTextButton(
-    modifier: Modifier = Modifier,
     text: String,
-    onClick: () -> Unit
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier,
 ) {
     TextButton(
         modifier = modifier,
@@ -25,7 +25,7 @@ fun SLButton.SLTextButton(
     ) {
         Text(
             text = text,
-            color = SLTheme.colors.primary,
+            color = SLTheme.colors.secondary,
             style = SLTheme.typography.labelLarge
         )
     }
