@@ -30,4 +30,10 @@
     <string name="delete_btn">Удалить</string>
     <string name="rename_btn">Переименовать</string>
 
+    <string name="the_shopping_list_is_empty_at_the_moment">В списке покупок пока пусто</string>
+    <string name="click_the_plus_button_below_to_add_products">Нажмите на кнопку + ниже, \nчтобы добавить товары</string>
+    <string name="delete_all">Удалить все</string>
+    <string name="сlear_purchased">Очистить купленные</string>
+    <string name="delete_all_purchased_items">Удалить всe купленные товары?</string>
+    <string name="delete_all_products">Удалить все товары?</string>
 </resources>

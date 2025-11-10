@@ -11,6 +11,8 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
 import com.example.shoppinglist.core.uiLibrary.dialog.SLDialogExamples
+import com.example.shoppinglist.feature.products.presentation.ProductsScreen
+import com.example.shoppinglist.feature.products.presentation.ProductsViewModel
 import com.example.shoppinglist.ui.theme.SLTheme
 
 class MainActivity : ComponentActivity() {
@@ -26,7 +28,7 @@ class MainActivity : ComponentActivity() {
                 ) { innerPadding ->
                     //SLTextFieldExamples()
                     // просто для демоснстрации функционала, потом эту функцию удалим
-                    SLDialogExamples()
+                    ProductsScreen(ProductsViewModel())
                     /*Greeting(
                         name = "Android",
                         modifier = Modifier.padding(innerPadding)

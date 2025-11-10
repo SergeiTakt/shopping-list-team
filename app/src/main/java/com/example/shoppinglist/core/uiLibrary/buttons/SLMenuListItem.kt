@@ -29,7 +29,7 @@ fun SLButton.SLMenuListItem(
         modifier = modifier
             .fillMaxWidth()
             .height(56.dp)
-            .clickable { onClick },
+            .clickable { onClick() },
         headlineContent = {
             Text(
                 text = title,
