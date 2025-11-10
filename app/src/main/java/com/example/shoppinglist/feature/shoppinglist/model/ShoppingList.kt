@@ -6,5 +6,5 @@ import androidx.compose.runtime.Immutable
 data class ShoppingList(
     val id: Long,
     val name: String,
-    val icon: Int
+    val icon: Int? = null
 )
