@@ -1,5 +1,6 @@
 package com.example.shoppinglist.feature.shoppinglist.model
 
+import androidx.annotation.DrawableRes
 import androidx.compose.runtime.Immutable
 import com.example.shoppinglist.R
 
@@ -7,5 +8,5 @@ import com.example.shoppinglist.R
 data class ShoppingList(
     val id: Long,
     val name: String,
-    val icon: Int = R.drawable.ic_list_alt_24
+    @DrawableRes val icon: Int = R.drawable.ic_list_alt_24
 )

@@ -1,5 +1,6 @@
 package com.example.shoppinglist.feature.shoppinglist
 
+import com.example.shoppinglist.R
 import com.example.shoppinglist.base.BaseViewModel
 import com.example.shoppinglist.feature.shoppinglist.model.ShoppingList
 import com.example.shoppinglist.feature.shoppinglist.model.ShoppingListAction
@@ -226,6 +227,7 @@ class ShoppingListViewModel :
                             ShoppingList(
                                 id = lastId++,
                                 name = element?.name ?: "",
+                                icon = element?.icon ?: R.drawable.ic_list_alt_24
                             )
                         ) + s.shoppingLists,
                     )
