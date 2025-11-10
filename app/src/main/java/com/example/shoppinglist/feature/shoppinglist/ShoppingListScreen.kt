@@ -285,7 +285,7 @@ private fun Lists(
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
                     SLButton.SLCircularIconButton(
-                        iconRes = item.icon ?: R.drawable.ic_celebration_24,
+                        iconRes = item.icon,
                         onClick = { onIconClick(item.id) }
                     )
                     Spacer(Modifier.width(8.dp))
