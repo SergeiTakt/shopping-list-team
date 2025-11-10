@@ -40,4 +40,6 @@
     <string name="sort_by_alphabet">По алфавиту</string>
     <string name="sort_by_custom">Пользовательская</string>
 
+    <string name="sorting">Сортировка</string>
+
 </resources>
