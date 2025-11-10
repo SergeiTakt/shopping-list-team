@@ -42,5 +42,6 @@
 
     <string name="sorting">Сортировка</string>
     <string name="no_elements_to_delete">Нет списков для удаления</string>
+    <string name="my_lists_title">Мои списки</string>
 
 </resources>

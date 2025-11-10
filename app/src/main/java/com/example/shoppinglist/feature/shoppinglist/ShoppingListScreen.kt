@@ -97,7 +97,6 @@ fun ShoppingListScreen(
     }
 
     Scaffold(
-        modifier = modifier,
         containerColor = SLTheme.colors.surface,
         topBar = {
             TopAppBar(
@@ -107,7 +106,7 @@ fun ShoppingListScreen(
                 ),
                 title = {
                     Text(
-                        text = "Мои списки",
+                        text = stringResource(R.string.my_lists_title),
                         style = SLTheme.typography.titleLarge
                     )
                 },
@@ -141,7 +140,7 @@ fun ShoppingListScreen(
         ShoppingListScreen(
             state = state,
             onEvent = { event -> viewModel.obtainEvent(event) },
-            modifier = Modifier.padding(innerPadding),
+            modifier = modifier.padding(innerPadding),
         )
     }
 }
