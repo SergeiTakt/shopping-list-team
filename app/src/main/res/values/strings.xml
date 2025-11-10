@@ -33,7 +33,7 @@
     <string name="main_placeholder_content">Нажмите на кнопку + ниже, чтобы создать свой первый список</string>
     <string name="main_placeholder_title">У вас пока нет списков</string>
 
-    <string name="theme_changed">Тема изменена</string>
+    <string name="coming_soon">Скоро!</string>
     <string name="list_element_click">Нажатие на элемент списка</string>
     <string name="name_not_empty">Название не может быть пустым</string>
 

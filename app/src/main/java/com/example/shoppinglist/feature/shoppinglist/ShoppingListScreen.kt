@@ -78,7 +78,7 @@ fun ShoppingListScreen(
                 when (act) {
                     ShoppingListAction.ShowThemeChanged ->
                         Toast.makeText(context,
-                            context.getString(R.string.theme_changed), Toast.LENGTH_SHORT).show()
+                            context.getString(R.string.coming_soon), Toast.LENGTH_SHORT).show()
 
                     ShoppingListAction.ShowItemClick ->
                         Toast.makeText(context,
