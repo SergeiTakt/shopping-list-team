@@ -41,5 +41,6 @@
     <string name="sort_by_custom">Пользовательская</string>
 
     <string name="sorting">Сортировка</string>
+    <string name="no_elements_to_delete">Нет списков для удаления</string>
 
 </resources>

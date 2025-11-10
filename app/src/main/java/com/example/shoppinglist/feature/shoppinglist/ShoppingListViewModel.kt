@@ -12,7 +12,7 @@ class ShoppingListViewModel :
     BaseViewModel<ShoppingListEvent, ShoppingListAction, ShoppingListState>(
         state = ShoppingListState()
     ) {
-    private var lastId: Long = 1;
+    private var lastId: Long = 1
 
     override val tag = ShoppingListViewModel::class.simpleName ?: ""
 
@@ -158,11 +158,16 @@ class ShoppingListViewModel :
             }
 
             ShoppingListEvent.DeleteAll -> {
-                _state.update {
-                    it.copy(
-                        isOpenedDeleteAllDialog = true
-                    )
+                if (state.value.shoppingLists.isEmpty()) {
+                    _action.tryEmit(ShoppingListAction.ShowNoElementsToDelete)
+                } else {
+                    _state.update {
+                        it.copy(
+                            isOpenedDeleteAllDialog = true
+                        )
+                    }
                 }
+
             }
 
             ShoppingListEvent.DeleteAllConfirm -> {
@@ -216,7 +221,7 @@ class ShoppingListViewModel :
             }
 
             ShoppingListEvent.ThemeChange -> {
-                _action.tryEmit( ShoppingListAction.ShowThemeChanged )
+                _action.tryEmit(ShoppingListAction.ShowThemeChanged)
             }
 
             is ShoppingListEvent.CopyClick -> {

@@ -85,7 +85,13 @@ fun ShoppingListScreen(
                             context.getString(R.string.list_element_click), Toast.LENGTH_SHORT)
                             .show()
 
+                    ShoppingListAction.ShowNoElementsToDelete ->
+                        Toast.makeText(context,
+                            context.getString(R.string.no_elements_to_delete), Toast.LENGTH_SHORT)
+                            .show()
+
                     null -> {}
+
                 }
             }
     }
