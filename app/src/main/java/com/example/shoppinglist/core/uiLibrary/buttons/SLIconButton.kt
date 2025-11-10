@@ -1,6 +1,5 @@
 package com.example.shoppinglist.core.uiLibrary.buttons
 
-import android.util.Log
 import androidx.annotation.DrawableRes
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Row
@@ -31,7 +30,7 @@ fun SLButton.SLIconButton(
         colors = IconButtonDefaults.iconButtonColors(
             contentColor = SLTheme.colors.onSurfaceVariant
         ),
-        onClick = onClick ,
+        onClick = onClick,
     ) {
         Icon(
             painter = painterResource(iconRes),

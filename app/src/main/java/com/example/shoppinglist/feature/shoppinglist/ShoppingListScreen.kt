@@ -1,7 +1,9 @@
 package com.example.shoppinglist.feature.shoppinglist
 
+import android.widget.Toast
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -10,14 +12,11 @@ import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.navigationBars
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.layout.windowInsetsBottomHeight
 import androidx.compose.foundation.layout.wrapContentWidth
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
@@ -38,17 +37,24 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import androidx.lifecycle.flowWithLifecycle
 import com.example.shoppinglist.R
 import com.example.shoppinglist.core.uiLibrary.buttons.SLButton
 import com.example.shoppinglist.core.uiLibrary.buttons.SLCircularIconButton
-import com.example.shoppinglist.core.uiLibrary.buttons.SLCircularIconSwitchableButton
 import com.example.shoppinglist.core.uiLibrary.buttons.SLIconButton
 import com.example.shoppinglist.core.uiLibrary.buttons.SLOverflowMenuButton
 import com.example.shoppinglist.core.uiLibrary.buttons.SlFloatingActionButton
+import com.example.shoppinglist.core.uiLibrary.dialog.SLCreateListDialog
+import com.example.shoppinglist.core.uiLibrary.dialog.SLDeleteDialog
+import com.example.shoppinglist.core.uiLibrary.dialog.SLDialog
+import com.example.shoppinglist.core.uiLibrary.dialog.SLRenameListDialog
 import com.example.shoppinglist.feature.shoppinglist.model.ShoppingList
 import com.example.shoppinglist.feature.shoppinglist.model.ShoppingListAction
 import com.example.shoppinglist.feature.shoppinglist.model.ShoppingListEvent
@@ -59,75 +65,29 @@ import com.example.shoppinglist.ui.theme.SLTheme
 @Composable
 fun ShoppingListScreen(
     viewModel: ShoppingListViewModel,
-    onShowSnackBarRequested: (String) -> Unit,
     modifier: Modifier = Modifier,
 ) {
     val state = viewModel.state.collectAsStateWithLifecycle().value
-    val action = viewModel.action.collectAsStateWithLifecycle().value
+    val lifecycle = LocalLifecycleOwner.current.lifecycle
+    val context = LocalContext.current
 
-    LaunchedEffect(action) {
-        when (action) {
-            is ShoppingListAction.ShowThemeChanged -> {
-                onShowSnackBarRequested("Тема изменена")
-            }
+    LaunchedEffect(Unit) {
+        viewModel.action
+            .flowWithLifecycle(lifecycle, minActiveState = Lifecycle.State.STARTED)
+            .collect { act ->
+                when (act) {
+                    ShoppingListAction.ShowThemeChanged ->
+                        Toast.makeText(context,
+                            context.getString(R.string.theme_changed), Toast.LENGTH_SHORT).show()
 
-            null -> {}
-            ShoppingListAction.ShowAddClick -> {
-                onShowSnackBarRequested("Нажата кнопка добавления")
-            }
+                    ShoppingListAction.ShowItemClick ->
+                        Toast.makeText(context,
+                            context.getString(R.string.list_element_click), Toast.LENGTH_SHORT)
+                            .show()
 
-            ShoppingListAction.ShowAddConfirm -> {
-                onShowSnackBarRequested("Потдвержение диалога доабвления")
+                    null -> {}
+                }
             }
-
-            ShoppingListAction.ShowAddDismiss -> {
-                onShowSnackBarRequested("Отмена диалога доабвления")
-            }
-
-            ShoppingListAction.ShowCopyClick -> {
-                onShowSnackBarRequested("Нажата кнопка копирования")
-            }
-
-            ShoppingListAction.ShowDeleteAll -> {
-                onShowSnackBarRequested("Нажата кнопка удаления всего")
-            }
-
-            ShoppingListAction.ShowDeleteConfirm -> {
-                onShowSnackBarRequested("Нажата кнопка подтверждения удаления")
-            }
-
-            ShoppingListAction.ShowDeleteDismiss -> {
-                onShowSnackBarRequested("Нажата кнопка отмены удаления")
-            }
-
-            ShoppingListAction.ShowDeleteItem -> {
-                onShowSnackBarRequested("Нажата кнопка удаления итема")
-            }
-
-            ShoppingListAction.ShowEditClick -> {
-                onShowSnackBarRequested("Нажата кнопка редактирования")
-            }
-
-            ShoppingListAction.ShowEditConfirm -> {
-                onShowSnackBarRequested("Нажата кнопка подтверждения изменения")
-            }
-
-            ShoppingListAction.ShowEditDismiss -> {
-                onShowSnackBarRequested("Нажата кнопка отмены изменения")
-            }
-
-            is ShoppingListAction.ShowIconSelected -> {
-                onShowSnackBarRequested("Выбрана иконка с id ${action.iconId}")
-            }
-
-            ShoppingListAction.ShowItemClick -> {
-                onShowSnackBarRequested("Выбран элемент списка")
-            }
-
-            ShoppingListAction.ShowSearch -> {
-                onShowSnackBarRequested("Нажата кнопка поиска")
-            }
-        }
     }
 
     Scaffold(
@@ -147,11 +107,6 @@ fun ShoppingListScreen(
                 },
                 actions = {
                     Row {
-                        SLButton.SLIconButton(
-                            modifier = Modifier.padding(4.dp),
-                            iconRes = R.drawable.ic_search_24,
-                            onClick = { viewModel.obtainEvent(ShoppingListEvent.Search) }
-                        )
                         SLButton.SLIconButton(
                             modifier = Modifier.padding(4.dp),
                             iconRes = R.drawable.ic_delete_24,
@@ -179,10 +134,7 @@ fun ShoppingListScreen(
     ) { innerPadding ->
         ShoppingListScreen(
             state = state,
-            action = action,
-            onEvent = { event ->
-                viewModel.obtainEvent(event)
-            },
+            onEvent = { event -> viewModel.obtainEvent(event) },
             modifier = Modifier.padding(innerPadding),
         )
     }
@@ -192,7 +144,6 @@ fun ShoppingListScreen(
 fun ShoppingListScreen(
     modifier: Modifier = Modifier,
     state: ShoppingListState,
-    action: ShoppingListAction?,
     onEvent: (ShoppingListEvent) -> Unit,
 ) {
     Box(
@@ -204,18 +155,64 @@ fun ShoppingListScreen(
         } else {
             Lists(
                 content = state.shoppingLists,
-                onCopy = { onEvent(ShoppingListEvent.CopyClick) },
-                onEdit = { onEvent(ShoppingListEvent.EditClick) },
-                onDelete = { onEvent(ShoppingListEvent.DeleteItem) },
+                onClickItem = { onEvent(ShoppingListEvent.ItemClick(it)) },
+                onCopy = { onEvent(ShoppingListEvent.CopyClick(it)) },
+                onEdit = { onEvent(ShoppingListEvent.EditClick(it)) },
+                onDelete = { onEvent(ShoppingListEvent.DeleteItem(it)) },
                 onIconClick = { onEvent(ShoppingListEvent.IconClick(it)) },
             )
+        }
 
-            if (state.isOpenedIconPicker) {
-                IconPickerBottomSheet(
-                    onPick = { onEvent(ShoppingListEvent.IconSelected(it)) },
-                    onDismiss = { onEvent(ShoppingListEvent.IconSheetDismiss) }
-                )
-            }
+        if (state.isOpenedIconPicker) {
+            IconPickerBottomSheet(
+                onPick = { onEvent(ShoppingListEvent.IconSelected(it)) },
+                onDismiss = { onEvent(ShoppingListEvent.IconSheetDismiss) }
+            )
+        }
+
+        if (state.isOpenedAddDialog) {
+            SLDialog.SLCreateListDialog(
+                text = state.newName,
+                isError = state.addNameError,
+                onTextChange = { onEvent(ShoppingListEvent.AddNameChanged(it)) },
+                onDismissRequest = { onEvent(ShoppingListEvent.AddDismiss) },
+                onConfirmation = { onEvent(ShoppingListEvent.AddConfirm) }
+            )
+        }
+
+        if (state.isOpenedEditDialog) {
+            SLDialog.SLRenameListDialog(
+                text = state.editName,
+                isError = state.editNameError,
+                onTextChange = { onEvent(ShoppingListEvent.EditNameChanged(it)) },
+                onDismissRequest = { onEvent(ShoppingListEvent.EditDismiss) },
+                onConfirmation = { onEvent(ShoppingListEvent.EditConfirm) }
+            )
+        }
+
+        if (state.isOpenedDeleteAllDialog) {
+            SLDialog.SLDeleteDialog(
+                onDismissRequest = { onEvent(ShoppingListEvent.DeleteAllDismiss) },
+                onConfirmation = { onEvent(ShoppingListEvent.DeleteAllConfirm) },
+                dialogTitle = stringResource(R.string.dialog_delete_lists_title),
+                iconId = R.drawable.ic_warring_24
+            )
+        }
+
+        if (state.isOpenedDeleteItemDialog) {
+            val targetName = state.shoppingLists
+                .firstOrNull { it.id == state.targetId }
+                ?.name ?: ""
+
+            SLDialog.SLDeleteDialog(
+                onDismissRequest = { onEvent(ShoppingListEvent.DeleteItemDismiss) },
+                onConfirmation = { onEvent(ShoppingListEvent.DeleteItemConfirm) },
+                dialogTitle = stringResource(
+                    R.string.dialog_delete_product_list_title,
+                    targetName
+                ),
+                iconId = R.drawable.ic_warring_24
+            )
         }
     }
 }
@@ -243,13 +240,13 @@ private fun EmptyState(
         )
         Spacer(Modifier.height(48.dp))
         Text(
-            text = "У вас пока нет списков",
+            text = stringResource(R.string.main_placeholder_title),
             style = SLTheme.typography.titleMedium,
             color = SLTheme.colors.onSurface
         )
         Spacer(Modifier.height(8.dp))
         Text(
-            "Нажмите на кнопку + ниже, чтобы создать свой первый список",
+            stringResource(R.string.main_placeholder_content),
             style = SLTheme.typography.bodyMedium,
             color = SLTheme.colors.onSurface,
             textAlign = TextAlign.Center
@@ -262,9 +259,10 @@ private fun EmptyState(
 private fun Lists(
     modifier: Modifier = Modifier,
     content: List<ShoppingList>,
-    onCopy: () -> Unit,
-    onEdit: () -> Unit,
-    onDelete: () -> Unit,
+    onClickItem: (Long) -> Unit,
+    onCopy: (Long) -> Unit,
+    onEdit: (Long) -> Unit,
+    onDelete: (Long) -> Unit,
     onIconClick: (Long) -> Unit,
 ) {
     LazyColumn(
@@ -274,6 +272,7 @@ private fun Lists(
     ) {
         items(content, key = { it.id }) { item ->
             ElevatedCard(
+                modifier = Modifier.clickable { onClickItem(item.id) },
                 colors = CardDefaults.cardColors(
                     containerColor = SLTheme.colors.inverseOnSurface,
                     contentColor = SLTheme.colors.onSurface
@@ -285,8 +284,8 @@ private fun Lists(
                     horizontalArrangement = Arrangement.Start,
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
-                    SLButton.SLCircularIconSwitchableButton(
-                        iconRes = item.icon,
+                    SLButton.SLCircularIconButton(
+                        iconRes = item.icon ?: R.drawable.ic_celebration_24,
                         onClick = { onIconClick(item.id) }
                     )
                     Spacer(Modifier.width(8.dp))
@@ -298,9 +297,9 @@ private fun Lists(
                     )
                     Spacer(Modifier.width(8.dp))
                     SLButton.SLOverflowMenuButton(
-                        onCopy = onCopy,
-                        onEdit = onEdit,
-                        onDelete = onDelete
+                        onCopy = { onCopy(item.id) },
+                        onEdit = { onEdit(item.id) },
+                        onDelete = { onDelete(item.id) }
                     )
                 }
             }
@@ -355,12 +354,9 @@ private fun IconPickerBottomSheet(
                     )
                 }
             }
-            Spacer(Modifier.windowInsetsBottomHeight(WindowInsets.navigationBars))
-
         }
     }
 }
-
 
 @Preview(showBackground = true, showSystemUi = true)
 @Composable
@@ -377,7 +373,6 @@ private fun PreviewShoppingListScreenLight() {
                 ),
                 isOpenedIconPicker = false
             ),
-            action = null,
             onEvent = {}
         )
     }
@@ -388,11 +383,7 @@ private fun PreviewShoppingListScreenLight() {
 private fun PreviewShoppingListScreen() {
     SLTheme(darkTheme = false) {
         ShoppingListScreen(
-
             viewModel = ShoppingListViewModel(),
-            onShowSnackBarRequested = {
-
-            }
         )
     }
 }

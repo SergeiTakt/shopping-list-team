@@ -1,7 +1,7 @@
 package com.example.shoppinglist.feature.shoppinglist
 
-import android.util.Log
 import com.example.shoppinglist.base.BaseViewModel
+import com.example.shoppinglist.feature.shoppinglist.model.ShoppingList
 import com.example.shoppinglist.feature.shoppinglist.model.ShoppingListAction
 import com.example.shoppinglist.feature.shoppinglist.model.ShoppingListEvent
 import com.example.shoppinglist.feature.shoppinglist.model.ShoppingListState
@@ -11,89 +11,225 @@ class ShoppingListViewModel :
     BaseViewModel<ShoppingListEvent, ShoppingListAction, ShoppingListState>(
         state = ShoppingListState()
     ) {
+    private var lastId: Long = 1;
+
     override val tag = ShoppingListViewModel::class.simpleName ?: ""
 
     override fun obtainEvent(event: ShoppingListEvent) {
         when (event) {
             ShoppingListEvent.AddClick -> {
-                _action.update { ShoppingListAction.ShowAddClick }
+                _state.update { s -> s.copy(isOpenedAddDialog = true) }
             }
 
-            ShoppingListEvent.AddConfirm -> {
-                _action.update { ShoppingListAction.ShowAddConfirm }
+            is ShoppingListEvent.AddConfirm -> {
+                val addName = state.value.newName.trim()
+
+                if (addName.isBlank()) {
+                    _state.update { s ->
+                        s.copy(
+                            addNameError = true
+                        )
+                    }
+                } else {
+                    _state.update { s ->
+                        s.copy(
+                            shoppingLists = listOf(
+                                ShoppingList(
+                                    id = lastId++,
+                                    name = addName,
+                                )
+                            ) + s.shoppingLists,
+                            isOpenedAddDialog = false,
+                            newName = ""
+                        )
+                    }
+                }
             }
 
             ShoppingListEvent.AddDismiss -> {
-                _action.update { ShoppingListAction.ShowAddDismiss }
+                _state.update { s ->
+                    s.copy(
+                        isOpenedAddDialog = false,
+                        newName = "",
+                        addNameError = false
+                    )
+                }
             }
 
-            ShoppingListEvent.DeleteConfirm -> {
-                _action.update { ShoppingListAction.ShowDeleteConfirm }
+            is ShoppingListEvent.AddNameChanged -> {
+                _state.update { s ->
+                    s.copy(
+                        newName = event.value,
+                        addNameError = false
+                    )
+                }
             }
 
-            ShoppingListEvent.DeleteDismiss -> {
-                _action.update { ShoppingListAction.ShowDeleteDismiss }
-            }
+            is ShoppingListEvent.EditClick -> {
+                val element = state.value.shoppingLists.find { it.id == event.itemId }
+                val elementName = element?.name ?: ""
 
-            ShoppingListEvent.EditClick -> {
-                _action.update { ShoppingListAction.ShowEditClick }
+                _state.update { s ->
+                    s.copy(
+                        editName = elementName,
+                        targetId = event.itemId,
+                        isOpenedEditDialog = true
+                    )
+                }
             }
 
             ShoppingListEvent.EditConfirm -> {
-                _action.update { ShoppingListAction.ShowEditConfirm }
+                val editName = state.value.editName.trim()
+                val id = state.value.targetId
+
+                if (editName.isBlank()) {
+                    _state.update { s ->
+                        s.copy(
+                            editNameError = true
+                        )
+                    }
+                } else {
+                    _state.update { s ->
+                        s.copy(
+                            shoppingLists = s.shoppingLists.map {
+                                if (it.id == id) it.copy(name = editName) else it
+                            },
+                            isOpenedEditDialog = false,
+                            newName = "",
+                            targetId = null
+                        )
+                    }
+                }
             }
 
             ShoppingListEvent.EditDismiss -> {
-                _action.update { ShoppingListAction.ShowEditDismiss }
+                _state.update { s ->
+                    s.copy(
+                        isOpenedEditDialog = false,
+                        editNameError = false,
+                        targetId = null
+                    )
+                }
             }
 
             is ShoppingListEvent.EditNameChanged -> {
-                _state.update { it.copy(editName = event.value) }
+                _state.update { s ->
+                    s.copy(
+                        editName = event.value,
+                        editNameError = false
+                    )
+                }
             }
 
             is ShoppingListEvent.IconClick -> {
-                _state.update { it.copy(isOpenedIconPicker = true) }
+                _state.update { s ->
+                    s.copy(
+                        isOpenedIconPicker = true,
+                        targetId = event.itemId
+                    )
+                }
             }
 
             is ShoppingListEvent.IconSelected -> {
-                _state.update { it.copy(isOpenedIconPicker = false) }
-                _action.update { ShoppingListAction.ShowIconSelected(event.icon) }
+                val id = state.value.targetId
+
+                _state.update { s ->
+                    s.copy(
+                        shoppingLists = s.shoppingLists.map {
+                            if (it.id == id) it.copy(icon = event.icon) else it
+                        },
+                        isOpenedIconPicker = false
+                    )
+                }
             }
 
             ShoppingListEvent.IconSheetDismiss -> {
-                _state.update { it.copy(isOpenedIconPicker = false) }
+                _state.update { s ->
+                    s.copy(
+                        isOpenedIconPicker = false,
+                        targetId = null
+                    )
+                }
             }
 
             is ShoppingListEvent.ItemClick -> {
-                _action.update { ShoppingListAction.ShowItemClick }
-            }
-
-            ShoppingListEvent.Load -> {
-                _state.update { it.copy(isLoading = true) }
-            }
-
-            is ShoppingListEvent.NameChanged -> {
-                _state.update { it.copy(newName = event.value) }
+                _action.tryEmit(ShoppingListAction.ShowItemClick)
             }
 
             ShoppingListEvent.DeleteAll -> {
-                _action.update { ShoppingListAction.ShowDeleteAll }
+                _state.update {
+                    it.copy(
+                        isOpenedDeleteAllDialog = true
+                    )
+                }
             }
 
-            ShoppingListEvent.DeleteItem -> {
-                _action.update { ShoppingListAction.ShowDeleteItem }
+            ShoppingListEvent.DeleteAllConfirm -> {
+                _state.update { s ->
+                    s.copy(
+                        shoppingLists = emptyList(),
+                        isOpenedDeleteAllDialog = false
+                    )
+                }
             }
 
-            ShoppingListEvent.Search -> {
-                _action.update { ShoppingListAction.ShowSearch }
+            ShoppingListEvent.DeleteAllDismiss -> {
+                _state.update {
+                    it.copy(
+                        isOpenedDeleteAllDialog = false
+                    )
+                }
+            }
+
+            is ShoppingListEvent.DeleteItem -> {
+                _state.update { s ->
+                    s.copy(
+                        isOpenedDeleteItemDialog = true,
+                        targetId = event.itemId,
+                    )
+                }
+            }
+
+            ShoppingListEvent.DeleteItemConfirm -> {
+                _state.update { s ->
+                    val id = s.targetId
+                    if (id == null) {
+                        s.copy(isOpenedDeleteItemDialog = false)
+                    } else {
+                        s.copy(
+                            shoppingLists = s.shoppingLists.filterNot { it.id == id },
+                            isOpenedDeleteItemDialog = false,
+                            targetId = null,
+                        )
+                    }
+                }
+            }
+
+            ShoppingListEvent.DeleteItemDismiss -> {
+                _state.update { s ->
+                    s.copy(
+                        isOpenedDeleteItemDialog = false,
+                        targetId = null
+                    )
+                }
             }
 
             ShoppingListEvent.ThemeChange -> {
-                _action.update { ShoppingListAction.ShowThemeChanged }
+                _action.tryEmit( ShoppingListAction.ShowThemeChanged )
             }
 
-            ShoppingListEvent.CopyClick -> {
-                _action.update { ShoppingListAction.ShowCopyClick }
+            is ShoppingListEvent.CopyClick -> {
+                val element = state.value.shoppingLists.find { it.id == event.itemId }
+                _state.update { s ->
+                    s.copy(
+                        shoppingLists = listOf(
+                            ShoppingList(
+                                id = lastId++,
+                                name = element?.name ?: "",
+                            )
+                        ) + s.shoppingLists,
+                    )
+                }
             }
         }
     }
