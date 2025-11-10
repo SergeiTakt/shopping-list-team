@@ -70,6 +70,7 @@ fun SwipeableNoteItem(
     )
 
     SwipeableItemWithActions(
+        modifier = modifier,
         actions = noteButtons,
         fullSwipeActionIcon = {
             Icon(

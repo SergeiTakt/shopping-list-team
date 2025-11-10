@@ -12,6 +12,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
 import com.example.shoppinglist.core.uiLibrary.swipe.NoteListExample
 import com.example.shoppinglist.core.uiLibrary.swipe.ProductListExample
+import com.example.shoppinglist.core.uiLibrary.textField.SLTextFieldExamples
 import com.example.shoppinglist.ui.theme.SLTheme
 
 class MainActivity : ComponentActivity() {
@@ -25,8 +26,9 @@ class MainActivity : ComponentActivity() {
                         .fillMaxSize(),
                     containerColor = SLTheme.colors.surface
                 ) { innerPadding ->
-                    NoteListExample()
+                    //NoteListExample()
                     //ProductListExample()
+                    SLTextFieldExamples()
                     /*Greeting(
                         name = "Android",
                         modifier = Modifier.padding(innerPadding)

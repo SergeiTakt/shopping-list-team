@@ -20,9 +20,9 @@ import com.example.shoppinglist.ui.theme.SLTheme
 fun SwipeableProductItem(
     title: String,
     onEdit: () -> Unit,
+    onCheckedChange: (Boolean) -> Unit,
     modifier: Modifier = Modifier,
     onConfirmDeleteRequest: ((() -> Unit) -> Unit)? = null,
-    onCheckedChange: (Boolean) -> Unit,
     subtitle: String? = null,
     checked: Boolean = false,
 ) {
@@ -55,6 +55,7 @@ fun SwipeableProductItem(
     )
 
     SwipeableItemWithActions(
+        modifier = modifier,
         actions = productButtons,
         fullSwipeActionIcon = {
             Icon(

@@ -92,7 +92,11 @@ fun SLButton.SLSortSelector(
                 )
             },
             colors = ListItemDefaults.colors(
-                containerColor = if (expanded) SLTheme.colors.secondaryContainer else SLTheme.colors.surfaceContainerLow,
+                containerColor = if (expanded) {
+                    SLTheme.colors.secondaryContainer
+                } else {
+                    SLTheme.colors.surfaceContainerLow
+                },
                 headlineColor = SLTheme.colors.onSurface,
                 supportingColor = SLTheme.colors.onSurface,
                 overlineColor = SLTheme.colors.onSurfaceVariant,
@@ -138,7 +142,9 @@ fun SortPopupAnimated(
             onDismissRequest = onDismissRequest
         ) {
             AnimatedVisibility(
-                modifier = Modifier.shadow(3.dp, shape, clip = false) .background(SLTheme.colors.surfaceContainer, shape),
+                modifier = Modifier
+                    .shadow(3.dp, shape, clip = false)
+                    .background(SLTheme.colors.surfaceContainer, shape),
                 visibleState = visState,
                 enter = fadeIn() + expandVertically(expandFrom = Alignment.Bottom),
                 exit = fadeOut() + shrinkVertically(shrinkTowards = Alignment.Bottom)

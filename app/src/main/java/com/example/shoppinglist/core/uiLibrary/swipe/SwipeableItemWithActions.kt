@@ -13,8 +13,8 @@ import com.example.shoppinglist.core.uiLibrary.swipe.model.SwipeAction
 @Composable
 fun SwipeableItemWithActions(
     actions: List<SwipeAction>,
-    modifier: Modifier = Modifier,
     fullSwipeActionIcon: @Composable () -> Unit,
+    modifier: Modifier = Modifier,
     onConfirmDeleteRequest: ((() -> Unit) -> Unit)? = null,
     content: @Composable () -> Unit,
 ) {

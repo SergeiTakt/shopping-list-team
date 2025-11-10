@@ -27,7 +27,7 @@ fun SLButton.SLPrimaryButton(
             containerColor = SLTheme.colors.primary,
             contentColor = SLTheme.colors.onPrimary
         ),
-        shape = RoundedCornerShape(100),
+        shape = RoundedCornerShape(100.dp),
         contentPadding = PaddingValues(horizontal = 24.dp, vertical = 10.dp)
     ) {
         Text(

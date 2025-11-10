@@ -73,7 +73,7 @@ fun NoteListExample(
     }
 
     Column(
-        modifier = Modifier
+        modifier = modifier
             .fillMaxSize()
             .padding(top = 32.dp)
     ) {
