@@ -2,7 +2,11 @@ package com.example.shoppinglist.ui.theme
 
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.material3.ColorScheme
+import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.LocalRippleConfiguration
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.RippleConfiguration
+import androidx.compose.material3.RippleDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.remember
@@ -145,6 +149,7 @@ object SLTheme {
         get() = LocalSLTypography.current
 }
 
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun ProvideTheme(
     colors: SLColors,
@@ -156,9 +161,18 @@ fun ProvideTheme(
 
     val slTypography = remember { typography }
 
+    val rippleColor = colors.onSurfaceVariant
+    val rippleConfig = remember(rippleColor) {
+        RippleConfiguration(
+            color = rippleColor,
+            rippleAlpha = RippleDefaults.RippleAlpha
+        )
+    }
+
     CompositionLocalProvider(
         LocalSLColors provides colorPalette,
         LocalSLTypography provides slTypography,
+        LocalRippleConfiguration provides rippleConfig,
         content = content
     )
 }
@@ -170,6 +184,7 @@ private val LocalSLColors = staticCompositionLocalOf<SLColors> {
 private val LocalSLTypography = staticCompositionLocalOf<SLTypography> {
     error("No Typography provided")
 }
+
 
 fun debugColors(
     debugColor: Color = Color.Magenta

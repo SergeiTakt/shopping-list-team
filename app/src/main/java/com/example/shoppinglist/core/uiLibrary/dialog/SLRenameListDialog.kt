@@ -17,9 +17,12 @@ import com.example.shoppinglist.ui.theme.SLTheme
 
 @Composable
 fun SLDialog.SLRenameListDialog(
+    text: String,
+    onTextChange: (String) -> Unit,
     onDismissRequest: () -> Unit,
     onConfirmation: () -> Unit,
     modifier: Modifier = Modifier,
+    isError: Boolean = false,
 ) {
     SLDialog.SLDialogWithContent(
         modifier = modifier,
@@ -32,7 +35,11 @@ fun SLDialog.SLRenameListDialog(
                     color = SLTheme.colors.onSurface
                 )
                 Spacer(modifier = Modifier.height(16.dp))
-                SLTextField.SLCreateListTextField()
+                SLTextField.SLCreateListTextField(
+                    value = text,
+                    onValueChange = onTextChange,
+                    isError = isError,
+                )
             }
         },
         dismissButton = {
