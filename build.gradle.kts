@@ -6,5 +6,6 @@ plugins {
     alias(libs.plugins.detekt) apply false
     alias(libs.plugins.androidx.room) apply false
     alias(libs.plugins.devtoolsKsp) apply false
+    alias(libs.plugins.kotlin.serialization) apply false
 }
 

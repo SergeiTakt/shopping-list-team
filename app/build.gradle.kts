@@ -7,6 +7,7 @@ plugins {
     alias(libs.plugins.detekt)
     alias(libs.plugins.androidx.room)
     alias(libs.plugins.devtoolsKsp)
+    alias(libs.plugins.kotlin.serialization)
 }
 detekt {
     toolVersion = "1.23.8"
@@ -95,4 +96,8 @@ dependencies {
     implementation(libs.kotlinx.coroutines.android)
     implementation(libs.kotlinx.collections.immutable)
     // endregion
+
+    // serialization
+    implementation(libs.gson)
+    implementation( libs.kotlinx.serialization.json)
 }

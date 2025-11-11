@@ -30,4 +30,14 @@
     <string name="delete_btn">Удалить</string>
     <string name="rename_btn">Переименовать</string>
 
+    <string-array name="units">
+        <item>л</item>
+        <item>мл</item>
+        <item>уп</item>
+        <item>пач</item>
+        <item>шт</item>
+        <item>кг</item>
+        <item>г</item>
+    </string-array>
+
 </resources>

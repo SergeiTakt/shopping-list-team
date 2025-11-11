@@ -1,0 +1,20 @@
+package com.example.shoppinglist.feature.shoppinglist.domain.api.interactor
+
+import com.example.shoppinglist.base.Failure
+import com.example.shoppinglist.base.Resource
+import com.example.shoppinglist.feature.base.domainModels.ShoppingList
+import kotlinx.coroutines.flow.Flow
+
+interface ShoppingListInteractor {
+    suspend fun addShoppingList(shoppingList: ShoppingList)
+
+    suspend fun deleteShoppingList(shoppingList: ShoppingList)
+
+    suspend fun updateShoppingList(shoppingList: ShoppingList)
+
+    fun getAllShoppingLists(): Flow<Resource<List<ShoppingList>, Failure>>
+
+    fun getShoppingListNameById(shoppingListId: Int): Flow<Resource<String, Failure>>
+
+    suspend fun deleteAllShoppingLists()
+}
