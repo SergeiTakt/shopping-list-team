@@ -71,7 +71,7 @@ fun SLTheme(
     content: @Composable () -> Unit,
 ) {
     val customColors = if (darkTheme) DarkColorPalette else LightColorPalette
-    val typography = SLTypography(
+    val typography = Type(
         titleLarge = TextStyle(
             fontFamily = FontFamily.Default,
             fontWeight = FontWeight.Normal,
@@ -136,7 +136,7 @@ object SLTheme {
         @Composable
         get() = LocalSLColors.current
 
-    val typography: SLTypography
+    val typography: Type
         @Composable
         get() = LocalSLTypography.current
 }
@@ -144,7 +144,7 @@ object SLTheme {
 @Composable
 fun ProvideTheme(
     colors: SLColors,
-    typography: SLTypography,
+    typography: Type,
     content: @Composable () -> Unit,
 ) {
     val colorPalette = remember { colors }
@@ -163,7 +163,7 @@ private val LocalSLColors = staticCompositionLocalOf<SLColors> {
     error("No ColorPalette provided")
 }
 
-private val LocalSLTypography = staticCompositionLocalOf<SLTypography> {
+private val LocalSLTypography = staticCompositionLocalOf<Type> {
     error("No Typography provided")
 }
 

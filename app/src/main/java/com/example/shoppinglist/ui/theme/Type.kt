@@ -7,7 +7,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.text.TextStyle
 
 @Stable
-class SLTypography(
+class Type(
     titleLarge: TextStyle,
     titleMedium: TextStyle,
     headlineSmall: TextStyle,

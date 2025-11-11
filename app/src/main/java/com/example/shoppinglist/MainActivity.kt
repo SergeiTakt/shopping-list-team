@@ -10,7 +10,6 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
-import com.example.shoppinglist.core.uiLibrary.dialog.SLDialogExamples
 import com.example.shoppinglist.feature.products.presentation.ProductsScreen
 import com.example.shoppinglist.feature.products.presentation.ProductsViewModel
 import com.example.shoppinglist.ui.theme.SLTheme
