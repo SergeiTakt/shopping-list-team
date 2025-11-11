@@ -348,7 +348,7 @@ private fun IconPickerBottomSheet(
             FlowRow(
                 modifier = Modifier
                     .wrapContentWidth()
-                    .padding(vertical = 24.dp),
+                    .padding(vertical = 24.dp, horizontal = 12.dp),
                 horizontalArrangement = Arrangement.spacedBy(16.dp),
                 verticalArrangement = Arrangement.spacedBy(16.dp)
             ) {
