@@ -5,25 +5,32 @@ import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
-import com.example.shoppinglist.ui.theme.ShoppingListTheme
+import com.example.shoppinglist.core.uiLibrary.dialog.SLDialogExamples
+import com.example.shoppinglist.ui.theme.SLTheme
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         setContent {
-            ShoppingListTheme {
-                Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
-                    Greeting(
+            SLTheme {
+                Scaffold(
+                    modifier = Modifier
+                        .fillMaxSize(),
+                    containerColor = SLTheme.colors.surface
+                ) { innerPadding ->
+                    //SLTextFieldExamples()
+                    // просто для демоснстрации функционала, потом эту функцию удалим
+                    SLDialogExamples()
+                    /*Greeting(
                         name = "Android",
                         modifier = Modifier.padding(innerPadding)
-                    )
+                    )*/
                 }
             }
         }
@@ -34,14 +41,16 @@ class MainActivity : ComponentActivity() {
 fun Greeting(name: String, modifier: Modifier = Modifier) {
     Text(
         text = "Hello $name!",
-        modifier = modifier
+        style = SLTheme.typography.titleLarge,
+        color = SLTheme.colors.onSurface,
+        modifier = modifier,
     )
 }
 
 @Preview(showBackground = true)
 @Composable
 fun GreetingPreview() {
-    ShoppingListTheme {
+    SLTheme {
         Greeting("Android")
     }
 }

@@ -1,3 +1,33 @@
 <resources>
     <string name="app_name">Shopping List</string>
+    <string name="back">Назад</string>
+    <string name="more_option">Больше опций</string>
+    <string name="copy">Копировать</string>
+    <string name="edit">Редактировать</string>
+    <string name="delete">Удалить</string>
+
+    <string name="alert_dialog_icon_description">Предупреждение</string>
+    <string name="unit_text_field_icon_description">Открыть/свернуть список единиц измерения</string>
+
+    <string name="dialog_new_list_title">Добавление списка</string>
+    <string name="dialog_rename_list_text">Переименование списка</string>
+    <string name="dialog_delete_lists_title">Удалить все списки?</string>
+    <string name="dialog_delete_product_list_title">Удалить список «%1$s»?</string>
+    <string name="dialog_rename_list_title">Переименование список</string>
+
+    <string name="new_list_placeholder">Новый список</string>
+    <string name="new_list_label">Название списка</string>
+
+    <string name="product_placeholder">Добавить новый товар</string>
+    <string name="product_label">Товар</string>
+    <string name="count_placeholder">Количество</string>
+    <string name="count_label">Количество</string>
+    <string name="unit_placeholder">Единицы</string>
+    <string name="unit_label">Единицы</string>
+
+    <string name="cancel_btn">Отмена</string>
+    <string name="create_btn">Создать</string>
+    <string name="delete_btn">Удалить</string>
+    <string name="rename_btn">Переименовать</string>
+
 </resources>
