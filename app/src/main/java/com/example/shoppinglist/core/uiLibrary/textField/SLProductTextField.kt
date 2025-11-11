@@ -12,12 +12,12 @@ import com.example.shoppinglist.ui.theme.SLTheme
 
 @Composable
 fun SLTextField.SLProductTextField(
-    text: String,
     onValueChange: (String) -> Unit,
     modifier: Modifier = Modifier,
+    text: String? = null,
 ) {
     // Сохраняю состояние только пока нет viewModel
-    var curText by remember { mutableStateOf("") }
+    var curText by remember { mutableStateOf(text ?: "") }
 
     SLBaseTextField(
         modifier = modifier,
