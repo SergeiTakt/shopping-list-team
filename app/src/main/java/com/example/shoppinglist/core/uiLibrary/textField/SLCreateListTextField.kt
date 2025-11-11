@@ -1,6 +1,7 @@
 package com.example.shoppinglist.core.uiLibrary.textField
 
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -12,11 +13,13 @@ import com.example.shoppinglist.ui.theme.SLTheme
 
 @Composable
 fun SLTextField.SLCreateListTextField(
+    onValueChanged: (String) -> Unit,
     modifier: Modifier = Modifier,
+    text: String? = null,
 ) {
     // Сохраняю состояние только пока нет viewModel
     // здесь можно оставить сохранение, т.к. у нас нет логики для контроля содержимого поля ввода
-    var curText by remember { mutableStateOf("") }
+    var curText by remember { mutableStateOf(text ?: "") }
 
     SLBaseTextField(
         modifier = modifier,
@@ -25,6 +28,7 @@ fun SLTextField.SLCreateListTextField(
         label = stringResource(R.string.new_list_label),
         onValueChange = { newText ->
             curText = newText
+            onValueChanged(newText)
         },
         colorDetails = TextFieldColorDetails(
             emptyUnfocusedLabelTextColor = SLTheme.colors.onSurfaceVariant,
@@ -33,5 +37,4 @@ fun SLTextField.SLCreateListTextField(
             unfocusedTextColor = SLTheme.colors.onSurfaceVariant
         ),
     )
-
 }

@@ -28,7 +28,7 @@ fun SLButton.SLSecondaryButton(
             containerColor = SLTheme.colors.secondaryContainer,
             contentColor = SLTheme.colors.onSecondaryContainer
         ),
-        shape = RoundedCornerShape(100),
+        shape = RoundedCornerShape(100.dp),
         contentPadding = PaddingValues(horizontal = 24.dp, vertical = 10.dp)
     ) {
         Text(

@@ -27,7 +27,7 @@ fun SLButton.SLCircularIconButton(
 ) {
     IconButton(
         modifier = modifier
-            .size(height = 48.dp, width = 48.dp),
+            .size(height = 40.dp, width = 40.dp),
         enabled = enabled,
         colors = IconButtonDefaults.iconButtonColors(
             containerColor = SLTheme.colors.secondaryContainer,

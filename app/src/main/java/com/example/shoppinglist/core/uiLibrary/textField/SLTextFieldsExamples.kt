@@ -18,7 +18,7 @@ fun SLTextFieldExamples() {
             text = "Поле ввода для создание нового списка",
             modifier = Modifier.padding(vertical = 8.dp)
         )
-        SLTextField.SLCreateListTextField()
+        SLTextField.SLCreateListTextField(onValueChanged = {})
 
         Spacer(modifier = Modifier.height(24.dp))
 
