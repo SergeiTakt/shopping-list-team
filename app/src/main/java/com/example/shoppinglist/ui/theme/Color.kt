@@ -7,7 +7,7 @@ val Black = Color(0xFF000000) // dark/on-primary-container //dark/on-secondary-c
 
 //Light Theme
 val Orange50 = Color(0xFFFFF1E7)// light/surface-container-low
-val Red50 = Color(  0xFFF4E6DA) // light/surface-container-high
+val Red50 = Color(0xFFF4E6DA) // light/surface-container-high
 val Brown50 = Color(0xFFEEE0D5)// light/surface-container-highest
 val Pink50 = Color(0xFFFFF8F4) // light/surface
 val Orange50_2 = Color(0xFFFAEBE0)// light/surface-container
