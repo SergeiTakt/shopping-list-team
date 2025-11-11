@@ -348,12 +348,13 @@ private fun IconPickerBottomSheet(
             FlowRow(
                 modifier = Modifier
                     .wrapContentWidth()
-                    .padding(12.dp),
+                    .padding(vertical = 24.dp),
                 horizontalArrangement = Arrangement.spacedBy(16.dp),
                 verticalArrangement = Arrangement.spacedBy(16.dp)
             ) {
                 iconIds.forEach { icon ->
                     SLButton.SLCircularIconButton(
+                        modifier = Modifier.padding(4.dp),
                         iconRes = icon,
                         onClick = { onPick(icon) }
                     )
