@@ -1,30 +1,40 @@
 package com.example.shoppinglist.core.uiLibrary.textField
 
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.DropdownMenuItem
+import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.ExposedDropdownMenuBox
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalFocusManager
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.unit.dp
 import com.example.shoppinglist.R
 import com.example.shoppinglist.ui.theme.SLTheme
 
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun SLTextField.SLUnitTextField(
     text: String,
     onValueChange: (String) -> Unit,
     modifier: Modifier = Modifier,
+    units: List<String> = emptyList(),
 ) {
-    // Сохраняю состояние только пока нет viewModel
-    var curText by remember { mutableStateOf(text ?: "") }
     var expanded by remember { mutableStateOf(false) }
     val focus = LocalFocusManager.current
 
-    LaunchedEffect(text) { if (text != curText) curText = text }
-
-    val filtered = remember(curText, units) {
-        val q = curText.trim().lowercase()
+    val filtered = remember(text, units) {
+        val q = text.trim().lowercase()
         if (q.isEmpty()) units else units.filter { it.lowercase().startsWith(q) }
     }
 
@@ -35,11 +45,10 @@ fun SLTextField.SLUnitTextField(
     ) {
         SLBaseTextField(
             modifier = modifier.menuAnchor(),
-            value = curText,
+            value = text,
             placeholder = stringResource(R.string.unit_placeholder),
             label = stringResource(R.string.unit_label),
             onValueChange = { newText ->
-                curText = newText
                 onValueChange(newText)
                 if (!expanded) expanded = true
             },
@@ -91,7 +100,6 @@ fun SLTextField.SLUnitTextField(
                         )
                     },
                     onClick = {
-                        curText = unit
                         onValueChange(unit)
                         expanded = false
                         focus.clearFocus()

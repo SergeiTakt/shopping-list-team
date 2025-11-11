@@ -4,6 +4,8 @@ sealed interface ProductsEvent {
     object OnFloatingAddButtonClick : ProductsEvent
     object OnFloatingOkButtonClick : ProductsEvent
     object OnOverflowMenuClick : ProductsEvent
-    data class OnProductClick(val id: Int) : ProductsEvent
+    class OnProductClick(val id: Int) : ProductsEvent
+    class OnProductDelete(val id: Int) : ProductsEvent
+    class OnProductEdit(val id: Int) : ProductsEvent
     object OnBackClick : ProductsEvent
 }

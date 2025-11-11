@@ -6,11 +6,9 @@ sealed interface BottomSheetEvent : ProductsEvent {
 
     sealed interface ProductBottomSheetEvent : BottomSheetEvent {
         object HideBottomSheet : ProductBottomSheetEvent
-        class ProductNameChanged(val id: Int? = null, val name: String) : ProductBottomSheetEvent
-        class ProductQuantityChanged(val id: Int? = null, val quantity: String) :
-            ProductBottomSheetEvent
-
-        class ProductUnitChanged(val id: Int? = null, val unit: String) : ProductBottomSheetEvent
+        class ProductNameChanged(val name: String) : ProductBottomSheetEvent
+        class ProductQuantityChanged(val quantity: String) : ProductBottomSheetEvent
+        class ProductUnitChanged(val unit: String) : ProductBottomSheetEvent
     }
 
     sealed interface OverflowBottomSheetEvent : BottomSheetEvent {

@@ -36,4 +36,15 @@
     <string name="сlear_purchased">Очистить купленные</string>
     <string name="delete_all_purchased_items">Удалить всe купленные товары?</string>
     <string name="delete_all_products">Удалить все товары?</string>
+    <string name="coming_soon">Скоро!</string>
+    <string name="unit_kilogram">кг</string>
+    <string name="unit_gram">г</string>
+    <string name="unit_litre">л</string>
+    <string name="unit_millilitre">мл</string>
+    <string name="unit_package">уп</string>
+    <string name="unit_pack">пач</string>
+    <string name="unit_thing">шт</string>
+    <string name="product_name_not_be_empty">Название товара не может быть пустым</string>
+    <string name="product_list_empty">Список товаров пуст</string>
+    <string name="not_purchased_products">Нет купленных товаров</string>
 </resources>

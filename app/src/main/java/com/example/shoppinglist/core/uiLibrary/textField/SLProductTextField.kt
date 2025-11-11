@@ -14,18 +14,14 @@ import com.example.shoppinglist.ui.theme.SLTheme
 fun SLTextField.SLProductTextField(
     onValueChange: (String) -> Unit,
     modifier: Modifier = Modifier,
-    text: String? = null,
+    text: String,
 ) {
-    // Сохраняю состояние только пока нет viewModel
-    var curText by remember { mutableStateOf(text ?: "") }
-
     SLBaseTextField(
         modifier = modifier,
-        value = curText,
+        value = text,
         placeholder = stringResource(R.string.product_placeholder),
         label = stringResource(R.string.product_label),
         onValueChange = { newText ->
-            curText = newText
             onValueChange(newText)
         },
         colorDetails = TextFieldColorDetails(

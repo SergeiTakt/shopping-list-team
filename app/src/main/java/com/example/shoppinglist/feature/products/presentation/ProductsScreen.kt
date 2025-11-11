@@ -1,5 +1,7 @@
 package com.example.shoppinglist.feature.products.presentation
 
+import android.content.Context
+import android.widget.Toast
 import androidx.annotation.DrawableRes
 import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.foundation.background
@@ -15,6 +17,8 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.BottomSheetDefaults
 import androidx.compose.material3.BottomSheetScaffold
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -35,6 +39,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
@@ -51,6 +56,7 @@ import com.example.shoppinglist.core.uiLibrary.buttons.SLOverflowMenuButtonInSho
 import com.example.shoppinglist.core.uiLibrary.buttons.SlFloatingActionButton
 import com.example.shoppinglist.core.uiLibrary.dialog.SLDeleteDialog
 import com.example.shoppinglist.core.uiLibrary.dialog.SLDialog
+import com.example.shoppinglist.core.uiLibrary.swipe.SwipeableProductItem
 import com.example.shoppinglist.feature.products.domain.model.Product
 import com.example.shoppinglist.feature.products.domain.model.ShoppingList
 import com.example.shoppinglist.feature.products.presentation.model.BottomSheetEvent
@@ -66,8 +72,10 @@ fun ProductsScreen(
 ) {
     val state by viewModel.state.collectAsStateWithLifecycle()
     val action by viewModel.action.collectAsStateWithLifecycle()
+    val context = LocalContext.current
 
     ProductsScreen(
+        context = context,
         state = state,
         action = action,
         onEvent = { event ->
@@ -81,6 +89,7 @@ fun ProductsScreen(
 @Composable
 private fun ProductsScreen(
     modifier: Modifier = Modifier,
+    context: Context,
     action: ProductsAction?,
     state: ProductsState,
     onEvent: (ProductsEvent) -> Unit
@@ -107,7 +116,40 @@ private fun ProductsScreen(
     LaunchedEffect(action) {
         when (action) {
             ProductsAction.OverflowBottomSheetAction.SortOptionChanged -> {
+                Toast.makeText(context, context.getText(R.string.coming_soon), Toast.LENGTH_SHORT)
+                    .show()
+            }
 
+            ProductsAction.NavigationBack -> {
+                Toast.makeText(context, context.getText(R.string.coming_soon), Toast.LENGTH_SHORT)
+                    .show()
+            }
+
+            ProductsAction.ProductNameError -> {
+                Toast.makeText(
+                    context,
+                    context.getText(R.string.product_name_not_be_empty),
+                    Toast.LENGTH_SHORT
+                )
+                    .show()
+            }
+
+            ProductsAction.PurchasedProductEmpty -> {
+                Toast.makeText(
+                    context,
+                    context.getText(R.string.not_purchased_products),
+                    Toast.LENGTH_SHORT
+                )
+                    .show()
+            }
+
+            ProductsAction.ShoppingListEmpty -> {
+                Toast.makeText(
+                    context,
+                    context.getText(R.string.product_list_empty),
+                    Toast.LENGTH_SHORT
+                )
+                    .show()
             }
 
             null -> Unit
@@ -126,6 +168,10 @@ private fun ProductsScreen(
         scaffoldState = scaffoldState,
         sheetContent = {
             ProductBottomSheet(
+                context = context,
+                name = state.productName,
+                quantity = state.productQuantity,
+                unit = state.productUnit,
                 onEvent = onEvent
             )
         },
@@ -162,16 +208,7 @@ private fun ProductsScreen(
                                 .padding(outerPadding)
                                 .padding(innerPadding)
                         ) {
-                            if (state.shoppingList?.products != null) {
-                                ProductsContent(
-                                    products = state.shoppingList.products,
-                                    onCheckedChange = { productId ->
-                                        onEvent(ProductsEvent.OnProductClick(productId))
-                                    }
-                                )
-                            }
-
-                            if (state.isEmpty) {
+                            if (state.shoppingList?.products.isNullOrEmpty()) {
                                 ProductsMessage(
                                     iconRes = if (SLTheme.colors.isDark) {
                                         R.drawable.im_product_list_dark
@@ -180,6 +217,11 @@ private fun ProductsScreen(
                                     },
                                     title = stringResource(R.string.the_shopping_list_is_empty_at_the_moment),
                                     subtitle = stringResource(R.string.click_the_plus_button_below_to_add_products)
+                                )
+                            } else {
+                                ProductsContent(
+                                    products = state.shoppingList.products,
+                                    onEvent = onEvent
                                 )
                             }
                         }
@@ -216,6 +258,19 @@ private fun ProductsScreen(
                                 },
                                 onConfirmation = {
                                     onEvent(DialogEvent.DeleteShoppingListDialogEvent.Accept)
+                                }
+                            )
+                        }
+
+                        if (state.isDeleteProductDialogOpen) {
+                            SLDialog.SLDeleteDialog(
+                                dialogTitle = stringResource(R.string.delete),
+                                iconId = R.drawable.ic_warring_24,
+                                onDismissRequest = {
+                                    onEvent(DialogEvent.DeleteProductDialogEvent.Dismiss)
+                                },
+                                onConfirmation = {
+                                    onEvent(DialogEvent.DeleteProductDialogEvent.Accept)
                                 }
                             )
                         }
@@ -303,18 +358,29 @@ private fun ProductsHeader(
 
 @Composable
 private fun ProductsContent(
+    modifier: Modifier = Modifier,
     products: List<Product>,
-    onCheckedChange: (Int) -> Unit
+    onEvent: (ProductsEvent) -> Unit
 ) {
-    products.forEach { product ->
-        SLButton.SLCheckableListItem(
-            title = product.name,
-            subtitle = "${product.quantity} ${product.unit}",
-            checked = product.isPurchased,
-            onCheckedChange = {
-                onCheckedChange(product.id)
-            }
-        )
+    LazyColumn(
+        modifier = modifier.fillMaxSize()
+    ) {
+        items(products, key = { it.id }) { product ->
+            SwipeableProductItem(
+                title = product.name,
+                subtitle = "${product.quantity} ${product.unit}",
+                onEdit = {
+                    onEvent(ProductsEvent.OnProductEdit(product.id))
+                },
+                onCheckedChange = {
+                    onEvent(ProductsEvent.OnProductClick(product.id))
+                },
+                checked = product.isPurchased,
+                onConfirmDeleteRequest = {
+                    onEvent(ProductsEvent.OnProductDelete(product.id))
+                }
+            )
+        }
     }
 }
 
@@ -362,11 +428,10 @@ private fun ProductsMessage(
 private fun ProductsScreenPreview() {
     SLTheme(darkTheme = false) {
         ProductsScreen(
+            context = LocalContext.current,
             state = ProductsState(
-                isEmpty = true,
                 shoppingList = ShoppingList(
                     name = "Shopping List",
-                    products = null,
                     id = 0
                 )
             ),

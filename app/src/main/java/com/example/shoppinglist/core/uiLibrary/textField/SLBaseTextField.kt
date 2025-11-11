@@ -20,6 +20,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.example.shoppinglist.ui.theme.SLTheme
 
@@ -34,7 +35,7 @@ fun SLBaseTextField(
     modifier: Modifier = Modifier,
     focusManager: FocusManager = LocalFocusManager.current,
     onlyNumbers: Boolean = false,
-    trailingIcon: @Composable() (() -> Unit)? = null,
+    trailingIcon: @Composable() (() -> Unit)? = null
 ) {
     var isFocused by remember { mutableStateOf(false) }
     val colors = SLTheme.colors
@@ -61,6 +62,8 @@ fun SLBaseTextField(
         placeholder = {
             Text(
                 text = placeholder,
+                overflow = TextOverflow.Ellipsis,
+                maxLines = 1,
                 style = typography.bodyLarge,
             )
         },
@@ -110,6 +113,8 @@ fun SLBaseTextField(
             ) {
                 Text(
                     text = if (!isFocused && value.isEmpty()) placeholder else label,
+                    overflow = TextOverflow.Ellipsis,
+                    maxLines = 1,
                     style = typography.bodySmall
                 )
             }

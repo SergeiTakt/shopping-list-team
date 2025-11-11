@@ -11,4 +11,9 @@ sealed interface DialogEvent : ProductsEvent {
         object Accept : DeleteShoppingListDialogEvent
         object Dismiss : DeleteShoppingListDialogEvent
     }
+
+    sealed interface DeleteProductDialogEvent : DialogEvent {
+        object Accept : DeleteProductDialogEvent
+        object Dismiss : DeleteProductDialogEvent
+    }
 }
