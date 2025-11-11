@@ -93,7 +93,11 @@ fun SLButton.SLSortSelector(
                 )
             },
             colors = ListItemDefaults.colors(
-                containerColor = if (expanded) SLTheme.colors.secondaryContainer else SLTheme.colors.surfaceContainerLow,
+                containerColor = if (expanded) {
+                    SLTheme.colors.secondaryContainer
+                } else {
+                    SLTheme.colors.surfaceContainerLow
+                },
                 headlineColor = SLTheme.colors.onSurface,
                 supportingColor = SLTheme.colors.onSurface,
                 overlineColor = SLTheme.colors.onSurfaceVariant,

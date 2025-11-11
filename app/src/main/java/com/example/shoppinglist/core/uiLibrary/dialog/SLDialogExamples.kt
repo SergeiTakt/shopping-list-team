@@ -50,9 +50,9 @@ fun SLDialogExamples() {
                     onDismissRequest = {
                         openCreateListDialog.value = false
                     },
-                    onConfirmation = {
+                    onConfirmation = { listName ->
                         openCreateListDialog.value = false
-                        Toast.makeText(context, "Список создан", Toast.LENGTH_SHORT).show()
+                        Toast.makeText(context, "Список $listName создан", Toast.LENGTH_SHORT).show()
                     }
                 )
             }
@@ -76,10 +76,11 @@ fun SLDialogExamples() {
                     onDismissRequest = {
                         openRenameListDialog.value = false
                     },
-                    onConfirmation = {
+                    onConfirmation = { newListName ->
                         openRenameListDialog.value = false
-                        Toast.makeText(context, "Список изменен", Toast.LENGTH_SHORT).show()
-                    }
+                        Toast.makeText(context, "Список изменен на $newListName", Toast.LENGTH_SHORT).show()
+                    },
+                    oldName = "Старое название списка"
                 )
             }
         }
