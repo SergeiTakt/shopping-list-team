@@ -283,6 +283,7 @@ private fun Lists(
                 ) {
                     SLButton.SLCircularIconButton(
                         iconRes = item.icon,
+                        contentDescription = null,
                         onClick = { onIconClick(item.id) }
                     )
                     Spacer(Modifier.width(8.dp))
@@ -346,9 +347,10 @@ private fun IconPickerBottomSheet(
             ) {
                 iconIds.forEach { icon ->
                     SLButton.SLCircularIconButton(
-                        modifier = Modifier.padding(4.dp),
                         iconRes = icon,
-                        onClick = { onPick(icon) }
+                        contentDescription = null,
+                        onClick = { onPick(icon) },
+                        modifier = Modifier.padding(4.dp)
                     )
                 }
             }
