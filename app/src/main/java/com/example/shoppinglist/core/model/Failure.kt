@@ -1,4 +1,4 @@
-package com.example.shoppinglist.base
+package com.example.shoppinglist.core.model
 
 sealed interface Failure {
     data object BadRequest : Failure

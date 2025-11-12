@@ -1,7 +1,7 @@
 package com.example.shoppinglist.feature.shoppinglist.domain.api.repository
 
-import com.example.shoppinglist.base.Failure
-import com.example.shoppinglist.base.Resource
+import com.example.shoppinglist.core.model.Failure
+import com.example.shoppinglist.core.model.Resource
 import com.example.shoppinglist.feature.shoppinglist.domain.model.ShoppingList
 import kotlinx.coroutines.flow.Flow
 

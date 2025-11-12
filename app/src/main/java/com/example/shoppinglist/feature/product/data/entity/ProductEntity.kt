@@ -1,11 +1,23 @@
 package com.example.shoppinglist.feature.product.data.entity
 
 import androidx.room.Entity
+import androidx.room.ForeignKey
+import androidx.room.Index
 import androidx.room.PrimaryKey
 import com.example.shoppinglist.feature.product.domain.model.ProductUnit
+import com.example.shoppinglist.feature.shoppinglist.data.entity.ShoppingListEntity
 
 @Entity(
-    tableName = "product"
+    tableName = "product",
+    foreignKeys = [
+        ForeignKey(
+            entity = ShoppingListEntity::class,
+            parentColumns = ["shopListId"],
+            childColumns = ["shoppingListId"],
+            onDelete = ForeignKey.CASCADE,
+        )
+    ],
+    indices = [Index(value = ["shoppingListId"])]
 )
 data class ProductEntity(
     @PrimaryKey(autoGenerate = true)

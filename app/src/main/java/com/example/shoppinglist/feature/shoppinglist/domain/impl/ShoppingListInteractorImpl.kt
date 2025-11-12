@@ -1,7 +1,7 @@
 package com.example.shoppinglist.feature.shoppinglist.domain.impl
 
-import com.example.shoppinglist.base.Failure
-import com.example.shoppinglist.base.Resource
+import com.example.shoppinglist.core.model.Failure
+import com.example.shoppinglist.core.model.Resource
 import com.example.shoppinglist.feature.shoppinglist.domain.api.interactor.ShoppingListInteractor
 import com.example.shoppinglist.feature.shoppinglist.domain.api.repository.ShoppingListRepository
 import com.example.shoppinglist.feature.shoppinglist.domain.model.ShoppingList

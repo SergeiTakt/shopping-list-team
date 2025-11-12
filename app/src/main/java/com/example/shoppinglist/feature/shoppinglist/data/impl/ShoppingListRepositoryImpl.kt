@@ -2,8 +2,8 @@ package com.example.shoppinglist.feature.shoppinglist.data.impl
 
 import android.database.sqlite.SQLiteException
 import android.util.Log
-import com.example.shoppinglist.base.Failure
-import com.example.shoppinglist.base.Resource
+import com.example.shoppinglist.core.model.Failure
+import com.example.shoppinglist.core.model.Resource
 import com.example.shoppinglist.feature.shoppinglist.data.converter.ShoppingListDBConverter
 import com.example.shoppinglist.feature.shoppinglist.data.dao.ShoppingListDao
 import com.example.shoppinglist.feature.shoppinglist.domain.api.repository.ShoppingListRepository

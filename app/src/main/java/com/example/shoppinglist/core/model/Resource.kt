@@ -1,4 +1,4 @@
-package com.example.shoppinglist.base
+package com.example.shoppinglist.core.model
 
 sealed class Resource<out T, out E> {
     data class Success<T>(val data: T) : Resource<T, Nothing>()

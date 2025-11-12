@@ -2,7 +2,7 @@
   "formatVersion": 1,
   "database": {
     "version": 1,
-    "identityHash": "2608f097a6efe8ba5e6ac688d12c9b1c",
+    "identityHash": "21e773e947c9b54a343779ea51c4592a",
     "entities": [
       {
         "tableName": "shoppingList",
@@ -42,7 +42,7 @@
       },
       {
         "tableName": "product",
-        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`productId` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `shoppingListId` INTEGER NOT NULL, `name` TEXT NOT NULL, `quantity` INTEGER NOT NULL, `unit` INTEGER NOT NULL, `isPurchased` INTEGER NOT NULL, `addedTime` INTEGER NOT NULL, `userOrder` INTEGER NOT NULL)",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`productId` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `shoppingListId` INTEGER NOT NULL, `name` TEXT NOT NULL, `quantity` INTEGER NOT NULL, `unit` INTEGER NOT NULL, `isPurchased` INTEGER NOT NULL, `addedTime` INTEGER NOT NULL, `userOrder` INTEGER NOT NULL, FOREIGN KEY(`shoppingListId`) REFERENCES `shoppingList`(`shopListId`) ON UPDATE NO ACTION ON DELETE CASCADE )",
         "fields": [
           {
             "fieldPath": "productId",
@@ -98,12 +98,36 @@
           "columnNames": [
             "productId"
           ]
-        }
+        },
+        "indices": [
+          {
+            "name": "index_product_shoppingListId",
+            "unique": false,
+            "columnNames": [
+              "shoppingListId"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_product_shoppingListId` ON `${TABLE_NAME}` (`shoppingListId`)"
+          }
+        ],
+        "foreignKeys": [
+          {
+            "table": "shoppingList",
+            "onDelete": "CASCADE",
+            "onUpdate": "NO ACTION",
+            "columns": [
+              "shoppingListId"
+            ],
+            "referencedColumns": [
+              "shopListId"
+            ]
+          }
+        ]
       }
     ],
     "setupQueries": [
       "CREATE TABLE IF NOT EXISTS room_master_table (id INTEGER PRIMARY KEY,identity_hash TEXT)",
-      "INSERT OR REPLACE INTO room_master_table (id,identity_hash) VALUES(42, '2608f097a6efe8ba5e6ac688d12c9b1c')"
+      "INSERT OR REPLACE INTO room_master_table (id,identity_hash) VALUES(42, '21e773e947c9b54a343779ea51c4592a')"
     ]
   }
 }

@@ -1,4 +1,4 @@
-package com.example.shoppinglist.feature.shoppinglist.data
+package com.example.shoppinglist.core.database
 
 import androidx.room.Database
 import androidx.room.RoomDatabase
