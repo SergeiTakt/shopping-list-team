@@ -35,7 +35,9 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.Stable
 import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
@@ -52,7 +54,6 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.example.shoppinglist.R
 import com.example.shoppinglist.core.uiLibrary.buttons.SLBackButton
 import com.example.shoppinglist.core.uiLibrary.buttons.SLButton
-import com.example.shoppinglist.core.uiLibrary.buttons.SLCheckableListItem
 import com.example.shoppinglist.core.uiLibrary.buttons.SLOverflowMenuButtonInShoppingList
 import com.example.shoppinglist.core.uiLibrary.buttons.SlFloatingActionButton
 import com.example.shoppinglist.core.uiLibrary.dialog.SLDeleteDialog
@@ -117,6 +118,8 @@ private fun ProductsScreen(
 
     val screenWidth = configuration.screenWidthDp.dp
     val sheetMaxWidth = screenWidth - 12.dp
+
+    var pendingSwipeReset by remember { mutableStateOf<(() -> Unit)?>(null) }
 
     LaunchedEffect(action) {
         when (action) {
@@ -227,7 +230,10 @@ private fun ProductsScreen(
                             } else {
                                 ProductsContent(
                                     products = state.shoppingList.products,
-                                    onEvent = onEvent
+                                    onEvent = onEvent,
+                                    onDeleteRequest = { reset ->
+                                        pendingSwipeReset = reset
+                                    }
                                 )
                             }
                         }
@@ -273,9 +279,13 @@ private fun ProductsScreen(
                                 dialogTitle = stringResource(R.string.delete),
                                 iconId = R.drawable.ic_warring_24,
                                 onDismissRequest = {
+                                    pendingSwipeReset?.invoke()
+                                    pendingSwipeReset = null
                                     onEvent(DialogEvent.DeleteProductDialogEvent.Dismiss)
                                 },
                                 onConfirmation = {
+                                    pendingSwipeReset?.invoke()
+                                    pendingSwipeReset = null
                                     onEvent(DialogEvent.DeleteProductDialogEvent.Accept)
                                 }
                             )
@@ -366,7 +376,8 @@ private fun ProductsHeader(
 private fun ProductsContent(
     modifier: Modifier = Modifier,
     products: List<Product>,
-    onEvent: (ProductsEvent) -> Unit
+    onEvent: (ProductsEvent) -> Unit,
+    onDeleteRequest: (reset: () -> Unit) -> Unit
 ) {
     LazyColumn(
         modifier = modifier.fillMaxSize()
@@ -382,8 +393,9 @@ private fun ProductsContent(
                     onEvent(ProductsEvent.OnProductClick(product.id))
                 },
                 checked = product.isPurchased,
-                onConfirmDeleteRequest = {
+                onConfirmDeleteRequest = { reset ->
                     onEvent(ProductsEvent.OnProductDelete(product.id))
+                    onDeleteRequest(reset)
                 }
             )
         }

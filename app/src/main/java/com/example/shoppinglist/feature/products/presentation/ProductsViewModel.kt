@@ -29,7 +29,7 @@ class ProductsViewModel : BaseViewModel<ProductsEvent, ProductsAction, ProductsS
                     _action.update { ProductsAction.PurchasedProductEmpty }
                     return
                 }
-                _state.update { it.copy(isDeletePurchasedDialogOpen = true) }
+                _state.update { it.copy(isDeletePurchasedDialogOpen = true, isOverflowBottomSheetOpen = false) }
             }
 
             is BottomSheetEvent.OverflowBottomSheetEvent.DeleteShoppingList -> {
@@ -37,7 +37,7 @@ class ProductsViewModel : BaseViewModel<ProductsEvent, ProductsAction, ProductsS
                     _action.update { ProductsAction.ShoppingListEmpty }
                     return
                 }
-                _state.update { it.copy(isDeleteShoppingListDialogOpen = true) }
+                _state.update { it.copy(isDeleteShoppingListDialogOpen = true, isOverflowBottomSheetOpen = false) }
             }
 
             is BottomSheetEvent.OverflowBottomSheetEvent.SortOptionChanged -> {
