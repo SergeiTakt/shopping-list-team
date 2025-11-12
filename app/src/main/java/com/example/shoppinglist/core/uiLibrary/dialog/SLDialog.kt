@@ -23,15 +23,22 @@ object SLDialog {
     /** CreateListDialog */
     @Composable
     fun SLCreateListDialog(
+        text: String,
+        onTextChange: (String) -> Unit,
         onDismissRequest: () -> Unit,
         onConfirmation: () -> Unit,
         modifier: Modifier = Modifier,
+        isError: Boolean = false,
     ) {
         SLDialogWithContent(
             modifier = modifier,
             onDismissRequest = onDismissRequest,
             dialogTitle = stringResource(R.string.dialog_new_list_title),
-            dialogContent = { SLTextField.SLCreateListTextField() },
+            dialogContent = { SLTextField.SLCreateListTextField(
+                value = text,
+                onValueChange = onTextChange,
+                isError = isError
+            ) },
             iconId = R.drawable.ic_docs_add_on_24,
             dismissButton = {
                 SLButton.SLTextButton(
@@ -51,13 +58,31 @@ object SLDialog {
     /** RenameDialog */
     @Composable
     fun SLRenameListDialog(
+        text: String,
+        onTextChange: (String) -> Unit,
         onDismissRequest: () -> Unit,
         onConfirmation: () -> Unit,
         modifier: Modifier = Modifier,
+        isError: Boolean = false,
     ) {
         SLDialogWithContent(
-            onDismissRequest = onDismissRequest,
             modifier = modifier,
+            onDismissRequest = onDismissRequest,
+            dialogContent = {
+                Column {
+                    Text(
+                        text = stringResource(R.string.dialog_rename_list_title),
+                        style = SLTheme.typography.bodyLarge,
+                        color = SLTheme.colors.onSurface
+                    )
+                    Spacer(modifier = Modifier.height(16.dp))
+                    SLTextField.SLRenameListTextField(
+                        value = text,
+                        onValueChange = onTextChange,
+                        isError = isError,
+                    )
+                }
+            },
             dismissButton = {
                 SLButton.SLTextButton(
                     onClick = onDismissRequest,
@@ -69,17 +94,6 @@ object SLDialog {
                     onClick = onConfirmation,
                     text = stringResource(R.string.rename_btn),
                 )
-            },
-            dialogContent = {
-                Column {
-                    Text(
-                        text = stringResource(R.string.dialog_rename_list_title),
-                        style = SLTheme.typography.bodyLarge,
-                        color = SLTheme.colors.onSurface
-                    )
-                    Spacer(modifier = Modifier.height(16.dp))
-                    SLTextField.SLCreateListTextField()
-                }
             },
         )
     }

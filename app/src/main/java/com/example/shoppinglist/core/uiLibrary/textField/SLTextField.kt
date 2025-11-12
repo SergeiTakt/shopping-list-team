@@ -5,10 +5,13 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.foundation.text.selection.LocalTextSelectionColors
+import androidx.compose.foundation.text.selection.TextSelectionColors
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.OutlinedTextFieldDefaults
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -40,99 +43,118 @@ object SLTextField {
         modifier: Modifier = Modifier,
         focusManager: FocusManager = LocalFocusManager.current,
         onlyNumbers: Boolean = false,
-        trailingIcon: @Composable (() -> Unit)? = null,
+        trailingIcon: @Composable() (() -> Unit)? = null,
+        isError: Boolean = false,
+        supportingText: (@Composable () -> Unit)? = null,
     ) {
         var isFocused by remember { mutableStateOf(false) }
         val colors = SLTheme.colors
         val typography = SLTheme.typography
 
-        OutlinedTextField(
-            modifier = modifier
-                .onFocusChanged { focusState ->
-                    isFocused = focusState.isFocused
-                },
-            value = value,
-            onValueChange = { newValue ->
-                if (onlyNumbers) {
-                    var filteredValue = newValue.filter { it.isDigit() }
-                    if (filteredValue.length > 1 && filteredValue.startsWith('0')) {
-                        filteredValue = filteredValue.trimStart('0')
-                    }
-                    onValueChange(filteredValue)
-                } else {
-                    onValueChange(newValue)
-                }
-            },
-            singleLine = onlyNumbers,
-            placeholder = {
-                Text(
-                    text = placeholder,
-                    style = typography.bodyLarge,
-                )
-            },
-            textStyle = typography.bodyLarge,
-            trailingIcon = trailingIcon,
-            colors = OutlinedTextFieldDefaults.colors(
-                focusedBorderColor = colors.secondary,
-                unfocusedBorderColor = if (value.isEmpty()) {
-                    colorDetails.emptyUnfocusedBorderColor
-                } else {
-                    colorDetails.notEmptyUnfocusedBorderColor
-                },
-                focusedContainerColor = Color.Transparent,
-                unfocusedContainerColor = Color.Transparent,
-                focusedLabelColor = colors.secondary,
-                unfocusedLabelColor = if (value.isEmpty()) {
-                    colorDetails.emptyUnfocusedLabelTextColor
-                } else {
-                    colorDetails.notEmptyUnfocusedLabelTextColor
-                },
-                disabledLabelColor = if (value.isEmpty()) {
-                    colorDetails.emptyUnfocusedLabelTextColor
-                } else {
-                    colorDetails.notEmptyUnfocusedLabelTextColor
-                },
-                cursorColor = colors.secondary,
-                focusedTrailingIconColor = colors.onSurface,
-                unfocusedTrailingIconColor = colors.onSurface,
-                focusedTextColor = colorDetails.focusedTextColor,
-                unfocusedTextColor = colorDetails.unfocusedTextColor,
-                focusedPlaceholderColor = colors.onSurfaceVariant,
-                unfocusedPlaceholderColor = colors.onSurfaceVariant,
-            ),
-            keyboardOptions = KeyboardOptions(
-                keyboardType = if (onlyNumbers) KeyboardType.Number else KeyboardType.Text,
-                imeAction = ImeAction.Done
-            ),
-            keyboardActions = KeyboardActions(
-                onDone = { focusManager.clearFocus() }
-            ),
-            shape = RoundedCornerShape(4.dp),
-            label = {
-                Column(
-                    modifier = Modifier.background(
-                        color = if (!isFocused && value.isEmpty()) Color.Transparent else colors.surface
-                    )
-                ) {
-                    Text(
-                        text = if (!isFocused && value.isEmpty()) placeholder else label,
-                        style = typography.bodySmall
-                    )
-                }
-            },
-            maxLines = 2
+        val customTextSelectionColors = TextSelectionColors(
+            handleColor = Color.Transparent,
+            backgroundColor = Color.Transparent
         )
+
+        CompositionLocalProvider(
+            LocalTextSelectionColors provides customTextSelectionColors
+        ) {
+            OutlinedTextField(
+                modifier = modifier
+                    .onFocusChanged { focusState ->
+                        isFocused = focusState.isFocused
+                    },
+                value = value,
+                onValueChange = { newValue ->
+                    if (onlyNumbers) {
+                        var filteredValue = newValue.filter { it.isDigit() }
+                        if (filteredValue.length > 1 && filteredValue.startsWith('0')) {
+                            filteredValue = filteredValue.trimStart('0')
+                        }
+                        onValueChange(filteredValue)
+                    } else {
+                        onValueChange(newValue)
+                    }
+                },
+                singleLine = onlyNumbers,
+                placeholder = {
+                    Text(
+                        text = placeholder,
+                        style = typography.bodyLarge,
+                    )
+                },
+                textStyle = typography.bodyLarge,
+                trailingIcon = trailingIcon,
+                colors = OutlinedTextFieldDefaults.colors(
+                    focusedBorderColor = colors.secondary,
+                    unfocusedBorderColor = if (value.isEmpty()) {
+                        colorDetails.emptyUnfocusedBorderColor
+                    } else {
+                        colorDetails.notEmptyUnfocusedBorderColor
+                    },
+                    focusedContainerColor = Color.Transparent,
+                    unfocusedContainerColor = Color.Transparent,
+                    focusedLabelColor = colors.secondary,
+                    unfocusedLabelColor = if (value.isEmpty()) {
+                        colorDetails.emptyUnfocusedLabelTextColor
+                    } else {
+                        colorDetails.notEmptyUnfocusedLabelTextColor
+                    },
+                    disabledLabelColor = if (value.isEmpty()) {
+                        colorDetails.emptyUnfocusedLabelTextColor
+                    } else {
+                        colorDetails.notEmptyUnfocusedLabelTextColor
+                    },
+                    cursorColor = colors.secondary,
+                    focusedTrailingIconColor = colors.onSurface,
+                    unfocusedTrailingIconColor = colors.onSurface,
+                    focusedTextColor = colorDetails.focusedTextColor,
+                    unfocusedTextColor = colorDetails.unfocusedTextColor,
+                    focusedPlaceholderColor = colors.onSurfaceVariant,
+                    unfocusedPlaceholderColor = colors.onSurfaceVariant,
+                    errorTextColor = colorDetails.focusedTextColor,
+                    errorSupportingTextColor = colors.error,
+                    errorBorderColor = colors.error,
+                    errorLabelColor = colors.error,
+                    errorCursorColor = colorDetails.focusedTextColor,
+                    errorPlaceholderColor = colorDetails.focusedTextColor,
+                ),
+                keyboardOptions = KeyboardOptions(
+                    keyboardType = if (onlyNumbers) KeyboardType.Number else KeyboardType.Text,
+                    imeAction = ImeAction.Done
+                ),
+                keyboardActions = KeyboardActions(
+                    onDone = { focusManager.clearFocus() }
+                ),
+                shape = RoundedCornerShape(4.dp),
+                label = {
+                    Column(
+                        modifier = Modifier.background(
+                            color = if (!isFocused && value.isEmpty()) Color.Transparent else colors.surface
+                        )
+                    ) {
+                        Text(
+                            text = if (!isFocused && value.isEmpty()) placeholder else label,
+                            style = typography.bodySmall
+                        )
+                    }
+                },
+                maxLines = 2,
+                isError = isError,
+                supportingText = supportingText,
+            )
+        }
     }
 
     /** CountTextField */
     @Composable
     fun SLCountTextField(
-        text: String,
         onValueChange: (String) -> Unit,
         modifier: Modifier = Modifier,
+        text: String? = null,
     ) {
         // Сохраняю состояние только пока нет viewModel
-        var curText by remember { mutableStateOf("") }
+        var curText by remember { mutableStateOf(text ?: "") }
 
         SLBaseTextField(
             modifier = modifier,
@@ -145,9 +167,19 @@ object SLTextField {
             },
             colorDetails = TextFieldColorDetails(
                 emptyUnfocusedLabelTextColor = SLTheme.colors.onSurfaceVariant,
-                notEmptyUnfocusedLabelTextColor = SLTheme.colors.secondary,
+                notEmptyUnfocusedLabelTextColor =
+                    if (SLTheme.colors.isDark) {
+                        SLTheme.colors.secondary
+                    } else {
+                        SLTheme.colors.primary
+                    },
                 emptyUnfocusedBorderColor = SLTheme.colors.outline,
-                notEmptyUnfocusedBorderColor = SLTheme.colors.secondary,
+                notEmptyUnfocusedBorderColor =
+                    if (SLTheme.colors.isDark) {
+                        SLTheme.colors.secondary
+                    } else {
+                        SLTheme.colors.primary
+                    },
                 focusedTextColor = SLTheme.colors.onSurface,
             ),
             onlyNumbers = true
@@ -157,43 +189,52 @@ object SLTextField {
     /** CreateListTextField */
     @Composable
     fun SLCreateListTextField(
+        value: String,
+        onValueChange: (String) -> Unit,
         modifier: Modifier = Modifier,
+        isError: Boolean = false,
     ) {
-        // Сохраняю состояние только пока нет viewModel
-        // здесь можно оставить сохранение, т.к. у нас нет логики для контроля содержимого поля ввода
-        var curText by remember { mutableStateOf("") }
-
         SLBaseTextField(
             modifier = modifier,
-            value = curText,
+            value = value,
             placeholder = stringResource(R.string.new_list_placeholder),
             label = stringResource(R.string.new_list_label),
-            onValueChange = { newText ->
-                curText = newText
-            },
+            onValueChange = onValueChange,
             colorDetails = TextFieldColorDetails(
                 emptyUnfocusedLabelTextColor = SLTheme.colors.onSurfaceVariant,
                 emptyUnfocusedBorderColor = SLTheme.colors.outline,
                 focusedTextColor = SLTheme.colors.onSurface,
                 unfocusedTextColor = SLTheme.colors.onSurfaceVariant
             ),
+            isError = isError,
+            supportingText = {
+                if (isError) {
+                    Text(
+                        text = stringResource(R.string.name_not_empty),
+                        style = SLTheme.typography.bodySmall,
+                        color = SLTheme.colors.error,
+                    )
+                }
+            }
         )
     }
 
     /** ProductTextField */
     @Composable
     fun SLProductTextField(
-        text: String,
         onValueChange: (String) -> Unit,
         modifier: Modifier = Modifier,
+        text: String? = null,
     ) {
         // Сохраняю состояние только пока нет viewModel
-        var curText by remember { mutableStateOf("") }
+        var curText by remember { mutableStateOf(text ?: "") }
 
         SLBaseTextField(
             modifier = modifier,
             value = curText,
-            placeholder = stringResource(R.string.product_placeholder),
+            placeholder = stringResource(
+                R.string.product_placeholder
+            ),
             label = stringResource(R.string.product_label),
             onValueChange = { newText ->
                 curText = newText
@@ -201,9 +242,19 @@ object SLTextField {
             },
             colorDetails = TextFieldColorDetails(
                 emptyUnfocusedLabelTextColor = SLTheme.colors.onSurfaceVariant,
-                notEmptyUnfocusedLabelTextColor = SLTheme.colors.secondary,
+                notEmptyUnfocusedLabelTextColor =
+                    if (SLTheme.colors.isDark) {
+                        SLTheme.colors.secondary
+                    } else {
+                        SLTheme.colors.primary
+                    },
                 emptyUnfocusedBorderColor = SLTheme.colors.outline,
-                notEmptyUnfocusedBorderColor = SLTheme.colors.secondary,
+                notEmptyUnfocusedBorderColor =
+                    if (SLTheme.colors.isDark) {
+                        SLTheme.colors.secondary
+                    } else {
+                        SLTheme.colors.primary
+                    },
                 focusedTextColor = SLTheme.colors.onSurface,
             ),
         )
@@ -212,40 +263,38 @@ object SLTextField {
     /** RenameListTextField */
     @Composable
     fun SLRenameListTextField(
-        text: String,
+        value: String,
         onValueChange: (String) -> Unit,
         modifier: Modifier = Modifier,
+        isError: Boolean = false,
     ) {
-        // Сохраняю состояние только пока нет viewModel
-        var curText by remember { mutableStateOf("") }
-
         SLBaseTextField(
             modifier = modifier,
-            value = curText,
+            value = value,
             placeholder = stringResource(R.string.new_list_label),
             label = stringResource(R.string.new_list_label),
             onValueChange = { newText ->
-                curText = newText
                 onValueChange(newText)
             },
             colorDetails = TextFieldColorDetails(
                 emptyUnfocusedLabelTextColor = SLTheme.colors.onSurfaceVariant,
                 emptyUnfocusedBorderColor = SLTheme.colors.outline,
                 focusedTextColor = SLTheme.colors.onSurface,
-                unfocusedTextColor = SLTheme.colors.onSurfaceVariant
+                unfocusedTextColor = SLTheme.colors.onSurface
             ),
+            isError = isError,
         )
     }
 
     /** UnitTextField */
     @Composable
     fun SLUnitTextField(
-        text: String,
         onValueChange: (String) -> Unit,
         modifier: Modifier = Modifier,
+        text: String? = null,
     ) {
         // Сохраняю состояние только пока нет viewModel
-        var curText by remember { mutableStateOf("") }
+        var curText by remember { mutableStateOf(text ?: "") }
 
         SLBaseTextField(
             modifier = modifier,

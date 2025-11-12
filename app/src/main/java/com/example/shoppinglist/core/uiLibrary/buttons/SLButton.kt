@@ -51,6 +51,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.shadow
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
@@ -67,6 +68,31 @@ import com.example.shoppinglist.ui.theme.SLTheme
 
 @UiLibrary
 object SLButton {
+    /** ActiveButton */
+    @Composable
+    fun SLActiveButton(
+        modifier: Modifier = Modifier,
+        containerColor: Color,
+        text: String,
+        onClick: () -> Unit,
+    ) {
+        Button(
+            modifier = modifier,
+            onClick = onClick,
+            colors = ButtonDefaults.buttonColors(
+                containerColor = containerColor,
+                contentColor = SLTheme.colors.onSecondaryContainer
+            ),
+            shape = RoundedCornerShape(100.dp),
+            contentPadding = PaddingValues(horizontal = 24.dp, vertical = 10.dp)
+        ) {
+            Text(
+                text = text,
+                style = SLTheme.typography.labelLarge
+            )
+        }
+    }
+
     /** BackButton */
     @Composable
     fun SLBackButton(
@@ -113,43 +139,48 @@ object SLButton {
             }
         )
 
-        ListItem(
+        Column(
             modifier = modifier
                 .fillMaxWidth()
-                .clickable(onClickLabel = label) {
+                .clickable(
+                    onClickLabel = label
+                ) {
                     onCheckedChange(!checked)
                 },
-            headlineContent = {
-                Text(
-                    text = title,
-                    style = SLTheme.typography.bodyLarge,
-                    textDecoration = if (checked) TextDecoration.LineThrough else null,
-                )
-            },
-            supportingContent = subtitle?.let {
-                {
+        ) {
+            ListItem(
+                headlineContent = {
                     Text(
-                        text = it,
-                        style = SLTheme.typography.bodyMedium
+                        text = title,
+                        style = SLTheme.typography.bodyLarge,
+                        textDecoration = if (checked) TextDecoration.LineThrough else null,
                     )
-                }
-            },
-            leadingContent = {
-                CircularCheckBox(
-                    checked = checked,
-                    contentDescription = description
-                )
-            },
-            colors = ListItemDefaults.colors(
-                containerColor = SLTheme.colors.surface,
-                headlineColor = SLTheme.colors.onSurface,
-                supportingColor = SLTheme.colors.onSurfaceVariant,
-            ),
-        )
-        HorizontalDivider(
-            thickness = 1.dp,
-            color = SLTheme.colors.schemesOutlineVariant
-        )
+                },
+                supportingContent = subtitle?.let {
+                    {
+                        Text(
+                            text = it,
+                            style = SLTheme.typography.bodyMedium
+                        )
+                    }
+                },
+                leadingContent = {
+                    CircularCheckBox(
+                        checked = checked,
+                        contentDescription = description
+                    )
+                },
+                colors = ListItemDefaults.colors(
+                    containerColor = SLTheme.colors.surface,
+                    headlineColor = SLTheme.colors.onSurface,
+                    supportingColor = SLTheme.colors.onSurfaceVariant,
+                ),
+            )
+            HorizontalDivider(
+                thickness = 1.dp,
+                color = SLTheme.colors.schemesOutlineVariant
+            )
+        }
     }
 
     @Composable
@@ -173,11 +204,38 @@ object SLButton {
         contentDescription: String?,
         onClick: () -> Unit,
         modifier: Modifier = Modifier,
+    ) {
+        IconButton(
+            modifier = modifier
+                .size(40.dp),
+            colors = IconButtonDefaults.iconButtonColors(
+                containerColor = SLTheme.colors.secondaryContainer,
+                contentColor = SLTheme.colors.onSecondaryContainer,
+                disabledContainerColor = SLTheme.colors.onSurface.copy(alpha = 0.12f),
+                disabledContentColor = SLTheme.colors.onSecondaryContainer,
+            ),
+            onClick = onClick,
+        ) {
+            Icon(
+                modifier = Modifier
+                    .size(24.dp),
+                painter = painterResource(iconRes),
+                contentDescription = contentDescription
+            )
+        }
+    }
+
+    /** SLCircularIconSwitchableButton */
+    @Composable
+    fun SLCircularIconSwitchableButton(
+        @DrawableRes iconRes: Int,
+        onClick: () -> Unit,
+        modifier: Modifier = Modifier,
+        contentDescription: String? = null,
         enabled: Boolean = true,
     ) {
         IconButton(
             modifier = modifier
-                .padding(4.dp)
                 .size(40.dp),
             enabled = enabled,
             colors = IconButtonDefaults.iconButtonColors(
@@ -189,8 +247,10 @@ object SLButton {
             onClick = onClick,
         ) {
             Icon(
+                modifier = Modifier
+                    .size(24.dp),
                 painter = painterResource(iconRes),
-                contentDescription = contentDescription,
+                contentDescription = contentDescription
             )
         }
     }
@@ -229,7 +289,7 @@ object SLButton {
     ) {
         IconButton(
             modifier = modifier
-                .size(height = 48.dp, width = 48.dp),
+                .size(40.dp),
             colors = IconButtonDefaults.iconButtonColors(
                 contentColor = SLTheme.colors.onSurfaceVariant
             ),
@@ -255,11 +315,10 @@ object SLButton {
             modifier = modifier
                 .fillMaxWidth()
                 .height(56.dp)
-                .clickable { onClick },
+                .clickable { onClick() },
             headlineContent = {
                 Text(
                     text = title,
-                    color = SLTheme.colors.onSurface,
                     style = SLTheme.typography.bodyLarge,
                 )
             },
@@ -272,12 +331,37 @@ object SLButton {
             colors = ListItemDefaults.colors(
                 containerColor = SLTheme.colors.surfaceContainerLow,
                 headlineColor = SLTheme.colors.onSurface,
-                supportingColor = SLTheme.colors.onSurface,
-                overlineColor = SLTheme.colors.onSurfaceVariant,
-                leadingIconColor = SLTheme.colors.onSurfaceVariant,
-                trailingIconColor = SLTheme.colors.onSurfaceVariant
+                leadingIconColor = SLTheme.colors.onSurfaceVariant
             ),
         )
+    }
+
+    /** NoteCircularIconButton */
+    @Composable
+    fun SLNoteCircularIconButton(
+        @DrawableRes iconRes: Int,
+        onClick: () -> Unit,
+        modifier: Modifier = Modifier,
+        contentDescription: String? = null,
+        enabled: Boolean = true,
+    ) {
+        IconButton(
+            modifier = modifier
+                .size(height = 40.dp, width = 40.dp),
+            enabled = enabled,
+            colors = IconButtonDefaults.iconButtonColors(
+                containerColor = SLTheme.colors.surfaceContainerHigh,
+                contentColor = SLTheme.colors.primary,
+                disabledContainerColor = SLTheme.colors.surfaceContainerHigh,
+                disabledContentColor = SLTheme.colors.primary,
+            ),
+            onClick = onClick,
+        ) {
+            Icon(
+                painter = painterResource(iconRes),
+                contentDescription = contentDescription
+            )
+        }
     }
 
     /** OverflowMenuButton */
@@ -293,10 +377,8 @@ object SLButton {
             modifier = modifier
         ) {
             IconButton(
-                onClick = { expanded = !expanded },
-                colors = IconButtonDefaults.iconButtonColors(
-                    contentColor = SLTheme.colors.onSurfaceVariant
-                )
+                modifier = Modifier.size(40.dp),
+                onClick = { expanded = !expanded }
             ) {
                 Icon(
                     painter = painterResource(R.drawable.ic_menu_24),
@@ -379,19 +461,38 @@ object SLButton {
         onClick: () -> Unit,
         modifier: Modifier = Modifier,
     ) {
-        Button(
-            modifier = modifier,
+        SLActiveButton( // Надо параметры будет поменять в кнопке выше
+            text = text,
             onClick = onClick,
-            colors = ButtonDefaults.buttonColors(
-                containerColor = SLTheme.colors.primary,
-                contentColor = SLTheme.colors.onPrimary
+            containerColor = SLTheme.colors.primary,
+            modifier = modifier,
+        )
+    }
+
+    /** ProductCircularIconButton */
+    @Composable
+    fun SLProductCircularIconButton(
+        @DrawableRes iconRes: Int,
+        onClick: () -> Unit,
+        modifier: Modifier = Modifier,
+        contentDescription: String? = null,
+        enabled: Boolean = true,
+    ) {
+        IconButton(
+            modifier = modifier
+                .size(40.dp),
+            enabled = enabled,
+            colors = IconButtonDefaults.iconButtonColors(
+                containerColor = SLTheme.colors.secondaryContainer,
+                contentColor = SLTheme.colors.onSecondaryContainer,
+                disabledContainerColor = SLTheme.colors.secondaryContainer,
+                disabledContentColor = SLTheme.colors.onSecondaryContainer,
             ),
-            shape = RoundedCornerShape(100),
-            contentPadding = PaddingValues(horizontal = 24.dp, vertical = 10.dp)
+            onClick = onClick,
         ) {
-            Text(
-                text = text,
-                style = SLTheme.typography.labelLarge
+            Icon(
+                painter = painterResource(iconRes),
+                contentDescription = contentDescription
             )
         }
     }
@@ -403,21 +504,12 @@ object SLButton {
         onClick: () -> Unit,
         modifier: Modifier = Modifier,
     ) {
-        Button(
+        SLActiveButton(
             modifier = modifier,
+            containerColor = SLTheme.colors.secondaryContainer,
+            text = text,
             onClick = onClick,
-            colors = ButtonDefaults.buttonColors(
-                containerColor = SLTheme.colors.secondaryContainer,
-                contentColor = SLTheme.colors.onSecondaryContainer
-            ),
-            shape = RoundedCornerShape(100),
-            contentPadding = PaddingValues(horizontal = 24.dp, vertical = 10.dp)
-        ) {
-            Text(
-                text = text,
-                style = SLTheme.typography.labelLarge
-            )
-        }
+        )
     }
 
     /** SortSelector */
@@ -438,7 +530,7 @@ object SLButton {
                     .clickable(enabled = !expanded) { expanded = true },
                 headlineContent = {
                     Text(
-                        text = "Сортировка",
+                        text = stringResource(R.string.sorting),
                         color = if (expanded) SLTheme.colors.onSecondaryContainer else SLTheme.colors.onSurface,
                         style = SLTheme.typography.bodyLarge,
                     )
@@ -446,8 +538,8 @@ object SLButton {
                 supportingContent = {
                     Text(
                         text = when (current) {
-                            SortOption.Alphabet -> "По алфавиту"
-                            SortOption.Custom -> "Пользовательская"
+                            SortOption.Alphabet -> stringResource(R.string.sort_by_alphabet)
+                            SortOption.Custom -> stringResource(R.string.sort_by_custom)
                         },
                         color = if (expanded) SLTheme.colors.infoVariant else SLTheme.colors.info,
                         style = SLTheme.typography.bodyMedium
@@ -485,13 +577,13 @@ object SLButton {
                 onDismissRequest = { expanded = false }
             ) {
                 RadioOptionRow(
-                    text = "По алфавиту",
+                    text = stringResource(R.string.sort_by_alphabet),
                     icon = R.drawable.ic_sort_by_alpha_24,
                     selected = current == SortOption.Alphabet,
                     onSelect = { onChange(SortOption.Alphabet); expanded = false }
                 )
                 RadioOptionRow(
-                    text = "Пользовательская",
+                    text = stringResource(R.string.sort_by_custom),
                     icon = R.drawable.ic_user_sort_24,
                     selected = current == SortOption.Custom,
                     onSelect = { onChange(SortOption.Custom); expanded = false }
@@ -528,7 +620,6 @@ object SLButton {
                     Column(
                         Modifier
                             .width(280.dp)
-
                             .padding(vertical = 8.dp),
                         content = content
                     )
@@ -601,7 +692,7 @@ object SLButton {
         ) {
             Text(
                 text = text,
-                color = SLTheme.colors.secondary,
+                color = if (SLTheme.colors.isDark) SLTheme.colors.secondary else SLTheme.colors.primary,
                 style = SLTheme.typography.labelLarge
             )
         }
@@ -736,7 +827,6 @@ private fun PreviewSLCircularIconButtonLight() {
         SLButton.SLCircularIconButton(
             iconRes = R.drawable.ic_minus_24,
             contentDescription = null,
-            enabled = false,
             onClick = {}
         )
         SLButton.SLCircularIconButton(
@@ -759,7 +849,6 @@ private fun PreviewSLCircularIconButtonDark() {
         SLButton.SLCircularIconButton(
             iconRes = R.drawable.ic_minus_24,
             contentDescription = null,
-            enabled = false,
             onClick = {}
         )
         SLButton.SLCircularIconButton(
@@ -770,6 +859,39 @@ private fun PreviewSLCircularIconButtonDark() {
         SLButton.SLCircularIconButton(
             iconRes = R.drawable.ic_directions_car_24,
             contentDescription = null,
+            onClick = {}
+        )
+    }
+}
+
+/** Просмотр SLCircularIconSwitchableButton */
+@Preview(showBackground = true)
+@Composable
+private fun PreviewSLCircularIconSwitchableButtonLight() {
+    PreviewRowContainer(darkTheme = false) {
+        SLButton.SLCircularIconSwitchableButton(
+            iconRes = R.drawable.ic_minus_24,
+            enabled = false,
+            onClick = {}
+        )
+        SLButton.SLCircularIconSwitchableButton(
+            iconRes = R.drawable.ic_add_24,
+            onClick = {}
+        )
+    }
+}
+
+@Preview(showBackground = true)
+@Composable
+private fun PreviewSLCircularIconSwitchableButtonDark() {
+    PreviewRowContainer(darkTheme = true) {
+        SLButton.SLCircularIconSwitchableButton(
+            iconRes = R.drawable.ic_minus_24,
+            enabled = false,
+            onClick = {}
+        )
+        SLButton.SLCircularIconSwitchableButton(
+            iconRes = R.drawable.ic_add_24,
             onClick = {}
         )
     }
@@ -812,7 +934,7 @@ private fun PreviewSLIconButtonLight() {
             onClick = {}
         )
         SLButton.SLIconButton(
-            iconRes = R.drawable.ic_theme_24,
+            iconRes = R.drawable.ic_theme_light_24,
             onClick = {}
         )
     }
@@ -831,7 +953,7 @@ private fun PreviewSLIconButtonDark() {
             onClick = {}
         )
         SLButton.SLIconButton(
-            iconRes = R.drawable.ic_theme_24,
+            iconRes = R.drawable.ic_theme_dark_24,
             onClick = {}
         )
     }

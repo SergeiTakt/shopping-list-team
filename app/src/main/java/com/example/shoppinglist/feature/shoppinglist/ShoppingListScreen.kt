@@ -47,14 +47,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.flowWithLifecycle
 import com.example.shoppinglist.R
 import com.example.shoppinglist.core.uiLibrary.buttons.SLButton
-import com.example.shoppinglist.core.uiLibrary.buttons.SLCircularIconButton
-import com.example.shoppinglist.core.uiLibrary.buttons.SLIconButton
-import com.example.shoppinglist.core.uiLibrary.buttons.SLOverflowMenuButton
-import com.example.shoppinglist.core.uiLibrary.buttons.SlFloatingActionButton
-import com.example.shoppinglist.core.uiLibrary.dialog.SLCreateListDialog
-import com.example.shoppinglist.core.uiLibrary.dialog.SLDeleteDialog
 import com.example.shoppinglist.core.uiLibrary.dialog.SLDialog
-import com.example.shoppinglist.core.uiLibrary.dialog.SLRenameListDialog
 import com.example.shoppinglist.feature.shoppinglist.model.ShoppingList
 import com.example.shoppinglist.feature.shoppinglist.model.ShoppingListAction
 import com.example.shoppinglist.feature.shoppinglist.model.ShoppingListEvent
@@ -91,7 +84,6 @@ fun ShoppingListScreen(
                             .show()
 
                     null -> {}
-
                 }
             }
     }
