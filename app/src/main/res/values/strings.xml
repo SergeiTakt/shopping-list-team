@@ -30,4 +30,9 @@
     <string name="delete_btn">Удалить</string>
     <string name="rename_btn">Переименовать</string>
 
+    <string name="list_item_action_mark_purchased">Отметить как «куплено»</string>
+    <string name="list_item_action_unmark_purchased">Снять отметку «куплено»</string>
+    <string name="list_item_checked_description">Куплен</string>
+    <string name="list_item_unchecked_description">Не куплен</string>
+
 </resources>
