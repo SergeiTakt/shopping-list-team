@@ -35,7 +35,10 @@ fun SLTextFieldExamples() {
             text = "Поле ввода для переименования старого списка",
             modifier = Modifier.padding(vertical = 8.dp)
         )
-        SLTextField.SLRenameListTextField(text = "", onValueChange = {})
+        SLTextField.SLRenameListTextField(
+            value = text,
+            onValueChange = { text = it }
+        )
 
         Spacer(modifier = Modifier.height(24.dp))
 

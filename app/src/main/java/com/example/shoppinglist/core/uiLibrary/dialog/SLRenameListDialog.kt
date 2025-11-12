@@ -11,7 +11,7 @@ import androidx.compose.ui.unit.dp
 import com.example.shoppinglist.R
 import com.example.shoppinglist.core.uiLibrary.buttons.SLButton
 import com.example.shoppinglist.core.uiLibrary.buttons.SLTextButton
-import com.example.shoppinglist.core.uiLibrary.textField.SLCreateListTextField
+import com.example.shoppinglist.core.uiLibrary.textField.SLRenameListTextField
 import com.example.shoppinglist.core.uiLibrary.textField.SLTextField
 import com.example.shoppinglist.ui.theme.SLTheme
 
@@ -35,7 +35,7 @@ fun SLDialog.SLRenameListDialog(
                     color = SLTheme.colors.onSurface
                 )
                 Spacer(modifier = Modifier.height(16.dp))
-                SLTextField.SLCreateListTextField(
+                SLTextField.SLRenameListTextField(
                     value = text,
                     onValueChange = onTextChange,
                     isError = isError,
