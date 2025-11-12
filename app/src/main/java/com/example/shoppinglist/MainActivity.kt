@@ -4,13 +4,8 @@ import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
-import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.material3.Scaffold
-import androidx.compose.material3.Text
-import androidx.compose.runtime.Composable
-import androidx.compose.ui.Modifier
-import androidx.compose.ui.tooling.preview.Preview
-import com.example.shoppinglist.core.uiLibrary.dialog.SLDialogExamples
+import com.example.shoppinglist.feature.shoppinglist.ShoppingListScreen
+import com.example.shoppinglist.feature.shoppinglist.ShoppingListViewModel
 import com.example.shoppinglist.ui.theme.SLTheme
 
 class MainActivity : ComponentActivity() {
@@ -18,39 +13,13 @@ class MainActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         setContent {
+            val viewModel = ShoppingListViewModel()
+
             SLTheme {
-                Scaffold(
-                    modifier = Modifier
-                        .fillMaxSize(),
-                    containerColor = SLTheme.colors.surface
-                ) { innerPadding ->
-                    //SLTextFieldExamples()
-                    // просто для демоснстрации функционала, потом эту функцию удалим
-                    SLDialogExamples()
-                    /*Greeting(
-                        name = "Android",
-                        modifier = Modifier.padding(innerPadding)
-                    )*/
-                }
+                ShoppingListScreen(
+                    viewModel = viewModel
+                )
             }
         }
-    }
-}
-
-@Composable
-fun Greeting(name: String, modifier: Modifier = Modifier) {
-    Text(
-        text = "Hello $name!",
-        style = SLTheme.typography.titleLarge,
-        color = SLTheme.colors.onSurface,
-        modifier = modifier,
-    )
-}
-
-@Preview(showBackground = true)
-@Composable
-fun GreetingPreview() {
-    SLTheme {
-        Greeting("Android")
     }
 }

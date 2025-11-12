@@ -13,7 +13,7 @@
     <string name="dialog_rename_list_text">Переименование списка</string>
     <string name="dialog_delete_lists_title">Удалить все списки?</string>
     <string name="dialog_delete_product_list_title">Удалить список «%1$s»?</string>
-    <string name="dialog_rename_list_title">Переименование список</string>
+    <string name="dialog_rename_list_title">Переименование списка</string>
 
     <string name="new_list_placeholder">Новый список</string>
     <string name="new_list_label">Название списка</string>
@@ -29,6 +29,20 @@
     <string name="create_btn">Создать</string>
     <string name="delete_btn">Удалить</string>
     <string name="rename_btn">Переименовать</string>
+
+    <string name="main_placeholder_content">Нажмите на кнопку + ниже, чтобы создать свой первый список</string>
+    <string name="main_placeholder_title">У вас пока нет списков</string>
+
+    <string name="coming_soon">Скоро!</string>
+    <string name="list_element_click">Нажатие на элемент списка</string>
+    <string name="name_not_empty">Название не может быть пустым</string>
+
+    <string name="sort_by_alphabet">По алфавиту</string>
+    <string name="sort_by_custom">Пользовательская</string>
+
+    <string name="sorting">Сортировка</string>
+    <string name="no_elements_to_delete">Нет списков для удаления</string>
+    <string name="my_lists_title">Мои списки</string>
 
     <string name="list_item_action_mark_purchased">Отметить как «куплено»</string>
     <string name="list_item_action_unmark_purchased">Снять отметку «куплено»</string>

@@ -106,7 +106,7 @@ object SLButton {
         )
 
         val description = stringResource(
-            if (checked) { 
+            if (checked) {
                 R.string.list_item_checked_description
             } else {
                 R.string.list_item_unchecked_description
