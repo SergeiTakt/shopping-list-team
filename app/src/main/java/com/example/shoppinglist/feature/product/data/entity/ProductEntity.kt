@@ -16,5 +16,5 @@ data class ProductEntity(
     val unit: Int = ProductUnit.PIECE.ordinal,
     val isPurchased: Boolean,
     val addedTime: Long = System.currentTimeMillis(),
-    val userOrder: Long,
+    val userOrder: Long = addedTime,
 )
