@@ -25,7 +25,7 @@ fun SLButton.SLTextButton(
     ) {
         Text(
             text = text,
-            color = SLTheme.colors.secondary,
+            color = if (SLTheme.colors.isDark) SLTheme.colors.secondary else SLTheme.colors.primary,
             style = SLTheme.typography.labelLarge
         )
     }
