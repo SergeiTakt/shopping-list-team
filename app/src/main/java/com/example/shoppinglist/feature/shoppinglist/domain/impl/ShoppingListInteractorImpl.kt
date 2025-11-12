@@ -2,9 +2,9 @@ package com.example.shoppinglist.feature.shoppinglist.domain.impl
 
 import com.example.shoppinglist.base.Failure
 import com.example.shoppinglist.base.Resource
-import com.example.shoppinglist.feature.base.domainModels.ShoppingList
 import com.example.shoppinglist.feature.shoppinglist.domain.api.interactor.ShoppingListInteractor
 import com.example.shoppinglist.feature.shoppinglist.domain.api.repository.ShoppingListRepository
+import com.example.shoppinglist.feature.shoppinglist.domain.model.ShoppingList
 import kotlinx.coroutines.flow.Flow
 
 class ShoppingListInteractorImpl(
@@ -20,6 +20,10 @@ class ShoppingListInteractorImpl(
 
     override suspend fun updateShoppingList(shoppingList: ShoppingList) {
         shoppingListRepository.updateShoppingList(shoppingList)
+    }
+
+    override suspend fun copyShoppingList(shoppingList: ShoppingList) {
+        shoppingListRepository.copyShoppingList(shoppingList)
     }
 
     override fun getAllShoppingLists(): Flow<Resource<List<ShoppingList>, Failure>> {

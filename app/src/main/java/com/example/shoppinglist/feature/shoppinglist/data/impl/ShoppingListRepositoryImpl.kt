@@ -4,10 +4,10 @@ import android.database.sqlite.SQLiteException
 import android.util.Log
 import com.example.shoppinglist.base.Failure
 import com.example.shoppinglist.base.Resource
-import com.example.shoppinglist.feature.base.domainModels.ShoppingList
 import com.example.shoppinglist.feature.shoppinglist.data.converter.ShoppingListDBConverter
 import com.example.shoppinglist.feature.shoppinglist.data.dao.ShoppingListDao
 import com.example.shoppinglist.feature.shoppinglist.domain.api.repository.ShoppingListRepository
+import com.example.shoppinglist.feature.shoppinglist.domain.model.ShoppingList
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.catch
 import kotlinx.coroutines.flow.map
@@ -38,6 +38,34 @@ class ShoppingListRepositoryImpl(
         } catch (e: SQLiteException) {
             Log.e(DATABASE_TAG, "Ошибка при обновлении списка покупок")
         }
+    }
+
+    override suspend fun copyShoppingList(shoppingList: ShoppingList) {
+        val similars = dao.getListWithSimilarNames(shoppingList.name)
+
+        val newName = generateCopyName(shoppingList.name, similars)
+
+        val copy = ShoppingList(
+            id = 0,
+            name = newName,
+            iconId = shoppingList.iconId,
+        )
+
+        addShoppingList(copy)
+    }
+
+    private fun generateCopyName(baseName: String, existingNames: List<String>): String {
+        if (baseName !in existingNames) return baseName
+
+        var copyIndex = 2
+        var newName: String
+
+        do {
+            newName = "$baseName ($copyIndex)"
+            copyIndex++
+        } while (newName in existingNames)
+
+        return newName
     }
 
     override fun getAllShoppingLists(): Flow<Resource<List<ShoppingList>, Failure>> =

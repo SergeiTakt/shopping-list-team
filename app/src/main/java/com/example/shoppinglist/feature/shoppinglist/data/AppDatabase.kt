@@ -2,8 +2,8 @@ package com.example.shoppinglist.feature.shoppinglist.data
 
 import androidx.room.Database
 import androidx.room.RoomDatabase
-import com.example.shoppinglist.feature.shoppinglist.data.dao.ShoppingListDao
 import com.example.shoppinglist.feature.product.data.entity.ProductEntity
+import com.example.shoppinglist.feature.shoppinglist.data.dao.ShoppingListDao
 import com.example.shoppinglist.feature.shoppinglist.data.entity.ShoppingListEntity
 
 @Database(

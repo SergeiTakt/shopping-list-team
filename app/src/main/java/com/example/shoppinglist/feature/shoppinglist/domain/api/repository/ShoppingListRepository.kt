@@ -2,7 +2,7 @@ package com.example.shoppinglist.feature.shoppinglist.domain.api.repository
 
 import com.example.shoppinglist.base.Failure
 import com.example.shoppinglist.base.Resource
-import com.example.shoppinglist.feature.base.domainModels.ShoppingList
+import com.example.shoppinglist.feature.shoppinglist.domain.model.ShoppingList
 import kotlinx.coroutines.flow.Flow
 
 interface ShoppingListRepository {
@@ -11,6 +11,8 @@ interface ShoppingListRepository {
     suspend fun deleteShoppingList(shoppingList: ShoppingList)
 
     suspend fun updateShoppingList(shoppingList: ShoppingList)
+
+    suspend fun copyShoppingList(shoppingList: ShoppingList)
 
     fun getAllShoppingLists(): Flow<Resource<List<ShoppingList>, Failure>>
 

@@ -1,7 +1,7 @@
 package com.example.shoppinglist.feature.shoppinglist.data.converter
 
-import com.example.shoppinglist.feature.base.domainModels.ShoppingList
 import com.example.shoppinglist.feature.shoppinglist.data.entity.ShoppingListEntity
+import com.example.shoppinglist.feature.shoppinglist.domain.model.ShoppingList
 
 class ShoppingListDBConverter {
     fun map(shoppingList: ShoppingList): ShoppingListEntity {
@@ -21,6 +21,6 @@ class ShoppingListDBConverter {
     }
 
     fun map(shops: List<ShoppingListEntity>): List<ShoppingList> {
-        return shops.map { shopList ->  map(shopList) }
+        return shops.map { shopList -> map(shopList) }
     }
 }

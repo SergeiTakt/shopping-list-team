@@ -20,10 +20,19 @@ interface ShoppingListDao {
     @Update
     suspend fun updateShoppingList(shoppingList: ShoppingListEntity)
 
+    @Query(
+        """
+        SELECT name FROM shoppingList
+        WHERE name = :baseName
+        OR name GLOB :baseName || ' ([0-9]*)'
+    """
+    )
+    suspend fun getListWithSimilarNames(baseName: String): List<String>
+
     @Query("SELECT * FROM shoppingList ORDER BY addedTime DESC")
     fun getAllShoppingLists(): Flow<List<ShoppingListEntity>?>
 
-    @Query("SELECT name FROM shoppingList WHERE shopListId = :shoppingListId")
+    @Query("SELECT name FROM shoppingList WHERE shopListId = :shoppingListId LIMIT 1")
     fun getShoppingListNameById(shoppingListId: Int): Flow<String?>
 
     @Query("DELETE FROM shoppingList")
