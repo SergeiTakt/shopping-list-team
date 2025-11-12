@@ -25,42 +25,45 @@ fun SLButton.SLCheckableListItem(
     subtitle: String? = null,
     checked: Boolean = false,
 ) {
-    ListItem(
+    Column(
         modifier = modifier
             .fillMaxWidth()
             .clickable { onCheckedChange(!checked) },
-        headlineContent = {
-            Text(
-                text = title,
-                color = SLTheme.colors.onSurface,
-                style = SLTheme.typography.bodyLarge,
-                textDecoration = if (checked) TextDecoration.LineThrough else null,
-            )
-        },
-        supportingContent = {
-            subtitle?.let {
+    ) {
+        ListItem(
+            headlineContent = {
                 Text(
-                    text = it,
-                    color = SLTheme.colors.onSurfaceVariant,
-                    style = SLTheme.typography.bodyMedium
+                    text = title,
+                    color = SLTheme.colors.onSurface,
+                    style = SLTheme.typography.bodyLarge,
+                    textDecoration = if (checked) TextDecoration.LineThrough else null,
                 )
-            }
-        },
-        leadingContent = {
-            CircularCheckBox(
-                checked = checked
-            )
-        },
-        colors = ListItemDefaults.colors(
-            containerColor = SLTheme.colors.surface,
-            headlineColor = SLTheme.colors.onSurface,
-            supportingColor = SLTheme.colors.onSurface,
-        ),
-    )
-    HorizontalDivider(
-        thickness = 1.dp,
-        color = SLTheme.colors.schemesOutlineVariant
-    )
+            },
+            supportingContent = {
+                subtitle?.let {
+                    Text(
+                        text = it,
+                        color = SLTheme.colors.onSurfaceVariant,
+                        style = SLTheme.typography.bodyMedium
+                    )
+                }
+            },
+            leadingContent = {
+                CircularCheckBox(
+                    checked = checked
+                )
+            },
+            colors = ListItemDefaults.colors(
+                containerColor = SLTheme.colors.surface,
+                headlineColor = SLTheme.colors.onSurface,
+                supportingColor = SLTheme.colors.onSurface,
+            ),
+        )
+        HorizontalDivider(
+            thickness = 1.dp,
+            color = SLTheme.colors.schemesOutlineVariant
+        )
+    }
 }
 
 @Composable
