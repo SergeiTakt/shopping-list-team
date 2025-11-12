@@ -39,6 +39,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.res.painterResource
@@ -105,6 +106,7 @@ private fun ProductsScreen(
 
     val scaffoldState = rememberBottomSheetScaffoldState(productBottomSheetState)
     val focus = LocalFocusManager.current
+    val configuration = LocalConfiguration.current
 
     val isSheetOpen by remember {
         derivedStateOf { scaffoldState.bottomSheetState.currentValue != SheetValue.Hidden }
@@ -112,6 +114,9 @@ private fun ProductsScreen(
 
     val targetLift = if (isSheetOpen) 220.dp else 0.dp
     val lift by animateDpAsState(targetValue = targetLift, label = "fab-lift")
+
+    val screenWidth = configuration.screenWidthDp.dp
+    val sheetMaxWidth = screenWidth - 12.dp
 
     LaunchedEffect(action) {
         when (action) {
@@ -176,6 +181,7 @@ private fun ProductsScreen(
             )
         },
         sheetContainerColor = SLTheme.colors.surfaceContainerLow,
+        sheetMaxWidth = sheetMaxWidth,
         sheetDragHandle = {
             BottomSheetDefaults.DragHandle(
                 color = SLTheme.colors.outline
