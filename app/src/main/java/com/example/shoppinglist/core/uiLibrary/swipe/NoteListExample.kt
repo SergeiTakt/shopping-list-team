@@ -30,6 +30,7 @@ fun NoteListExample(
         mutableStateListOf(Note("Продукты"), Note("Для дома"), Note("Подарки к новому году"))
     }
     val context = LocalContext.current
+    var text by remember { mutableStateOf("") }
 
     val noteToDelete = remember { mutableStateOf<Note?>(null) }
     var onDeleteDialogClosed: (() -> Unit)? by remember { mutableStateOf(null) }
@@ -57,18 +58,16 @@ fun NoteListExample(
 
     noteToEdit.value?.let { note ->
         SLDialog.SLRenameListDialog(
-            oldName = note.title,
+            text = text,
+            onTextChange = { text = it },
             onDismissRequest = {
                 noteToEdit.value = null // закрываем диалог
             },
-            onConfirmation = { newName ->
-                // Изменить эту логику на отправку event во ViewModel об изменении note
-                val index = notes.indexOf(note)
-                notes[index] = notes[index].copy(newName)
-                Toast.makeText(context, "${note.title} изменен на $newName", Toast.LENGTH_SHORT)
+            onConfirmation = {
+                Toast.makeText(context, "${note.title} изменен", Toast.LENGTH_SHORT)
                     .show()
-                noteToEdit.value = null
             },
+            isError = false,
         )
     }
 

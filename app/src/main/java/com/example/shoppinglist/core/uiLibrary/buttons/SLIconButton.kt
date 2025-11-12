@@ -26,7 +26,7 @@ fun SLButton.SLIconButton(
 ) {
     IconButton(
         modifier = modifier
-            .size(height = 48.dp, width = 48.dp),
+            .size(size = 40.dp),
         colors = IconButtonDefaults.iconButtonColors(
             contentColor = SLTheme.colors.onSurfaceVariant
         ),
@@ -57,7 +57,7 @@ private fun PreviewSLIconButtonLight() {
                 onClick = {}
             )
             SLButton.SLIconButton(
-                iconRes = R.drawable.ic_theme_24,
+                iconRes = R.drawable.ic_theme_dark_24,
                 onClick = {}
             )
         }
@@ -82,7 +82,7 @@ private fun PreviewSLIconButtonDark() {
                 onClick = {}
             )
             SLButton.SLIconButton(
-                iconRes = R.drawable.ic_theme_24,
+                iconRes = R.drawable.ic_theme_dark_24,
                 onClick = {}
             )
         }

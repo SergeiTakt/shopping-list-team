@@ -1,7 +1,7 @@
 package com.example.shoppinglist.core.uiLibrary.textField
 
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -13,28 +13,32 @@ import com.example.shoppinglist.ui.theme.SLTheme
 
 @Composable
 fun SLTextField.SLCreateListTextField(
-    onValueChanged: (String) -> Unit,
+    value: String,
+    onValueChange: (String) -> Unit,
     modifier: Modifier = Modifier,
-    text: String? = null,
+    isError: Boolean = false,
 ) {
-    // Сохраняю состояние только пока нет viewModel
-    // здесь можно оставить сохранение, т.к. у нас нет логики для контроля содержимого поля ввода
-    var curText by remember { mutableStateOf(text ?: "") }
-
     SLBaseTextField(
         modifier = modifier,
-        value = curText,
+        value = value,
         placeholder = stringResource(R.string.new_list_placeholder),
         label = stringResource(R.string.new_list_label),
-        onValueChange = { newText ->
-            curText = newText
-            onValueChanged(newText)
-        },
+        onValueChange = onValueChange,
         colorDetails = TextFieldColorDetails(
             emptyUnfocusedLabelTextColor = SLTheme.colors.onSurfaceVariant,
             emptyUnfocusedBorderColor = SLTheme.colors.outline,
             focusedTextColor = SLTheme.colors.onSurface,
             unfocusedTextColor = SLTheme.colors.onSurfaceVariant
         ),
+        isError = isError,
+        supportingText = {
+            if (isError) {
+                Text(
+                    text = stringResource(R.string.name_not_empty),
+                    style = SLTheme.typography.bodySmall,
+                    color = SLTheme.colors.error,
+                )
+            }
+        }
     )
 }

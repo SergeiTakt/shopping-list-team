@@ -7,8 +7,10 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Button
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
@@ -21,6 +23,7 @@ fun SLDialogExamples() {
     val openCreateListDialog = remember { mutableStateOf(false) }
     val openRenameListDialog = remember { mutableStateOf(false) }
     val openDeleteDialog = remember { mutableStateOf(false) }
+    var text by remember { mutableStateOf("") }
 
     val context = LocalContext.current
 
@@ -42,12 +45,14 @@ fun SLDialogExamples() {
         when {
             openCreateListDialog.value -> {
                 SLDialog.SLCreateListDialog(
+                    text = text,
+                    onTextChange = { text = it },
                     onDismissRequest = {
                         openCreateListDialog.value = false
                     },
-                    onConfirmation = { listName ->
+                    onConfirmation = {
                         openCreateListDialog.value = false
-                        Toast.makeText(context, "Список $listName создан", Toast.LENGTH_SHORT).show()
+                        Toast.makeText(context, "Список создан", Toast.LENGTH_SHORT).show()
                     }
                 )
             }
@@ -66,14 +71,15 @@ fun SLDialogExamples() {
         when {
             openRenameListDialog.value -> {
                 SLDialog.SLRenameListDialog(
+                    text = text,
+                    onTextChange = { text = it },
                     onDismissRequest = {
                         openRenameListDialog.value = false
                     },
-                    onConfirmation = { newListName ->
+                    onConfirmation = {
                         openRenameListDialog.value = false
-                        Toast.makeText(context, "Список изменен на $newListName", Toast.LENGTH_SHORT).show()
+                        Toast.makeText(context, "Список изменен", Toast.LENGTH_SHORT).show()
                     },
-                    oldName = "Старое название списка"
                 )
             }
         }

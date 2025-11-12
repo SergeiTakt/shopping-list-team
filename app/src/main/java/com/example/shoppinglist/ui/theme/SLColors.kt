@@ -18,6 +18,8 @@ class SLColors(
     onSurface: Color,
     onSurfaceVariant: Color,
 
+    inverseOnSurface: Color,
+
     primary: Color,
     primaryContainer: Color,
 
@@ -40,6 +42,8 @@ class SLColors(
 
     schemesOutlineVariant: Color,
 
+    black: Color,
+
     isDark: Boolean
 ) {
     var surface by mutableStateOf(surface)
@@ -57,6 +61,8 @@ class SLColors(
     var onSurface by mutableStateOf(onSurface)
         private set
     var onSurfaceVariant by mutableStateOf(onSurfaceVariant)
+        private set
+    var inverseOnSurface by mutableStateOf(inverseOnSurface)
         private set
     var primary by mutableStateOf(primary)
         private set
@@ -85,6 +91,8 @@ class SLColors(
     var infoVariant by mutableStateOf(infoVariant)
         private set
     var schemesOutlineVariant by mutableStateOf(schemesOutlineVariant)
+        private set
+    var black by mutableStateOf(black)
         private set
     var isDark by mutableStateOf(isDark)
         private set

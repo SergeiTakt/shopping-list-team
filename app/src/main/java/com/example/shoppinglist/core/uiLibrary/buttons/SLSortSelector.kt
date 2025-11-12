@@ -38,6 +38,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
@@ -64,7 +65,7 @@ fun SLButton.SLSortSelector(
                 .clickable(enabled = !expanded) { expanded = true },
             headlineContent = {
                 Text(
-                    text = "Сортировка",
+                    text = stringResource(R.string.sorting),
                     color = if (expanded) SLTheme.colors.onSecondaryContainer else SLTheme.colors.onSurface,
                     style = SLTheme.typography.bodyLarge,
                 )
@@ -72,8 +73,8 @@ fun SLButton.SLSortSelector(
             supportingContent = {
                 Text(
                     text = when (current) {
-                        SortOption.Alphabet -> "По алфавиту"
-                        SortOption.Custom -> "Пользовательская"
+                        SortOption.Alphabet -> stringResource(R.string.sort_by_alphabet)
+                        SortOption.Custom -> stringResource(R.string.sort_by_custom)
                     },
                     color = if (expanded) SLTheme.colors.infoVariant else SLTheme.colors.info,
                     style = SLTheme.typography.bodyMedium
@@ -110,13 +111,13 @@ fun SLButton.SLSortSelector(
             onDismissRequest = { expanded = false }
         ) {
             RadioOptionRow(
-                text = "По алфавиту",
+                text = stringResource(R.string.sort_by_alphabet),
                 icon = R.drawable.ic_sort_by_alpha_24,
                 selected = current == SortOption.Alphabet,
                 onSelect = { onChange(SortOption.Alphabet); expanded = false }
             )
             RadioOptionRow(
-                text = "Пользовательская",
+                text = stringResource(R.string.sort_by_custom),
                 icon = R.drawable.ic_user_sort_24,
                 selected = current == SortOption.Custom,
                 onSelect = { onChange(SortOption.Custom); expanded = false }

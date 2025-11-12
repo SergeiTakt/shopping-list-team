@@ -5,29 +5,25 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.height
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.example.shoppinglist.R
 import com.example.shoppinglist.core.uiLibrary.buttons.SLButton
 import com.example.shoppinglist.core.uiLibrary.buttons.SLTextButton
-import com.example.shoppinglist.core.uiLibrary.textField.SLCreateListTextField
+import com.example.shoppinglist.core.uiLibrary.textField.SLRenameListTextField
 import com.example.shoppinglist.core.uiLibrary.textField.SLTextField
 import com.example.shoppinglist.ui.theme.SLTheme
 
 @Composable
 fun SLDialog.SLRenameListDialog(
-    oldName: String,
+    text: String,
+    onTextChange: (String) -> Unit,
     onDismissRequest: () -> Unit,
-    onConfirmation: (String) -> Unit,
+    onConfirmation: () -> Unit,
     modifier: Modifier = Modifier,
+    isError: Boolean = false,
 ) {
-    val listName = remember { mutableStateOf(oldName) }
-
     SLDialog.SLDialogWithContent(
         modifier = modifier,
         onDismissRequest = onDismissRequest,
@@ -39,9 +35,10 @@ fun SLDialog.SLRenameListDialog(
                     color = SLTheme.colors.onSurface
                 )
                 Spacer(modifier = Modifier.height(16.dp))
-                SLTextField.SLCreateListTextField(
-                    text = oldName,
-                    onValueChanged = { listName.value = it }
+                SLTextField.SLRenameListTextField(
+                    value = text,
+                    onValueChange = onTextChange,
+                    isError = isError,
                 )
             }
         },
@@ -53,7 +50,7 @@ fun SLDialog.SLRenameListDialog(
         },
         confirmButton = {
             SLButton.SLTextButton(
-                onClick = { onConfirmation(listName.value) },
+                onClick = onConfirmation,
                 text = stringResource(R.string.rename_btn),
             )
         },
