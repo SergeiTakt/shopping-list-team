@@ -8,7 +8,7 @@ import kotlinx.coroutines.flow.Flow
 
 interface ProductInteractor {
 
-    suspend fun insertProduct(product: Product)
+    suspend fun addProduct(product: Product)
 
     suspend fun deleteProduct(product: Product)
 

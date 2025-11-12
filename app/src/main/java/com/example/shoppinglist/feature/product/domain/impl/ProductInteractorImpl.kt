@@ -12,8 +12,8 @@ class ProductInteractorImpl(
     private val productRepository: ProductRepository
 ) : ProductInteractor {
 
-    override suspend fun insertProduct(product: Product) {
-        productRepository.updateProduct(product)
+    override suspend fun addProduct(product: Product) {
+        productRepository.addProduct(product)
     }
 
     override suspend fun deleteProduct(product: Product) {

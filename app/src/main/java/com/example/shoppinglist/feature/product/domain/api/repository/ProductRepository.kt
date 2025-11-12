@@ -8,13 +8,13 @@ import kotlinx.coroutines.flow.Flow
 
 interface ProductRepository {
 
-    suspend fun insertProduct(product: Product)
+    suspend fun addProduct(product: Product)
 
     suspend fun deleteProduct(product: Product)
 
     suspend fun updateProduct(product: Product)
 
-    fun getAllProducts(order: ProductOrder = ProductOrder.DEFAULT): Flow<Resource<List<Product>, Failure>>
+    fun getAllProducts(order: ProductOrder): Flow<Resource<List<Product>, Failure>>
 
     suspend fun deleteAllProducts()
 

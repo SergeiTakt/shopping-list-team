@@ -14,13 +14,13 @@ import kotlinx.coroutines.flow.catch
 import kotlinx.coroutines.flow.map
 
 class ProductRepositoryImpl(
-    private val dao: ProductDao,
-    private val converter: ProductDBConverter
+    private val productDao: ProductDao,
+    private val productConverter: ProductDBConverter
 ) : ProductRepository {
 
-    override suspend fun insertProduct(product: Product) {
+    override suspend fun addProduct(product: Product) {
         try {
-            dao.insertProduct(converter.map(product))
+            productDao.insertProduct(productConverter.map(product))
         } catch (e: SQLiteException) {
             Log.e(
                 DATABASE_TAG,
@@ -31,7 +31,7 @@ class ProductRepositoryImpl(
 
     override suspend fun deleteProduct(product: Product) {
         try {
-            dao.deleteProduct(converter.map(product))
+            productDao.deleteProduct(productConverter.map(product))
         } catch (e: SQLiteException) {
             Log.e(
                 DATABASE_TAG,
@@ -42,7 +42,7 @@ class ProductRepositoryImpl(
 
     override suspend fun updateProduct(product: Product) {
         try {
-            dao.updateProduct(converter.map(product))
+            productDao.updateProduct(productConverter.map(product))
         } catch (e: SQLiteException) {
             Log.e(
                 DATABASE_TAG,
@@ -53,7 +53,7 @@ class ProductRepositoryImpl(
 
     override suspend fun deleteAllProducts() {
         try {
-            dao.deleteAllProducts()
+            productDao.deleteAllProducts()
         } catch (e: SQLiteException) {
             Log.e(
                 DATABASE_TAG,
@@ -64,7 +64,7 @@ class ProductRepositoryImpl(
 
     override suspend fun cleanPurchasedProducts() {
         try {
-            dao.cleanPurchasedProducts()
+            productDao.cleanPurchasedProducts()
         } catch (e: SQLiteException) {
             Log.e(
                 DATABASE_TAG,
@@ -74,7 +74,7 @@ class ProductRepositoryImpl(
     }
 
     override fun getAllProducts(order: ProductOrder): Flow<Resource<List<Product>, Failure>> =
-        dao.getAllProducts()
+        productDao.getAllProducts()
             .map { products ->
                 if (!products.isNullOrEmpty()) {
                     val sortedProducts = if (order == ProductOrder.ALPHABET) {
@@ -82,7 +82,7 @@ class ProductRepositoryImpl(
                     } else {
                         products
                     }
-                    Resource.Success(data = converter.map(sortedProducts))
+                    Resource.Success(data = productConverter.map(sortedProducts))
                 } else {
                     Resource.Error(error = Failure.NotFound as Failure)
                 }

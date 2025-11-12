@@ -13,12 +13,12 @@ import kotlinx.coroutines.flow.catch
 import kotlinx.coroutines.flow.map
 
 class ShoppingListRepositoryImpl(
-    private val dao: ShoppingListDao,
+    private val shopDao: ShoppingListDao,
     private val shopConverter: ShoppingListDBConverter
 ) : ShoppingListRepository {
     override suspend fun addShoppingList(shoppingList: ShoppingList) {
         try {
-            dao.insertShoppingList(shopConverter.map(shoppingList))
+            shopDao.insertShoppingList(shopConverter.map(shoppingList))
         } catch (e: SQLiteException) {
             Log.e(DATABASE_TAG, "Ошибка при вставке списка покупок")
         }
@@ -26,7 +26,7 @@ class ShoppingListRepositoryImpl(
 
     override suspend fun deleteShoppingList(shoppingList: ShoppingList) {
         try {
-            dao.deleteShoppingList(shopConverter.map(shoppingList))
+            shopDao.deleteShoppingList(shopConverter.map(shoppingList))
         } catch (e: SQLiteException) {
             Log.e(DATABASE_TAG, "Ошибка при удалении списка покупок")
         }
@@ -34,19 +34,19 @@ class ShoppingListRepositoryImpl(
 
     override suspend fun updateShoppingList(shoppingList: ShoppingList) {
         try {
-            dao.updateShoppingList(shopConverter.map(shoppingList))
+            shopDao.updateShoppingList(shopConverter.map(shoppingList))
         } catch (e: SQLiteException) {
             Log.e(DATABASE_TAG, "Ошибка при обновлении списка покупок")
         }
     }
 
     override suspend fun copyShoppingList(shoppingList: ShoppingList) {
-        val similars = dao.getListWithSimilarNames(shoppingList.name)
+        val similars = shopDao.getListWithSimilarNames(shoppingList.name)
 
         val newName = generateCopyName(shoppingList.name, similars)
 
         val copy = ShoppingList(
-            id = 0,
+            id = 0, // чтобы id автоматически сгенерировался
             name = newName,
             iconId = shoppingList.iconId,
         )
@@ -69,7 +69,7 @@ class ShoppingListRepositoryImpl(
     }
 
     override fun getAllShoppingLists(): Flow<Resource<List<ShoppingList>, Failure>> =
-        dao.getAllShoppingLists()
+        shopDao.getAllShoppingLists()
             .map { shops ->
                 if (!shops.isNullOrEmpty()) {
                     Resource.Success(data = shopConverter.map(shops))
@@ -83,7 +83,7 @@ class ShoppingListRepositoryImpl(
             }
 
     override fun getShoppingListNameById(shoppingListId: Int): Flow<Resource<String, Failure>> =
-        dao.getShoppingListNameById(shoppingListId)
+        shopDao.getShoppingListNameById(shoppingListId)
             .map { shopListName ->
                 if (!shopListName.isNullOrEmpty()) {
                     Resource.Success(data = shopListName)
@@ -98,7 +98,7 @@ class ShoppingListRepositoryImpl(
 
     override suspend fun deleteAllShoppingLists() {
         try {
-            dao.deleteAllShoppingLists()
+            shopDao.deleteAllShoppingLists()
         } catch (e: SQLiteException) {
             Log.e(DATABASE_TAG, "Ошибка при удалении всех списков покупок")
         }
