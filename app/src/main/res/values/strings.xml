@@ -35,7 +35,6 @@
     <string name="сlear_purchased">Очистить купленные</string>
     <string name="delete_all_purchased_items">Удалить всe купленные товары?</string>
     <string name="delete_all_products">Удалить все товары?</string>
-    <string name="coming_soon">Скоро!</string>
     <string name="unit_kilogram">кг</string>
     <string name="unit_gram">г</string>
     <string name="unit_litre">л</string>
@@ -48,12 +47,21 @@
     <string name="not_purchased_products">Нет купленных товаров</string>
     <string name="main_placeholder_content">Нажмите на кнопку + ниже, чтобы создать свой первый список</string>
     <string name="main_placeholder_title">У вас пока нет списков</string>
+
     <string name="coming_soon">Скоро!</string>
     <string name="list_element_click">Нажатие на элемент списка</string>
     <string name="name_not_empty">Название не может быть пустым</string>
+
     <string name="sort_by_alphabet">По алфавиту</string>
     <string name="sort_by_custom">Пользовательская</string>
+
     <string name="sorting">Сортировка</string>
     <string name="no_elements_to_delete">Нет списков для удаления</string>
     <string name="my_lists_title">Мои списки</string>
+
+    <string name="list_item_action_mark_purchased">Отметить как «куплено»</string>
+    <string name="list_item_action_unmark_purchased">Снять отметку «куплено»</string>
+    <string name="list_item_checked_description">Куплен</string>
+    <string name="list_item_unchecked_description">Не куплен</string>
+
 </resources>
