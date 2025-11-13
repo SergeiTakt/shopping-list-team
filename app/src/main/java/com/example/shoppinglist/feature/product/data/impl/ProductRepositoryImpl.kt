@@ -24,7 +24,7 @@ class ProductRepositoryImpl(
         } catch (e: SQLiteException) {
             Log.e(
                 DATABASE_TAG,
-                "Ошибка при вставке продукта: ${e.message}"
+                "Ошибка при вставке продукта: ${e.message}", e
             )
         }
     }
@@ -35,7 +35,7 @@ class ProductRepositoryImpl(
         } catch (e: SQLiteException) {
             Log.e(
                 DATABASE_TAG,
-                "Ошибка при удалении продукта: ${e.message}"
+                "Ошибка при удалении продукта: ${e.message}", e
             )
         }
     }
@@ -46,7 +46,7 @@ class ProductRepositoryImpl(
         } catch (e: SQLiteException) {
             Log.e(
                 DATABASE_TAG,
-                "Ошибка при обновлении продукта: ${e.message}"
+                "Ошибка при обновлении продукта: ${e.message}", e
             )
         }
     }
@@ -57,7 +57,7 @@ class ProductRepositoryImpl(
         } catch (e: SQLiteException) {
             Log.e(
                 DATABASE_TAG,
-                "Ошибка при удалении всех продуктов: ${e.message}"
+                "Ошибка при удалении всех продуктов: ${e.message}", e
             )
         }
     }
@@ -68,7 +68,7 @@ class ProductRepositoryImpl(
         } catch (e: SQLiteException) {
             Log.e(
                 DATABASE_TAG,
-                "Ошибка при очистке купленных продуктов: ${e.message}"
+                "Ошибка при очистке купленных продуктов: ${e.message}", e
             )
         }
     }

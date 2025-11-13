@@ -20,7 +20,7 @@ class ShoppingListRepositoryImpl(
         try {
             shopDao.insertShoppingList(shopConverter.map(shoppingList))
         } catch (e: SQLiteException) {
-            Log.e(DATABASE_TAG, "Ошибка при вставке списка покупок: ${e.message}")
+            Log.e(DATABASE_TAG, "Ошибка при вставке списка покупок: ${e.message}", e)
         }
     }
 
@@ -28,7 +28,7 @@ class ShoppingListRepositoryImpl(
         try {
             shopDao.deleteShoppingList(shopConverter.map(shoppingList))
         } catch (e: SQLiteException) {
-            Log.e(DATABASE_TAG, "Ошибка при удалении списка покупок: ${e.message}")
+            Log.e(DATABASE_TAG, "Ошибка при удалении списка покупок: ${e.message}", e)
         }
     }
 
@@ -36,7 +36,7 @@ class ShoppingListRepositoryImpl(
         try {
             shopDao.updateShoppingList(shopConverter.map(shoppingList))
         } catch (e: SQLiteException) {
-            Log.e(DATABASE_TAG, "Ошибка при обновлении списка покупок: ${e.message}")
+            Log.e(DATABASE_TAG, "Ошибка при обновлении списка покупок: ${e.message}", e)
         }
     }
 
@@ -52,7 +52,7 @@ class ShoppingListRepositoryImpl(
 
             addShoppingList(copy)
         } catch (e: SQLiteException) {
-            Log.e(DATABASE_TAG, "Ошибка при копировании списка покупок: ${e.message}")
+            Log.e(DATABASE_TAG, "Ошибка при копировании списка покупок: ${e.message}", e)
         }
     }
 
@@ -119,7 +119,7 @@ class ShoppingListRepositoryImpl(
         try {
             shopDao.deleteAllShoppingLists()
         } catch (e: SQLiteException) {
-            Log.e(DATABASE_TAG, "Ошибка при удалении всех списков покупок: ${e.message}")
+            Log.e(DATABASE_TAG, "Ошибка при удалении всех списков покупок: ${e.message}", e)
         }
     }
 
