@@ -59,6 +59,16 @@
     <string name="no_elements_to_delete">Нет списков для удаления</string>
     <string name="my_lists_title">Мои списки</string>
 
+    <string-array name="units">
+        <item>л</item>
+        <item>мл</item>
+        <item>уп</item>
+        <item>пач</item>
+        <item>шт</item>
+        <item>кг</item>
+        <item>г</item>
+    </string-array>
+
     <string name="list_item_action_mark_purchased">Отметить как «куплено»</string>
     <string name="list_item_action_unmark_purchased">Снять отметку «куплено»</string>
     <string name="list_item_checked_description">Куплен</string>
