@@ -2,7 +2,11 @@ package com.example.shoppinglist.ui.theme
 
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.material3.ColorScheme
+import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.LocalRippleConfiguration
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.RippleConfiguration
+import androidx.compose.material3.RippleDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.remember
@@ -14,54 +18,58 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.sp
 
 private val LightColorPalette = SLColors(
-    surface = Pink50,
-    surfaceContainer = Orange50_2,
-    surfaceContainerLow = Orange50,
-    surfaceContainerLowest = White,
-    surfaceContainerHigh = Red50,
-    surfaceContainerHighest = Brown50,
-    onSurface = Gray900,
-    onSurfaceVariant = Brown800,
-    primary = Brown500,
-    primaryContainer = Orange100,
-    onPrimary = White,
-    onPrimaryContainer = Brown900,
-    secondary = Brown500,
-    secondaryContainer = Orange70,
-    onSecondaryContainer = Brown900_2,
-    outline = Gray600,
-    outlineVariant = Brown100_2,
-    error = Red800,
-    errorContainer = Pink100,
-    info = Green400,
-    infoVariant = Blue800,
-    schemesOutlineVariant = Gray400,
+    surface = SLColor.Pink50,
+    surfaceContainer = SLColor.Orange50_2,
+    surfaceContainerLow = SLColor.Orange50,
+    surfaceContainerLowest = SLColor.White,
+    surfaceContainerHigh = SLColor.Red50,
+    surfaceContainerHighest = SLColor.Brown50,
+    onSurface = SLColor.Gray900,
+    onSurfaceVariant = SLColor.Brown800,
+    inverseOnSurface = SLColor.Pink50,
+    primary = SLColor.Brown500,
+    primaryContainer = SLColor.Orange100,
+    onPrimary = SLColor.White,
+    onPrimaryContainer = SLColor.Brown900,
+    secondary = SLColor.Brown500,
+    secondaryContainer = SLColor.Orange70,
+    onSecondaryContainer = SLColor.Brown900_2,
+    outline = SLColor.Gray600,
+    outlineVariant = SLColor.Brown100_2,
+    error = SLColor.Red800,
+    errorContainer = SLColor.Pink100,
+    info = SLColor.Green400,
+    infoVariant = SLColor.Blue800,
+    schemesOutlineVariant = SLColor.Gray400,
+    black = SLColor.Black,
     isDark = false
 )
 
 private val DarkColorPalette = SLColors(
-    surface = Gray900_2,
-    surfaceContainer = Brown900_4,
-    surfaceContainerLow = Gray900,
-    surfaceContainerLowest = Gray900_4,
-    surfaceContainerHigh = Brown900_3,
-    surfaceContainerHighest = Brown800_2,
-    onSurface = Gray50,
-    onSurfaceVariant = Brown100_3,
-    primary = Orange200,
-    primaryContainer = Yellow900,
-    onPrimary = Brown900_5,
-    onPrimaryContainer = Black,
-    secondary = Yellow100_2,
-    secondaryContainer = Brown300_2,
-    onSecondaryContainer = Black,
-    outline = Brown200,
-    outlineVariant = Brown300,
-    error = Pink300,
-    errorContainer = Red900,
-    info = Green400,
-    infoVariant = Green900,
-    schemesOutlineVariant = Gray400,
+    surface = SLColor.Gray900_2,
+    surfaceContainer = SLColor.Brown900_4,
+    surfaceContainerLow = SLColor.Gray900,
+    surfaceContainerLowest = SLColor.Gray900_4,
+    surfaceContainerHigh = SLColor.Brown900_3,
+    surfaceContainerHighest = SLColor.Brown800_2,
+    onSurface = SLColor.Gray50,
+    onSurfaceVariant = SLColor.Brown100_3,
+    inverseOnSurface = SLColor.Brown900_3,
+    primary = SLColor.Orange200,
+    primaryContainer = SLColor.Yellow900,
+    onPrimary = SLColor.Brown900_5,
+    onPrimaryContainer = SLColor.Black,
+    secondary = SLColor.Yellow100_2,
+    secondaryContainer = SLColor.Brown300_2,
+    onSecondaryContainer = SLColor.Black,
+    outline = SLColor.Brown200,
+    outlineVariant = SLColor.Brown300,
+    error = SLColor.Pink300,
+    errorContainer = SLColor.Red900,
+    info = SLColor.Green400,
+    infoVariant = SLColor.Green900,
+    schemesOutlineVariant = SLColor.Gray400,
+    black = SLColor.Black,
     isDark = true
 )
 
@@ -141,6 +149,7 @@ object SLTheme {
         get() = LocalSLTypography.current
 }
 
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun ProvideTheme(
     colors: SLColors,
@@ -152,9 +161,18 @@ fun ProvideTheme(
 
     val slTypography = remember { typography }
 
+    val rippleColor = colors.onSurfaceVariant
+    val rippleConfig = remember(rippleColor) {
+        RippleConfiguration(
+            color = rippleColor,
+            rippleAlpha = RippleDefaults.RippleAlpha
+        )
+    }
+
     CompositionLocalProvider(
         LocalSLColors provides colorPalette,
         LocalSLTypography provides slTypography,
+        LocalRippleConfiguration provides rippleConfig,
         content = content
     )
 }
@@ -166,6 +184,7 @@ private val LocalSLColors = staticCompositionLocalOf<SLColors> {
 private val LocalSLTypography = staticCompositionLocalOf<Type> {
     error("No Typography provided")
 }
+
 
 fun debugColors(
     debugColor: Color = Color.Magenta

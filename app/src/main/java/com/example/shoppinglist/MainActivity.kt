@@ -12,6 +12,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
 import com.example.shoppinglist.feature.products.presentation.ProductsScreen
 import com.example.shoppinglist.feature.products.presentation.ProductsViewModel
+import com.example.shoppinglist.feature.shoppinglist.ShoppingListScreen
+import com.example.shoppinglist.feature.shoppinglist.ShoppingListViewModel
 import com.example.shoppinglist.ui.theme.SLTheme
 
 class MainActivity : ComponentActivity() {
@@ -19,6 +21,8 @@ class MainActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         setContent {
+            val viewModel = ShoppingListViewModel()
+
             SLTheme {
                 Scaffold(
                     modifier = Modifier
@@ -33,25 +37,10 @@ class MainActivity : ComponentActivity() {
                         modifier = Modifier.padding(innerPadding)
                     )*/
                 }
+                ShoppingListScreen(
+                    viewModel = viewModel
+                )
             }
         }
-    }
-}
-
-@Composable
-fun Greeting(name: String, modifier: Modifier = Modifier) {
-    Text(
-        text = "Hello $name!",
-        style = SLTheme.typography.titleLarge,
-        color = SLTheme.colors.onSurface,
-        modifier = modifier,
-    )
-}
-
-@Preview(showBackground = true)
-@Composable
-fun GreetingPreview() {
-    SLTheme {
-        Greeting("Android")
     }
 }

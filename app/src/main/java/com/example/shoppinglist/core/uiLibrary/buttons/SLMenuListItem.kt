@@ -33,7 +33,6 @@ fun SLButton.SLMenuListItem(
         headlineContent = {
             Text(
                 text = title,
-                color = SLTheme.colors.onSurface,
                 style = SLTheme.typography.bodyLarge,
             )
         },
@@ -46,10 +45,7 @@ fun SLButton.SLMenuListItem(
         colors = ListItemDefaults.colors(
             containerColor = SLTheme.colors.surfaceContainerLow,
             headlineColor = SLTheme.colors.onSurface,
-            supportingColor = SLTheme.colors.onSurface,
-            overlineColor = SLTheme.colors.onSurfaceVariant,
             leadingIconColor = SLTheme.colors.onSurfaceVariant,
-            trailingIconColor = SLTheme.colors.onSurfaceVariant
         ),
     )
 

@@ -26,9 +26,9 @@ fun SLTextField.SLCountTextField(
         },
         colorDetails = TextFieldColorDetails(
             emptyUnfocusedLabelTextColor = SLTheme.colors.onSurfaceVariant,
-            notEmptyUnfocusedLabelTextColor = SLTheme.colors.secondary,
+            notEmptyUnfocusedLabelTextColor = if(SLTheme.colors.isDark) SLTheme.colors.secondary else SLTheme.colors.primary,
             emptyUnfocusedBorderColor = SLTheme.colors.outline,
-            notEmptyUnfocusedBorderColor = SLTheme.colors.secondary,
+            notEmptyUnfocusedBorderColor = if(SLTheme.colors.isDark) SLTheme.colors.secondary else SLTheme.colors.primary,
             focusedTextColor = SLTheme.colors.onSurface,
         ),
         onlyNumbers = true
