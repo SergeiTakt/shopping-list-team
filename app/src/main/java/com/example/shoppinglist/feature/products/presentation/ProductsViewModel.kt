@@ -26,7 +26,7 @@ class ProductsViewModel : BaseViewModel<ProductsEvent, ProductsAction, ProductsS
                 val purchasedProducts =
                     state.value.shoppingList?.products?.filter { it.isPurchased }.orEmpty()
                 if (purchasedProducts.isEmpty()) {
-                    _action.update { ProductsAction.PurchasedProductEmpty }
+                    _action.tryEmit(ProductsAction.PurchasedProductEmpty)
                     return
                 }
                 _state.update { it.copy(isDeletePurchasedDialogOpen = true, isOverflowBottomSheetOpen = false) }
@@ -34,7 +34,7 @@ class ProductsViewModel : BaseViewModel<ProductsEvent, ProductsAction, ProductsS
 
             is BottomSheetEvent.OverflowBottomSheetEvent.DeleteShoppingList -> {
                 if (state.value.shoppingList?.products.isNullOrEmpty()) {
-                    _action.update { ProductsAction.ShoppingListEmpty }
+                    _action.tryEmit(ProductsAction.ShoppingListEmpty)
                     return
                 }
                 _state.update { it.copy(isDeleteShoppingListDialogOpen = true, isOverflowBottomSheetOpen = false) }
@@ -42,7 +42,7 @@ class ProductsViewModel : BaseViewModel<ProductsEvent, ProductsAction, ProductsS
 
             is BottomSheetEvent.OverflowBottomSheetEvent.SortOptionChanged -> {
                 _state.update { it.copy(sortOption = event.sortOption) }
-                _action.update { ProductsAction.OverflowBottomSheetAction.SortOptionChanged }
+                _action.tryEmit(ProductsAction.OverflowBottomSheetAction.SortOptionChanged)
             }
 
             is BottomSheetEvent.ProductBottomSheetEvent.ProductNameChanged -> {
@@ -58,7 +58,7 @@ class ProductsViewModel : BaseViewModel<ProductsEvent, ProductsAction, ProductsS
             }
 
             ProductsEvent.OnBackClick -> {
-                _action.update { ProductsAction.NavigationBack }
+                _action.tryEmit(ProductsAction.NavigationBack)
             }
 
             ProductsEvent.OnFloatingAddButtonClick -> {
@@ -67,7 +67,7 @@ class ProductsViewModel : BaseViewModel<ProductsEvent, ProductsAction, ProductsS
 
             ProductsEvent.OnFloatingOkButtonClick -> {
                 if (state.value.productName.isEmpty()) {
-                    _action.update { ProductsAction.ProductNameError }
+                    _action.tryEmit(ProductsAction.ProductNameError)
                     return
                 }
                 save()

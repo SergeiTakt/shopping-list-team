@@ -15,8 +15,6 @@ import androidx.compose.ui.unit.dp
 import com.example.shoppinglist.R
 import com.example.shoppinglist.core.model.SortOption
 import com.example.shoppinglist.core.uiLibrary.buttons.SLButton
-import com.example.shoppinglist.core.uiLibrary.buttons.SLMenuListItem
-import com.example.shoppinglist.core.uiLibrary.buttons.SLSortSelector
 import com.example.shoppinglist.feature.products.presentation.model.BottomSheetEvent
 import com.example.shoppinglist.feature.products.presentation.model.ProductsEvent
 import com.example.shoppinglist.ui.theme.SLTheme

@@ -18,11 +18,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import com.example.shoppinglist.R
 import com.example.shoppinglist.core.uiLibrary.buttons.SLButton
-import com.example.shoppinglist.core.uiLibrary.buttons.SLCircularIconButton
-import com.example.shoppinglist.core.uiLibrary.textField.SLCountTextField
-import com.example.shoppinglist.core.uiLibrary.textField.SLProductTextField
 import com.example.shoppinglist.core.uiLibrary.textField.SLTextField
-import com.example.shoppinglist.core.uiLibrary.textField.SLUnitTextField
 import com.example.shoppinglist.feature.products.presentation.model.BottomSheetEvent
 import com.example.shoppinglist.feature.products.presentation.model.ProductUnit
 import com.example.shoppinglist.feature.products.presentation.model.ProductsEvent
@@ -98,7 +94,7 @@ fun ProductBottomSheet(
                 modifier = modifier.padding(horizontal = 4.dp)
             ) {
                 val current = quantity.toIntOrNull() ?: 0
-                SLButton.SLCircularIconButton(
+                SLButton.SLProductCircularIconButton(
                     modifier = modifier.size(40.dp),
                     iconRes = R.drawable.ic_minus_24,
                     onClick = {
@@ -107,12 +103,13 @@ fun ProductBottomSheet(
                             BottomSheetEvent.ProductBottomSheetEvent.ProductQuantityChanged(dec.toString())
                         )
                     },
-                    enabled = current > 1
+                    enabled = current > 1,
+                    contentDescription = null
                 )
 
                 Spacer(modifier = modifier.width(8.dp))
 
-                SLButton.SLCircularIconButton(
+                SLButton.SLProductCircularIconButton(
                     modifier = modifier.size(40.dp),
                     iconRes = R.drawable.ic_add_24,
                     onClick = {
@@ -121,7 +118,8 @@ fun ProductBottomSheet(
                             BottomSheetEvent.ProductBottomSheetEvent.ProductQuantityChanged(inc.toString())
                         )
                     },
-                    enabled = true
+                    enabled = true,
+                    contentDescription = null
                 )
             }
         }

@@ -52,11 +52,7 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.example.shoppinglist.R
-import com.example.shoppinglist.core.uiLibrary.buttons.SLBackButton
 import com.example.shoppinglist.core.uiLibrary.buttons.SLButton
-import com.example.shoppinglist.core.uiLibrary.buttons.SLOverflowMenuButtonInShoppingList
-import com.example.shoppinglist.core.uiLibrary.buttons.SlFloatingActionButton
-import com.example.shoppinglist.core.uiLibrary.dialog.SLDeleteDialog
 import com.example.shoppinglist.core.uiLibrary.dialog.SLDialog
 import com.example.shoppinglist.core.uiLibrary.swipe.SwipeableProductItem
 import com.example.shoppinglist.feature.products.domain.model.Product
@@ -72,14 +68,57 @@ import com.example.shoppinglist.ui.theme.SLTheme
 fun ProductsScreen(
     viewModel: ProductsViewModel,
 ) {
-    val state by viewModel.state.collectAsStateWithLifecycle()
-    val action by viewModel.action.collectAsStateWithLifecycle()
     val context = LocalContext.current
+    val state by viewModel.state.collectAsStateWithLifecycle()
+
+    LaunchedEffect(Unit) {
+        viewModel.action.collect { action ->
+            when (action) {
+                ProductsAction.OverflowBottomSheetAction.SortOptionChanged -> {
+                    Toast.makeText(context, context.getText(R.string.coming_soon), Toast.LENGTH_SHORT)
+                        .show()
+                }
+
+                ProductsAction.NavigationBack -> {
+                    Toast.makeText(context, context.getText(R.string.coming_soon), Toast.LENGTH_SHORT)
+                        .show()
+                }
+
+                ProductsAction.ProductNameError -> {
+                    Toast.makeText(
+                        context,
+                        context.getText(R.string.product_name_not_be_empty),
+                        Toast.LENGTH_SHORT
+                    )
+                        .show()
+                }
+
+                ProductsAction.PurchasedProductEmpty -> {
+                    Toast.makeText(
+                        context,
+                        context.getText(R.string.not_purchased_products),
+                        Toast.LENGTH_SHORT
+                    )
+                        .show()
+                }
+
+                ProductsAction.ShoppingListEmpty -> {
+                    Toast.makeText(
+                        context,
+                        context.getText(R.string.product_list_empty),
+                        Toast.LENGTH_SHORT
+                    )
+                        .show()
+                }
+
+                null -> Unit
+            }
+        }
+    }
 
     ProductsScreen(
         context = context,
         state = state,
-        action = action,
         onEvent = { event ->
             viewModel.obtainEvent(event)
         }
@@ -92,7 +131,6 @@ fun ProductsScreen(
 private fun ProductsScreen(
     modifier: Modifier = Modifier,
     context: Context,
-    action: ProductsAction?,
     state: ProductsState,
     onEvent: (ProductsEvent) -> Unit
 ) {
@@ -120,49 +158,6 @@ private fun ProductsScreen(
     val sheetMaxWidth = screenWidth - 12.dp
 
     var pendingSwipeReset by remember { mutableStateOf<(() -> Unit)?>(null) }
-
-    LaunchedEffect(action) {
-        when (action) {
-            ProductsAction.OverflowBottomSheetAction.SortOptionChanged -> {
-                Toast.makeText(context, context.getText(R.string.coming_soon), Toast.LENGTH_SHORT)
-                    .show()
-            }
-
-            ProductsAction.NavigationBack -> {
-                Toast.makeText(context, context.getText(R.string.coming_soon), Toast.LENGTH_SHORT)
-                    .show()
-            }
-
-            ProductsAction.ProductNameError -> {
-                Toast.makeText(
-                    context,
-                    context.getText(R.string.product_name_not_be_empty),
-                    Toast.LENGTH_SHORT
-                )
-                    .show()
-            }
-
-            ProductsAction.PurchasedProductEmpty -> {
-                Toast.makeText(
-                    context,
-                    context.getText(R.string.not_purchased_products),
-                    Toast.LENGTH_SHORT
-                )
-                    .show()
-            }
-
-            ProductsAction.ShoppingListEmpty -> {
-                Toast.makeText(
-                    context,
-                    context.getText(R.string.product_list_empty),
-                    Toast.LENGTH_SHORT
-                )
-                    .show()
-            }
-
-            null -> Unit
-        }
-    }
 
     LaunchedEffect(state.isProductBottomSheetOpen) {
         if (state.isProductBottomSheetOpen) {
@@ -326,7 +321,8 @@ private fun ProductsScreen(
                         } else {
                             onEvent(ProductsEvent.OnFloatingAddButtonClick)
                         }
-                    }
+                    },
+                    contentDescription = null
                 )
             }
         }
@@ -453,7 +449,6 @@ private fun ProductsScreenPreview() {
                     id = 0
                 )
             ),
-            action = null,
             onEvent = {}
         )
     }
