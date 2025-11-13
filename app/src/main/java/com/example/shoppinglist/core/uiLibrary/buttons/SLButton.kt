@@ -71,17 +71,18 @@ object SLButton {
     /** ActiveButton */
     @Composable
     fun SLActiveButton(
-        modifier: Modifier = Modifier,
-        containerColor: Color,
         text: String,
+        containerColor: Color,
+        contentColor: Color,
         onClick: () -> Unit,
+        modifier: Modifier = Modifier,
     ) {
         Button(
             modifier = modifier,
             onClick = onClick,
             colors = ButtonDefaults.buttonColors(
                 containerColor = containerColor,
-                contentColor = SLTheme.colors.onSecondaryContainer
+                contentColor = contentColor
             ),
             shape = RoundedCornerShape(100.dp),
             contentPadding = PaddingValues(horizontal = 24.dp, vertical = 10.dp)
@@ -377,8 +378,11 @@ object SLButton {
             modifier = modifier
         ) {
             IconButton(
+                onClick = { expanded = !expanded },
                 modifier = Modifier.size(40.dp),
-                onClick = { expanded = !expanded }
+                colors = IconButtonDefaults.iconButtonColors(
+                    contentColor = SLTheme.colors.onSurfaceVariant
+                )
             ) {
                 Icon(
                     painter = painterResource(R.drawable.ic_menu_24),
@@ -465,6 +469,7 @@ object SLButton {
             text = text,
             onClick = onClick,
             containerColor = SLTheme.colors.primary,
+            contentColor = SLTheme.colors.onPrimary,
             modifier = modifier,
         )
     }
@@ -505,10 +510,11 @@ object SLButton {
         modifier: Modifier = Modifier,
     ) {
         SLActiveButton(
-            modifier = modifier,
-            containerColor = SLTheme.colors.secondaryContainer,
             text = text,
             onClick = onClick,
+            containerColor = SLTheme.colors.secondaryContainer,
+            contentColor = SLTheme.colors.onSecondaryContainer,
+            modifier = modifier,
         )
     }
 
