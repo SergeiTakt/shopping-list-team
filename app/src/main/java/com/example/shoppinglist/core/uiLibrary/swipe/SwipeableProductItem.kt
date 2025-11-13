@@ -11,8 +11,6 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.example.shoppinglist.R
 import com.example.shoppinglist.core.uiLibrary.buttons.SLButton
-import com.example.shoppinglist.core.uiLibrary.buttons.SLCheckableListItem
-import com.example.shoppinglist.core.uiLibrary.buttons.SLProductCircularIconButton
 import com.example.shoppinglist.core.uiLibrary.swipe.model.SwipeAction
 import com.example.shoppinglist.ui.theme.SLTheme
 

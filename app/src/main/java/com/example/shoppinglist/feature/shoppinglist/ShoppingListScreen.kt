@@ -47,14 +47,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.flowWithLifecycle
 import com.example.shoppinglist.R
 import com.example.shoppinglist.core.uiLibrary.buttons.SLButton
-import com.example.shoppinglist.core.uiLibrary.buttons.SLCircularIconButton
-import com.example.shoppinglist.core.uiLibrary.buttons.SLIconButton
-import com.example.shoppinglist.core.uiLibrary.buttons.SLOverflowMenuButton
-import com.example.shoppinglist.core.uiLibrary.buttons.SlFloatingActionButton
-import com.example.shoppinglist.core.uiLibrary.dialog.SLCreateListDialog
-import com.example.shoppinglist.core.uiLibrary.dialog.SLDeleteDialog
 import com.example.shoppinglist.core.uiLibrary.dialog.SLDialog
-import com.example.shoppinglist.core.uiLibrary.dialog.SLRenameListDialog
 import com.example.shoppinglist.feature.shoppinglist.model.ShoppingList
 import com.example.shoppinglist.feature.shoppinglist.model.ShoppingListAction
 import com.example.shoppinglist.feature.shoppinglist.model.ShoppingListEvent
@@ -91,7 +84,6 @@ fun ShoppingListScreen(
                             .show()
 
                     null -> {}
-
                 }
             }
     }
@@ -115,6 +107,7 @@ fun ShoppingListScreen(
                         SLButton.SLIconButton(
                             modifier = Modifier.padding(4.dp),
                             iconRes = R.drawable.ic_delete_24,
+                            contentDescription = null,
                             onClick = { viewModel.obtainEvent(ShoppingListEvent.DeleteAll) }
                         )
                         SLButton.SLIconButton(
@@ -124,7 +117,8 @@ fun ShoppingListScreen(
                             } else {
                                 R.drawable.ic_theme_dark_24
                             },
-                            onClick = { viewModel.obtainEvent(ShoppingListEvent.ThemeChange) }
+                            onClick = { viewModel.obtainEvent(ShoppingListEvent.ThemeChange) },
+                            contentDescription = null
                         )
                     }
                 },
@@ -133,7 +127,8 @@ fun ShoppingListScreen(
         floatingActionButton = {
             SLButton.SlFloatingActionButton(
                 iconRes = R.drawable.ic_add_24,
-                onClick = { viewModel.obtainEvent(ShoppingListEvent.AddClick) }
+                onClick = { viewModel.obtainEvent(ShoppingListEvent.AddClick) },
+                contentDescription = null
             )
         }
     ) { innerPadding ->
@@ -291,6 +286,7 @@ private fun Lists(
                 ) {
                     SLButton.SLCircularIconButton(
                         iconRes = item.icon,
+                        contentDescription = null,
                         onClick = { onIconClick(item.id) }
                     )
                     Spacer(Modifier.width(8.dp))
@@ -354,9 +350,10 @@ private fun IconPickerBottomSheet(
             ) {
                 iconIds.forEach { icon ->
                     SLButton.SLCircularIconButton(
-                        modifier = Modifier.padding(4.dp),
                         iconRes = icon,
-                        onClick = { onPick(icon) }
+                        contentDescription = null,
+                        onClick = { onPick(icon) },
+                        modifier = Modifier.padding(4.dp)
                     )
                 }
             }
