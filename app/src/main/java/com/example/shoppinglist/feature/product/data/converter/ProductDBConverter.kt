@@ -8,7 +8,7 @@ import com.example.shoppinglist.feature.product.domain.model.Quantity
 class ProductDBConverter {
     fun map(product: ProductEntity): Product {
         return Product(
-            id = product.productId,
+            id = product.id,
             shopListId = product.shoppingListId,
             name = product.name,
             quantity = Quantity(
@@ -22,7 +22,7 @@ class ProductDBConverter {
 
     fun map(product: Product): ProductEntity {
         return ProductEntity(
-            productId = product.id,
+            id = product.id,
             shoppingListId = product.shopListId,
             name = product.name,
             quantity = product.quantity.count,

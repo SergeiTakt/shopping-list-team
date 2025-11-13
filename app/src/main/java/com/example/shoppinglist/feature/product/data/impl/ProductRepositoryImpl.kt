@@ -24,7 +24,7 @@ class ProductRepositoryImpl(
         } catch (e: SQLiteException) {
             Log.e(
                 DATABASE_TAG,
-                "Ошибка при вставке продукта"
+                "Ошибка при вставке продукта: ${e.message}"
             )
         }
     }
@@ -35,7 +35,7 @@ class ProductRepositoryImpl(
         } catch (e: SQLiteException) {
             Log.e(
                 DATABASE_TAG,
-                "Ошибка при удалении продукта"
+                "Ошибка при удалении продукта: ${e.message}"
             )
         }
     }
@@ -46,7 +46,7 @@ class ProductRepositoryImpl(
         } catch (e: SQLiteException) {
             Log.e(
                 DATABASE_TAG,
-                "Ошибка при обновлении продукта"
+                "Ошибка при обновлении продукта: ${e.message}"
             )
         }
     }
@@ -57,7 +57,7 @@ class ProductRepositoryImpl(
         } catch (e: SQLiteException) {
             Log.e(
                 DATABASE_TAG,
-                "Ошибка при удалении всех продуктов"
+                "Ошибка при удалении всех продуктов: ${e.message}"
             )
         }
     }
@@ -68,7 +68,7 @@ class ProductRepositoryImpl(
         } catch (e: SQLiteException) {
             Log.e(
                 DATABASE_TAG,
-                "Ошибка при очистке купленных продуктов"
+                "Ошибка при очистке купленных продуктов: ${e.message}"
             )
         }
     }
@@ -77,10 +77,10 @@ class ProductRepositoryImpl(
         productDao.getAllProducts()
             .map { products ->
                 if (!products.isNullOrEmpty()) {
-                    val sortedProducts = if (order == ProductOrder.ALPHABET) {
-                        products.sortedBy { it.name.lowercase() }
-                    } else {
-                        products
+                    val sortedProducts = when (order) {
+                        ProductOrder.ALPHABET -> products.sortedBy { it.name.lowercase() }
+
+                        ProductOrder.DEFAULT -> products
                     }
                     Resource.Success(data = productConverter.map(sortedProducts))
                 } else {

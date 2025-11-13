@@ -20,7 +20,7 @@ interface ProductDao {
     @Update
     suspend fun updateProduct(product: ProductEntity)
 
-    @Query("SELECT * FROM product ORDER BY addedTime DESC")
+    @Query("SELECT * FROM product ORDER BY createdAt DESC")
     fun getAllProducts(): Flow<List<ProductEntity>?>
 
     @Query("DELETE FROM product")

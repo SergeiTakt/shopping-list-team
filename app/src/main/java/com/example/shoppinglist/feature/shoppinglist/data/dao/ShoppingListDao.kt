@@ -22,17 +22,16 @@ interface ShoppingListDao {
 
     @Query(
         """
-        SELECT name FROM shoppingList
-        WHERE name = :baseName
-        OR name GLOB :baseName || ' ([0-9]*)'
+    SELECT name FROM shoppingList
+    WHERE name LIKE :baseName || '%'
     """
     )
     suspend fun getListWithSimilarNames(baseName: String): List<String>
 
-    @Query("SELECT * FROM shoppingList ORDER BY addedTime DESC")
+    @Query("SELECT * FROM shoppingList ORDER BY createdAt DESC")
     fun getAllShoppingLists(): Flow<List<ShoppingListEntity>?>
 
-    @Query("SELECT name FROM shoppingList WHERE shopListId = :shoppingListId LIMIT 1")
+    @Query("SELECT name FROM shoppingList WHERE id = :shoppingListId LIMIT 1")
     fun getShoppingListNameById(shoppingListId: Int): Flow<String?>
 
     @Query("DELETE FROM shoppingList")

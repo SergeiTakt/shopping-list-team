@@ -12,7 +12,7 @@ import com.example.shoppinglist.feature.shoppinglist.data.entity.ShoppingListEnt
     foreignKeys = [
         ForeignKey(
             entity = ShoppingListEntity::class,
-            parentColumns = ["shopListId"],
+            parentColumns = ["id"],
             childColumns = ["shoppingListId"],
             onDelete = ForeignKey.CASCADE,
         )
@@ -21,12 +21,12 @@ import com.example.shoppinglist.feature.shoppinglist.data.entity.ShoppingListEnt
 )
 data class ProductEntity(
     @PrimaryKey(autoGenerate = true)
-    val productId: Int,
-    val shoppingListId: Int,
+    val id: Long,
+    val shoppingListId: Long,
     val name: String,
     val quantity: Int = 0,
     val unit: Int = ProductUnit.PIECE.ordinal,
     val isPurchased: Boolean,
-    val addedTime: Long = System.currentTimeMillis(),
-    val userOrder: Long = addedTime,
+    val createdAt: Long = System.currentTimeMillis(),
+    val userOrder: Long = createdAt,
 )

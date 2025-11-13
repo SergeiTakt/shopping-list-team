@@ -8,8 +8,8 @@ import androidx.room.PrimaryKey
 )
 data class ShoppingListEntity(
     @PrimaryKey(autoGenerate = true)
-    val shopListId: Int,
+    val id: Long,
     val name: String,
     val iconId: Int,
-    val addedTime: Long = System.currentTimeMillis()
+    val createdAt: Long = System.currentTimeMillis()
 )

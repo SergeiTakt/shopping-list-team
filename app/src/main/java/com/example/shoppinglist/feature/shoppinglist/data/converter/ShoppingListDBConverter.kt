@@ -6,7 +6,7 @@ import com.example.shoppinglist.feature.shoppinglist.domain.model.ShoppingList
 class ShoppingListDBConverter {
     fun map(shoppingList: ShoppingList): ShoppingListEntity {
         return ShoppingListEntity(
-            shopListId = shoppingList.id,
+            id = shoppingList.id,
             name = shoppingList.name,
             iconId = shoppingList.iconId,
         )
@@ -14,7 +14,7 @@ class ShoppingListDBConverter {
 
     fun map(shoppingList: ShoppingListEntity): ShoppingList {
         return ShoppingList(
-            id = shoppingList.shopListId,
+            id = shoppingList.id,
             name = shoppingList.name,
             iconId = shoppingList.iconId
         )

@@ -12,7 +12,7 @@ import org.koin.dsl.module
 val dataModule = module {
 
     single {
-        Room.databaseBuilder(androidContext(), AppDatabase::class.java, "sldatabase")
+        Room.databaseBuilder(androidContext(), AppDatabase::class.java, "sl_database")
             .build()
     }
 

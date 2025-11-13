@@ -20,7 +20,7 @@ class ShoppingListRepositoryImpl(
         try {
             shopDao.insertShoppingList(shopConverter.map(shoppingList))
         } catch (e: SQLiteException) {
-            Log.e(DATABASE_TAG, "Ошибка при вставке списка покупок")
+            Log.e(DATABASE_TAG, "Ошибка при вставке списка покупок: ${e.message}")
         }
     }
 
@@ -28,7 +28,7 @@ class ShoppingListRepositoryImpl(
         try {
             shopDao.deleteShoppingList(shopConverter.map(shoppingList))
         } catch (e: SQLiteException) {
-            Log.e(DATABASE_TAG, "Ошибка при удалении списка покупок")
+            Log.e(DATABASE_TAG, "Ошибка при удалении списка покупок: ${e.message}")
         }
     }
 
@@ -36,36 +36,55 @@ class ShoppingListRepositoryImpl(
         try {
             shopDao.updateShoppingList(shopConverter.map(shoppingList))
         } catch (e: SQLiteException) {
-            Log.e(DATABASE_TAG, "Ошибка при обновлении списка покупок")
+            Log.e(DATABASE_TAG, "Ошибка при обновлении списка покупок: ${e.message}")
         }
     }
 
     override suspend fun copyShoppingList(shoppingList: ShoppingList) {
-        val similars = shopDao.getListWithSimilarNames(shoppingList.name)
+        try {
+            val newName = generateCopyName(shoppingList.name)
 
-        val newName = generateCopyName(shoppingList.name, similars)
+            val copy = ShoppingList(
+                id = 0,
+                name = newName,
+                iconId = shoppingList.iconId,
+            )
 
-        val copy = ShoppingList(
-            id = 0, // чтобы id автоматически сгенерировался
-            name = newName,
-            iconId = shoppingList.iconId,
-        )
-
-        addShoppingList(copy)
+            addShoppingList(copy)
+        } catch (e: SQLiteException) {
+            Log.e(DATABASE_TAG, "Ошибка при копировании списка покупок: ${e.message}")
+        }
     }
 
-    private fun generateCopyName(baseName: String, existingNames: List<String>): String {
-        if (baseName !in existingNames) return baseName
+    private suspend fun generateCopyName(baseName: String): String {
+        // Ищет Название и необязательный числовой суффикс "(N)" в конце строки
+        val regex = Regex("""^(.*?)(?: \((\d+)\))?$""")
 
-        var copyIndex = 2
-        var newName: String
+        val match = regex.find(baseName)
+        val pureName = match?.groups?.get(1)?.value
+            ?: baseName // Название (все до последнего в строке числового суффикса)
 
-        do {
-            newName = "$baseName ($copyIndex)"
-            copyIndex++
-        } while (newName in existingNames)
+        val similars = shopDao.getListWithSimilarNames(pureName)
 
-        return newName
+        // Ищет строго "pureName" или "pureName (N)"
+        val relevantRegex = Regex("""^${Regex.escape(pureName)}(?: \((\d+)\))?$""")
+        val relatedNames = similars.filter { relevantRegex.matches(it) }
+
+        val existingNumbers = relatedNames.mapNotNull {
+            relevantRegex.find(it)?.groups?.get(1)?.value?.toIntOrNull()
+        }.sorted()
+
+        val nextIndex = when {
+            relatedNames.isEmpty() -> 2
+            existingNumbers.isEmpty() -> 2
+            else -> {
+                val missing = (2..(existingNumbers.maxOrNull()!! + 1))
+                    .firstOrNull { it !in existingNumbers }
+                missing ?: (existingNumbers.maxOrNull()!! + 1)
+            }
+        }
+
+        return if (baseName !in similars) baseName else "$pureName ($nextIndex)"
     }
 
     override fun getAllShoppingLists(): Flow<Resource<List<ShoppingList>, Failure>> =
@@ -100,7 +119,7 @@ class ShoppingListRepositoryImpl(
         try {
             shopDao.deleteAllShoppingLists()
         } catch (e: SQLiteException) {
-            Log.e(DATABASE_TAG, "Ошибка при удалении всех списков покупок")
+            Log.e(DATABASE_TAG, "Ошибка при удалении всех списков покупок: ${e.message}")
         }
     }
 
