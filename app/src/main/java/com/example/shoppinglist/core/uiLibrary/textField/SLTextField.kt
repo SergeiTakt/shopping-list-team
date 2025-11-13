@@ -90,7 +90,12 @@ object SLTextField {
                 textStyle = typography.bodyLarge,
                 trailingIcon = trailingIcon,
                 colors = OutlinedTextFieldDefaults.colors(
-                    focusedBorderColor = colors.primary,
+                    focusedBorderColor =
+                        if (SLTheme.colors.isDark) {
+                            colors.secondary
+                        } else {
+                            colors.primary
+                        },
                     unfocusedBorderColor = if (value.isEmpty()) {
                         colorDetails.emptyUnfocusedBorderColor
                     } else {
@@ -98,7 +103,12 @@ object SLTextField {
                     },
                     focusedContainerColor = Color.Transparent,
                     unfocusedContainerColor = Color.Transparent,
-                    focusedLabelColor = colors.primary,
+                    focusedLabelColor =
+                        if (SLTheme.colors.isDark) {
+                            colors.secondary
+                        } else {
+                            colors.primary
+                        },
                     unfocusedLabelColor = if (value.isEmpty()) {
                         colorDetails.emptyUnfocusedLabelTextColor
                     } else {
@@ -109,7 +119,12 @@ object SLTextField {
                     } else {
                         colorDetails.notEmptyUnfocusedLabelTextColor
                     },
-                    cursorColor = colors.primary,
+                    cursorColor =
+                        if (SLTheme.colors.isDark) {
+                            colors.secondary
+                        } else {
+                            colors.primary
+                        },
                     focusedTrailingIconColor = colors.onSurface,
                     unfocusedTrailingIconColor = colors.onSurface,
                     focusedTextColor = colorDetails.focusedTextColor,
