@@ -127,6 +127,7 @@ complexity:
   LargeClass:
     active: true
     threshold: 350
+    ignoreAnnotated: ['UiLibrary']
   LongMethod:
     active: true
     threshold: 50
@@ -178,6 +179,7 @@ complexity:
     ignoreDeprecated: false
     ignorePrivate: false
     ignoreOverridden: false
+    ignoreAnnotated: ['UiLibrary']
     ignoreAnnotatedFunctions: ['Preview']
 
 coroutines:
@@ -745,7 +747,7 @@ style:
   UntilInsteadOfRangeTo:
     active: false
   UnusedImports:
-    active: false
+    active: true
   UnusedParameter:
     active: true
     allowedNames: 'ignored|expected'
@@ -753,7 +755,8 @@ style:
     active: true
   UnusedPrivateMember:
     active: true
-    allowedNames: '(_|ignored|Preview[A-Za-z0-9]*)'
+    allowedNames: ''
+    ignoreAnnotated: ['Preview']
   UnusedPrivateProperty:
     active: true
     allowedNames: '_|ignored|expected|serialVersionUID'

@@ -15,9 +15,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
 import com.example.shoppinglist.R
-import com.example.shoppinglist.core.uiLibrary.dialog.SLDeleteDialog
 import com.example.shoppinglist.core.uiLibrary.dialog.SLDialog
-import com.example.shoppinglist.core.uiLibrary.dialog.SLRenameListDialog
 import java.util.Calendar
 
 @Composable
