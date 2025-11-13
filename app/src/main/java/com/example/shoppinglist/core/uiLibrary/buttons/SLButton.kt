@@ -702,8 +702,8 @@ object SLButton {
 /** Контейнеры для превью, оборачивающие превью в SLTheme */
 @Composable
 private fun PreviewBoxContainer(
-    darkTheme: Boolean = false,
     modifier: Modifier = Modifier,
+    darkTheme: Boolean = false,
     content: @Composable BoxScope.() -> Unit
 ) {
     SLTheme(darkTheme = darkTheme) {
@@ -721,8 +721,8 @@ private fun PreviewBoxContainer(
 @Stable
 @Composable
 private fun PreviewRowContainer(
-    darkTheme: Boolean = false,
     modifier: Modifier = Modifier,
+    darkTheme: Boolean = false,
     content: @Composable RowScope.() -> Unit
 ) {
     SLTheme(darkTheme = darkTheme) {
@@ -741,8 +741,8 @@ private fun PreviewRowContainer(
 @Stable
 @Composable
 private fun PreviewColumnContainer(
-    darkTheme: Boolean = false,
     modifier: Modifier = Modifier,
+    darkTheme: Boolean = false,
     content: @Composable ColumnScope.() -> Unit
 ) {
     SLTheme(darkTheme = darkTheme) {
