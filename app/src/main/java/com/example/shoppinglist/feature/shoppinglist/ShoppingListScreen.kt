@@ -107,6 +107,7 @@ fun ShoppingListScreen(
                         SLButton.SLIconButton(
                             modifier = Modifier.padding(4.dp),
                             iconRes = R.drawable.ic_delete_24,
+                            contentDescription = null,
                             onClick = { viewModel.obtainEvent(ShoppingListEvent.DeleteAll) }
                         )
                         SLButton.SLIconButton(
@@ -116,7 +117,8 @@ fun ShoppingListScreen(
                             } else {
                                 R.drawable.ic_theme_dark_24
                             },
-                            onClick = { viewModel.obtainEvent(ShoppingListEvent.ThemeChange) }
+                            onClick = { viewModel.obtainEvent(ShoppingListEvent.ThemeChange) },
+                            contentDescription = null
                         )
                     }
                 },
@@ -125,7 +127,8 @@ fun ShoppingListScreen(
         floatingActionButton = {
             SLButton.SlFloatingActionButton(
                 iconRes = R.drawable.ic_add_24,
-                onClick = { viewModel.obtainEvent(ShoppingListEvent.AddClick) }
+                onClick = { viewModel.obtainEvent(ShoppingListEvent.AddClick) },
+                contentDescription = null
             )
         }
     ) { innerPadding ->

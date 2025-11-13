@@ -187,7 +187,7 @@ object SLButton {
     @Composable
     fun CircularCheckBox(
         checked: Boolean,
-        contentDescription: String
+        contentDescription: String?
     ) {
         Icon(
             painter = if (checked) painterResource(R.drawable.ic_product_check_24) else painterResource(
@@ -202,8 +202,8 @@ object SLButton {
     @Composable
     fun SLCircularIconButton(
         @DrawableRes iconRes: Int,
-        contentDescription: String?,
         onClick: () -> Unit,
+        contentDescription: String?,
         modifier: Modifier = Modifier,
     ) {
         IconButton(
@@ -231,8 +231,8 @@ object SLButton {
     fun SLCircularIconSwitchableButton(
         @DrawableRes iconRes: Int,
         onClick: () -> Unit,
+        contentDescription: String?,
         modifier: Modifier = Modifier,
-        contentDescription: String? = null,
         enabled: Boolean = true,
     ) {
         IconButton(
@@ -261,8 +261,8 @@ object SLButton {
     fun SlFloatingActionButton(
         @DrawableRes iconRes: Int,
         onClick: () -> Unit,
+        contentDescription: String?,
         modifier: Modifier = Modifier,
-        contentDescription: String? = null,
     ) {
         FloatingActionButton(
             modifier = modifier,
@@ -285,8 +285,8 @@ object SLButton {
     fun SLIconButton(
         @DrawableRes iconRes: Int,
         onClick: () -> Unit,
+        contentDescription: String?,
         modifier: Modifier = Modifier,
-        contentDescription: String? = null,
     ) {
         IconButton(
             modifier = modifier
@@ -342,8 +342,8 @@ object SLButton {
     fun SLNoteCircularIconButton(
         @DrawableRes iconRes: Int,
         onClick: () -> Unit,
+        contentDescription: String?,
         modifier: Modifier = Modifier,
-        contentDescription: String? = null,
         enabled: Boolean = true,
     ) {
         IconButton(
@@ -465,7 +465,7 @@ object SLButton {
         onClick: () -> Unit,
         modifier: Modifier = Modifier,
     ) {
-        SLActiveButton( // Надо параметры будет поменять в кнопке выше
+        SLActiveButton(
             text = text,
             onClick = onClick,
             containerColor = SLTheme.colors.primary,
@@ -479,8 +479,8 @@ object SLButton {
     fun SLProductCircularIconButton(
         @DrawableRes iconRes: Int,
         onClick: () -> Unit,
+        contentDescription: String?,
         modifier: Modifier = Modifier,
-        contentDescription: String? = null,
         enabled: Boolean = true,
     ) {
         IconButton(
@@ -622,7 +622,7 @@ object SLButton {
                     enter = fadeIn() + expandVertically(expandFrom = Alignment.Bottom),
                     exit = fadeOut() + shrinkVertically(shrinkTowards = Alignment.Bottom)
                 ) {
-                    // само меню
+                    // Меню
                     Column(
                         Modifier
                             .width(280.dp)
@@ -877,12 +877,15 @@ private fun PreviewSLCircularIconSwitchableButtonLight() {
     PreviewRowContainer(darkTheme = false) {
         SLButton.SLCircularIconSwitchableButton(
             iconRes = R.drawable.ic_minus_24,
-            enabled = false,
-            onClick = {}
+            contentDescription = null,
+            onClick = {},
+            enabled = false
         )
         SLButton.SLCircularIconSwitchableButton(
             iconRes = R.drawable.ic_add_24,
-            onClick = {}
+            contentDescription = null,
+            onClick = {},
+            enabled = false,
         )
     }
 }
@@ -893,12 +896,16 @@ private fun PreviewSLCircularIconSwitchableButtonDark() {
     PreviewRowContainer(darkTheme = true) {
         SLButton.SLCircularIconSwitchableButton(
             iconRes = R.drawable.ic_minus_24,
-            enabled = false,
-            onClick = {}
+            contentDescription = null,
+            onClick = {},
+            enabled = false
+
         )
         SLButton.SLCircularIconSwitchableButton(
             iconRes = R.drawable.ic_add_24,
-            onClick = {}
+            contentDescription = null,
+            onClick = {},
+            enabled = false
         )
     }
 }
@@ -910,7 +917,8 @@ private fun PreviewSlFloatingActionButtonLight() {
     PreviewBoxContainer(darkTheme = false) {
         SLButton.SlFloatingActionButton(
             iconRes = R.drawable.ic_add_24,
-            onClick = {}
+            onClick = {},
+            contentDescription = null
         )
     }
 }
@@ -921,7 +929,8 @@ private fun PreviewSlFloatingActionButtonDark() {
     PreviewBoxContainer(darkTheme = true) {
         SLButton.SlFloatingActionButton(
             iconRes = R.drawable.ic_add_24,
-            onClick = {}
+            onClick = {},
+            contentDescription = null
         )
     }
 }
@@ -933,15 +942,18 @@ private fun PreviewSLIconButtonLight() {
     PreviewRowContainer(darkTheme = false) {
         SLButton.SLIconButton(
             iconRes = R.drawable.ic_search_24,
-            onClick = {}
+            onClick = {},
+            contentDescription = null
         )
         SLButton.SLIconButton(
             iconRes = R.drawable.ic_delete_24,
-            onClick = {}
+            onClick = {},
+            contentDescription = null
         )
         SLButton.SLIconButton(
             iconRes = R.drawable.ic_theme_light_24,
-            onClick = {}
+            onClick = {},
+            contentDescription = null
         )
     }
 }
@@ -952,15 +964,18 @@ private fun PreviewSLIconButtonDark() {
     PreviewRowContainer(darkTheme = true) {
         SLButton.SLIconButton(
             iconRes = R.drawable.ic_search_24,
-            onClick = {}
+            onClick = {},
+            contentDescription = null
         )
         SLButton.SLIconButton(
             iconRes = R.drawable.ic_delete_24,
-            onClick = {}
+            onClick = {},
+            contentDescription = null
         )
         SLButton.SLIconButton(
             iconRes = R.drawable.ic_theme_dark_24,
-            onClick = {}
+            onClick = {},
+            contentDescription = null
         )
     }
 }

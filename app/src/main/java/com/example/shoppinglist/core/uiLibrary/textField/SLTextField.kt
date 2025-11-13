@@ -31,13 +31,17 @@ import com.example.shoppinglist.ui.theme.SLTheme
 
 @UiLibrary
 object SLTextField {
-    /** BaseTextField */
+    /**
+     * BaseTextField
+     * Базовое текстовое поле
+     *
+     * @param colorDetails Цвет рамки и текста label, в зависимости от фокуса и поля ввода
+     * */
     @Composable
     fun SLBaseTextField(
         value: String,
         placeholder: String,
         label: String,
-        // Цвет рамки и текста label, в зависимости от того в фокусе/нет, пустое/нет поле ввода
         colorDetails: TextFieldColorDetails,
         onValueChange: (String) -> Unit,
         modifier: Modifier = Modifier,
@@ -86,7 +90,7 @@ object SLTextField {
                 textStyle = typography.bodyLarge,
                 trailingIcon = trailingIcon,
                 colors = OutlinedTextFieldDefaults.colors(
-                    focusedBorderColor = colors.secondary,
+                    focusedBorderColor = colors.primary,
                     unfocusedBorderColor = if (value.isEmpty()) {
                         colorDetails.emptyUnfocusedBorderColor
                     } else {
@@ -94,7 +98,7 @@ object SLTextField {
                     },
                     focusedContainerColor = Color.Transparent,
                     unfocusedContainerColor = Color.Transparent,
-                    focusedLabelColor = colors.secondary,
+                    focusedLabelColor = colors.primary,
                     unfocusedLabelColor = if (value.isEmpty()) {
                         colorDetails.emptyUnfocusedLabelTextColor
                     } else {
@@ -105,7 +109,7 @@ object SLTextField {
                     } else {
                         colorDetails.notEmptyUnfocusedLabelTextColor
                     },
-                    cursorColor = colors.secondary,
+                    cursorColor = colors.primary,
                     focusedTrailingIconColor = colors.onSurface,
                     unfocusedTrailingIconColor = colors.onSurface,
                     focusedTextColor = colorDetails.focusedTextColor,
@@ -151,18 +155,14 @@ object SLTextField {
     fun SLCountTextField(
         onValueChange: (String) -> Unit,
         modifier: Modifier = Modifier,
-        text: String? = null,
+        text: String
     ) {
-        // Сохраняю состояние только пока нет viewModel
-        var curText by remember { mutableStateOf(text ?: "") }
-
         SLBaseTextField(
             modifier = modifier,
-            value = curText,
+            value = text,
             placeholder = stringResource(R.string.count_placeholder),
             label = stringResource(R.string.count_label),
             onValueChange = { newText ->
-                curText = newText
                 onValueChange(newText)
             },
             colorDetails = TextFieldColorDetails(
@@ -192,7 +192,7 @@ object SLTextField {
         value: String,
         onValueChange: (String) -> Unit,
         modifier: Modifier = Modifier,
-        isError: Boolean = false,
+        isError: Boolean = false
     ) {
         SLBaseTextField(
             modifier = modifier,
@@ -224,20 +224,16 @@ object SLTextField {
     fun SLProductTextField(
         onValueChange: (String) -> Unit,
         modifier: Modifier = Modifier,
-        text: String? = null,
+        text: String
     ) {
-        // Сохраняю состояние только пока нет viewModel
-        var curText by remember { mutableStateOf(text ?: "") }
-
         SLBaseTextField(
             modifier = modifier,
-            value = curText,
+            value = text,
             placeholder = stringResource(
                 R.string.product_placeholder
             ),
             label = stringResource(R.string.product_label),
             onValueChange = { newText ->
-                curText = newText
                 onValueChange(newText)
             },
             colorDetails = TextFieldColorDetails(
@@ -291,18 +287,14 @@ object SLTextField {
     fun SLUnitTextField(
         onValueChange: (String) -> Unit,
         modifier: Modifier = Modifier,
-        text: String? = null,
+        text: String
     ) {
-        // Сохраняю состояние только пока нет viewModel
-        var curText by remember { mutableStateOf(text ?: "") }
-
         SLBaseTextField(
             modifier = modifier,
-            value = curText,
+            value = text,
             placeholder = stringResource(R.string.unit_placeholder),
             label = stringResource(R.string.unit_label),
             onValueChange = { newText ->
-                curText = newText
                 onValueChange(newText)
             },
             colorDetails = TextFieldColorDetails(

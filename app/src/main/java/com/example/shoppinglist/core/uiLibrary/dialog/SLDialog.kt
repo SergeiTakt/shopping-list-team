@@ -124,9 +124,7 @@ object SLDialog {
                     textAlign = TextAlign.Center
                 )
             },
-            onDismissRequest = {
-                onDismissRequest()
-            },
+            onDismissRequest = onDismissRequest,
             confirmButton = {
                 SLButton.SLPrimaryButton(
                     text = stringResource(R.string.delete),
