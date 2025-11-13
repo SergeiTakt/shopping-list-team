@@ -490,7 +490,7 @@ object SLButton {
             colors = IconButtonDefaults.iconButtonColors(
                 containerColor = SLTheme.colors.secondaryContainer,
                 contentColor = SLTheme.colors.onSecondaryContainer,
-                disabledContainerColor = SLTheme.colors.secondaryContainer,
+                disabledContainerColor = SLTheme.colors.onSurface.copy(alpha = 0.12f),
                 disabledContentColor = SLTheme.colors.onSecondaryContainer,
             ),
             onClick = onClick,
@@ -701,6 +701,23 @@ object SLButton {
                 color = if (SLTheme.colors.isDark) SLTheme.colors.secondary else SLTheme.colors.primary,
                 style = SLTheme.typography.labelLarge
             )
+        }
+    }
+
+    @Composable
+    fun SLOverflowMenuButtonInShoppingList(
+        onClick: () -> Unit,
+        modifier: Modifier = Modifier,
+    ) {
+        Box(
+            modifier = modifier
+        ) {
+            IconButton(onClick = onClick) {
+                Icon(
+                    painter = painterResource(R.drawable.ic_menu_24),
+                    contentDescription = stringResource(R.string.more_option)
+                )
+            }
         }
     }
 }
