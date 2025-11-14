@@ -67,8 +67,8 @@ import org.koin.androidx.compose.koinViewModel
 
 @Composable
 fun ProductsScreen(
-    id: Long,
-    onNavigateToShoppingList: () -> Unit,
+    shoppingListId: Long,
+    onBackClick: () -> Unit,
     viewModel: ProductsViewModel = koinViewModel()
 ) {
     val context = LocalContext.current
@@ -82,7 +82,7 @@ fun ProductsScreen(
                         .show()
                 }
 
-                ProductsAction.NavigationBack -> onNavigateToShoppingList()
+                ProductsAction.NavigationBack -> onBackClick()
 
                 ProductsAction.ProductNameError -> {
                     Toast.makeText(
