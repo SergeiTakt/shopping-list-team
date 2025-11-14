@@ -95,11 +95,11 @@ class ShoppingListRepositoryImpl(
     override fun getAllShoppingLists(): Flow<Resource<List<ShoppingList>, Failure>> =
         shopDao.getAllShoppingLists()
             .map { shops ->
-                if (!shops.isNullOrEmpty()) {
-                    Resource.Success(data = shopConverter.map(shops))
-                } else {
-                    Resource.Error(data = emptyList<ShoppingList>(), error = Failure.NotFound as Failure)
-                }
+                Resource.Success(
+                    data = shopConverter.map(
+                        shops ?: emptyList()
+                    )
+                ) as Resource<List<ShoppingList>, Failure>
             }
             .catch { e ->
                 Log.e(DATABASE_TAG, "Ошибка при получении всех списков покупок: ${e.message}", e)
@@ -110,7 +110,7 @@ class ShoppingListRepositoryImpl(
         shopDao.getShoppingListNameById(shoppingListId)
             .map { shopListName ->
                 if (!shopListName.isNullOrEmpty()) {
-                    Resource.Success<String, Failure>(data = shopListName)
+                    Resource.Success(data = shopListName)
                 } else {
                     Resource.Error(error = Failure.NotFound as Failure)
                 }

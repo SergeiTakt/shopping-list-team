@@ -84,16 +84,13 @@ class ProductRepositoryImpl(
     override fun getAllProducts(order: ProductOrder): Flow<Resource<List<Product>, Failure>> =
         productDao.getAllProducts()
             .map { products ->
-                if (!products.isNullOrEmpty()) {
-                    val sortedProducts = when (order) {
-                        ProductOrder.ALPHABET -> products.sortedBy { it.name.lowercase() }
+                val entities = products ?: emptyList()
+                val sortedProducts = when (order) {
+                    ProductOrder.ALPHABET -> entities.sortedBy { it.name.lowercase() }
 
-                        ProductOrder.DEFAULT -> products
-                    }
-                    Resource.Success(data = productConverter.map(sortedProducts))
-                } else {
-                    Resource.Error(data = emptyList<Product>(), error = Failure.NotFound as Failure)
+                    ProductOrder.DEFAULT -> entities
                 }
+                Resource.Success(data = productConverter.map(sortedProducts)) as Resource<List<Product>, Failure>
             }
             .catch { e ->
                 Log.e(DATABASE_TAG, "Ошибка при получении всех продуктов: ${e.message}", e)
