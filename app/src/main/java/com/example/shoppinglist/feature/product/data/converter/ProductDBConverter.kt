@@ -16,6 +16,7 @@ class ProductDBConverter {
                 unit = ProductUnit.entries.getOrNull(product.unit) ?: ProductUnit.PIECE
             ),
             isPurchased = product.isPurchased,
+            createdAt = product.createdAt,
             userOrder = product.userOrder
         )
     }
@@ -28,6 +29,7 @@ class ProductDBConverter {
             quantity = product.quantity.count,
             unit = product.quantity.unit.ordinal,
             isPurchased = product.isPurchased,
+            createdAt = product.createdAt,
             userOrder = product.userOrder
         )
     }

@@ -11,5 +11,5 @@ data class ShoppingListEntity(
     val id: Long,
     val name: String,
     val iconId: Int,
-    val createdAt: Long = System.currentTimeMillis()
+    val createdAt: Long
 )

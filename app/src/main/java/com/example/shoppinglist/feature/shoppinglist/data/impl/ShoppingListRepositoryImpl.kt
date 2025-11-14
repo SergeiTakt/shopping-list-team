@@ -18,7 +18,12 @@ class ShoppingListRepositoryImpl(
 ) : ShoppingListRepository {
     override suspend fun addShoppingList(shoppingList: ShoppingList) {
         try {
-            shopDao.insertShoppingList(shopConverter.map(shoppingList))
+            val toInsert = if (shoppingList.id == 0L) {
+                shoppingList.copy(createdAt = System.currentTimeMillis())
+            } else {
+                shoppingList
+            }
+            shopDao.insertShoppingList(shopConverter.map(toInsert))
         } catch (e: SQLiteException) {
             Log.e(DATABASE_TAG, "Ошибка при вставке списка покупок: ${e.message}", e)
         }
@@ -93,11 +98,11 @@ class ShoppingListRepositoryImpl(
                 if (!shops.isNullOrEmpty()) {
                     Resource.Success(data = shopConverter.map(shops))
                 } else {
-                    Resource.Error(error = Failure.NotFound as Failure)
+                    Resource.Error(data = emptyList<ShoppingList>(), error = Failure.NotFound as Failure)
                 }
             }
-            .catch {
-                Log.e(DATABASE_TAG, "Ошибка при получении всех списков покупок")
+            .catch { e ->
+                Log.e(DATABASE_TAG, "Ошибка при получении всех списков покупок: ${e.message}", e)
                 emit(Resource.Error(error = Failure.BadRequest as Failure))
             }
 
@@ -105,13 +110,13 @@ class ShoppingListRepositoryImpl(
         shopDao.getShoppingListNameById(shoppingListId)
             .map { shopListName ->
                 if (!shopListName.isNullOrEmpty()) {
-                    Resource.Success(data = shopListName)
+                    Resource.Success<String, Failure>(data = shopListName)
                 } else {
                     Resource.Error(error = Failure.NotFound as Failure)
                 }
             }
-            .catch {
-                Log.e(DATABASE_TAG, "Ошибка при получении имени списка покупок")
+            .catch { e ->
+                Log.e(DATABASE_TAG, "Ошибка при получении имени списка покупок: ${e.message}", e)
                 emit(Resource.Error(error = Failure.BadRequest as Failure))
             }
 
