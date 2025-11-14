@@ -10,12 +10,12 @@ import kotlinx.serialization.Serializable
 @Serializable
 data class Product(val shoppingListId: Long)
 
-fun NavGraphBuilder.productsScreen(onNavigateToShoppingList: () -> Unit) {
+fun NavGraphBuilder.productsScreen(onBackToShoppingList: () -> Unit) {
     composable<Product> { navBackStackEntry ->
         val route = navBackStackEntry.toRoute<Product>()
         ProductsScreen(
             shoppingListId = route.shoppingListId,
-            onBackClick = onNavigateToShoppingList
+            onBackClick = onBackToShoppingList
         )
     }
 }
