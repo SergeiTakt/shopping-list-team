@@ -1,4 +1,4 @@
-package com.example.shoppinglist.feature.shoppinglist.model
+package com.example.shoppinglist.feature.shoppinglist.presentation.model
 
 sealed interface ShoppingListEvent {
     data object AddClick : ShoppingListEvent

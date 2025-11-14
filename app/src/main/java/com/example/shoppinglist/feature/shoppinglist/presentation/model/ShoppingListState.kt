@@ -1,9 +1,11 @@
-package com.example.shoppinglist.feature.shoppinglist.model
+package com.example.shoppinglist.feature.shoppinglist.presentation.model
 
 data class ShoppingListState(
+    val isLoading: Boolean = true,
+
     val targetId: Long? = null,
 
-    val shoppingLists: List<ShoppingList> = emptyList(),
+    val shoppingLists: List<ShoppingListUI> = emptyList(),
 
     val isOpenedAddDialog: Boolean = false,
     val newName: String = "",
