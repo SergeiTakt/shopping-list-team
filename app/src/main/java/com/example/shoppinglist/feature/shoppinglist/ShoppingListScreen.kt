@@ -1,4 +1,4 @@
-package com.example.shoppinglist.feature.shoppinglist.presentation
+package com.example.shoppinglist.feature.shoppinglist
 
 import android.widget.Toast
 import androidx.compose.foundation.Image
@@ -22,7 +22,6 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.BottomSheetDefaults
 import androidx.compose.material3.CardDefaults
-import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ElevatedCard
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.ModalBottomSheet
@@ -49,18 +48,17 @@ import androidx.lifecycle.flowWithLifecycle
 import com.example.shoppinglist.R
 import com.example.shoppinglist.core.uiLibrary.buttons.SLButton
 import com.example.shoppinglist.core.uiLibrary.dialog.SLDialog
-import com.example.shoppinglist.feature.shoppinglist.presentation.model.ShoppingListAction
-import com.example.shoppinglist.feature.shoppinglist.presentation.model.ShoppingListEvent
-import com.example.shoppinglist.feature.shoppinglist.presentation.model.ShoppingListState
-import com.example.shoppinglist.feature.shoppinglist.presentation.model.ShoppingListUI
+import com.example.shoppinglist.feature.shoppinglist.model.ShoppingList
+import com.example.shoppinglist.feature.shoppinglist.model.ShoppingListAction
+import com.example.shoppinglist.feature.shoppinglist.model.ShoppingListEvent
+import com.example.shoppinglist.feature.shoppinglist.model.ShoppingListState
 import com.example.shoppinglist.ui.theme.SLTheme
-import org.koin.androidx.compose.koinViewModel
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun ShoppingListScreen(
+    viewModel: ShoppingListViewModel,
     modifier: Modifier = Modifier,
-    viewModel: ShoppingListViewModel = koinViewModel<ShoppingListViewModel>(),
 ) {
     val state = viewModel.state.collectAsStateWithLifecycle().value
     val lifecycle = LocalLifecycleOwner.current.lifecycle
@@ -72,35 +70,20 @@ fun ShoppingListScreen(
             .collect { act ->
                 when (act) {
                     ShoppingListAction.ShowThemeChanged ->
-                        Toast.makeText(
-                            context,
-                            context.getString(R.string.coming_soon), Toast.LENGTH_SHORT
-                        ).show()
+                        Toast.makeText(context,
+                            context.getString(R.string.coming_soon), Toast.LENGTH_SHORT).show()
 
                     ShoppingListAction.ShowItemClick ->
-                        Toast.makeText(
-                            context,
-                            context.getString(R.string.list_element_click), Toast.LENGTH_SHORT
-                        )
+                        Toast.makeText(context,
+                            context.getString(R.string.list_element_click), Toast.LENGTH_SHORT)
                             .show()
 
                     ShoppingListAction.ShowNoElementsToDelete ->
-                        Toast.makeText(
-                            context,
-                            context.getString(R.string.no_elements_to_delete), Toast.LENGTH_SHORT
-                        )
+                        Toast.makeText(context,
+                            context.getString(R.string.no_elements_to_delete), Toast.LENGTH_SHORT)
                             .show()
-
-                    ShoppingListAction.ShowAddError -> {
-                        Toast.makeText(
-                            context,
-                            context.getString(R.string.add_error), Toast.LENGTH_SHORT
-                        )
-                            .show()
-                    }
 
                     null -> {}
-
                 }
             }
     }
@@ -167,13 +150,6 @@ fun ShoppingListScreen(
         modifier = modifier.background(SLTheme.colors.surface),
         contentAlignment = Alignment.Center
     ) {
-        if (state.isLoading) {
-            CircularProgressIndicator(
-                modifier = Modifier.width(64.dp),
-                color = SLTheme.colors.primary,
-            )
-        }
-
         if (state.shoppingLists.isEmpty()) {
             EmptyState()
         } else {
@@ -282,7 +258,7 @@ private fun EmptyState(
 @Composable
 private fun Lists(
     modifier: Modifier = Modifier,
-    content: List<ShoppingListUI>,
+    content: List<ShoppingList>,
     onClickItem: (Long) -> Unit,
     onCopy: (Long) -> Unit,
     onEdit: (Long) -> Unit,
@@ -392,7 +368,7 @@ private fun PreviewShoppingListScreenLight() {
         ShoppingListScreen(
             state = ShoppingListState(
                 shoppingLists = listOf(
-                    ShoppingListUI(
+                    ShoppingList(
                         id = 1,
                         name = "Продукты",
                         icon = R.drawable.ic_minus_24
@@ -405,3 +381,12 @@ private fun PreviewShoppingListScreenLight() {
     }
 }
 
+@Preview(showBackground = true, showSystemUi = true)
+@Composable
+private fun PreviewShoppingListScreen() {
+    SLTheme(darkTheme = false) {
+        ShoppingListScreen(
+            viewModel = ShoppingListViewModel(),
+        )
+    }
+}
