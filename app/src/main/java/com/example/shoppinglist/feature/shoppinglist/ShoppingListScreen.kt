@@ -59,9 +59,8 @@ import org.koin.androidx.compose.koinViewModel
 @Composable
 fun ShoppingListScreen(
     onNavigateToProduct: (Long) -> Unit,
+    viewModel: ShoppingListViewModel = koinViewModel()
 ) {
-    val viewModel: ShoppingListViewModel = koinViewModel()
-
     val state = viewModel.state.collectAsStateWithLifecycle().value
     val lifecycle = LocalLifecycleOwner.current.lifecycle
     val context = LocalContext.current

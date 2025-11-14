@@ -17,7 +17,7 @@ fun AppRoot() {
             startDestination = ShoppingList,
             modifier = Modifier.padding()
         ) {
-            productsScreen { navController.navigateToShoppingList() }
+            productsScreen { navController.popBackStack() }
             shoppingListScreen { id -> navController.navigateToProduct(id) }
         }
     }

@@ -15,7 +15,3 @@ fun NavGraphBuilder.shoppingListScreen(onNavigateToProduct: (Long) -> Unit) {
     }
 }
 
-fun NavController.navigateToShoppingList() {
-    navigate(route = ShoppingList)
-}
-
