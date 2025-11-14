@@ -20,7 +20,15 @@ class ProductRepositoryImpl(
 
     override suspend fun addProduct(product: Product) {
         try {
-            productDao.insertProduct(productConverter.map(product))
+            val toInsert = if (product.id == 0L) {
+                product.copy(
+                    createdAt = System.currentTimeMillis(),
+                    userOrder = System.currentTimeMillis()
+                )
+            } else {
+                product
+            }
+            productDao.insertProduct(productConverter.map(toInsert))
         } catch (e: SQLiteException) {
             Log.e(
                 DATABASE_TAG,
@@ -76,19 +84,16 @@ class ProductRepositoryImpl(
     override fun getAllProducts(order: ProductOrder): Flow<Resource<List<Product>, Failure>> =
         productDao.getAllProducts()
             .map { products ->
-                if (!products.isNullOrEmpty()) {
-                    val sortedProducts = when (order) {
-                        ProductOrder.ALPHABET -> products.sortedBy { it.name.lowercase() }
+                val entities = products ?: emptyList()
+                val sortedProducts = when (order) {
+                    ProductOrder.ALPHABET -> entities.sortedBy { it.name.lowercase() }
 
-                        ProductOrder.DEFAULT -> products
-                    }
-                    Resource.Success(data = productConverter.map(sortedProducts))
-                } else {
-                    Resource.Error(error = Failure.NotFound as Failure)
+                    ProductOrder.DEFAULT -> entities
                 }
+                Resource.Success(data = productConverter.map(sortedProducts)) as Resource<List<Product>, Failure>
             }
-            .catch {
-                Log.e(DATABASE_TAG, "Ошибка при получении всех продуктов")
+            .catch { e ->
+                Log.e(DATABASE_TAG, "Ошибка при получении всех продуктов: ${e.message}", e)
                 emit(Resource.Error(error = Failure.BadRequest as Failure))
             }
 
