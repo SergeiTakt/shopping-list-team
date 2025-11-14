@@ -9,6 +9,7 @@ class ShoppingListDBConverter {
             id = shoppingList.id,
             name = shoppingList.name,
             iconId = shoppingList.iconId,
+            createdAt = shoppingList.createdAt
         )
     }
 
@@ -16,7 +17,8 @@ class ShoppingListDBConverter {
         return ShoppingList(
             id = shoppingList.id,
             name = shoppingList.name,
-            iconId = shoppingList.iconId
+            iconId = shoppingList.iconId,
+            createdAt = shoppingList.createdAt
         )
     }
 

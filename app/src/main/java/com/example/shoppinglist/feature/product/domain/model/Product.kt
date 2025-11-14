@@ -6,5 +6,6 @@ data class Product(
     val name: String,
     val quantity: Quantity = Quantity(count = 1, unit = ProductUnit.PIECE),
     val isPurchased: Boolean = false,
-    val userOrder: Long = System.currentTimeMillis(),
+    val createdAt: Long = 0L,
+    val userOrder: Long = 0L,
 )

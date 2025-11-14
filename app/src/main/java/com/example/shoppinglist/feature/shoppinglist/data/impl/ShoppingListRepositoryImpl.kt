@@ -18,7 +18,12 @@ class ShoppingListRepositoryImpl(
 ) : ShoppingListRepository {
     override suspend fun addShoppingList(shoppingList: ShoppingList) {
         try {
-            shopDao.insertShoppingList(shopConverter.map(shoppingList))
+            val toInsert = if (shoppingList.id == 0L) {
+                shoppingList.copy(createdAt = System.currentTimeMillis())
+            } else {
+                shoppingList
+            }
+            shopDao.insertShoppingList(shopConverter.map(toInsert))
         } catch (e: SQLiteException) {
             Log.e(DATABASE_TAG, "Ошибка при вставке списка покупок: ${e.message}", e)
         }
@@ -90,14 +95,14 @@ class ShoppingListRepositoryImpl(
     override fun getAllShoppingLists(): Flow<Resource<List<ShoppingList>, Failure>> =
         shopDao.getAllShoppingLists()
             .map { shops ->
-                if (!shops.isNullOrEmpty()) {
-                    Resource.Success(data = shopConverter.map(shops))
-                } else {
-                    Resource.Error(error = Failure.NotFound as Failure)
-                }
+                Resource.Success(
+                    data = shopConverter.map(
+                        shops ?: emptyList()
+                    )
+                ) as Resource<List<ShoppingList>, Failure>
             }
-            .catch {
-                Log.e(DATABASE_TAG, "Ошибка при получении всех списков покупок")
+            .catch { e ->
+                Log.e(DATABASE_TAG, "Ошибка при получении всех списков покупок: ${e.message}", e)
                 emit(Resource.Error(error = Failure.BadRequest as Failure))
             }
 
@@ -110,8 +115,8 @@ class ShoppingListRepositoryImpl(
                     Resource.Error(error = Failure.NotFound as Failure)
                 }
             }
-            .catch {
-                Log.e(DATABASE_TAG, "Ошибка при получении имени списка покупок")
+            .catch { e ->
+                Log.e(DATABASE_TAG, "Ошибка при получении имени списка покупок: ${e.message}", e)
                 emit(Resource.Error(error = Failure.BadRequest as Failure))
             }
 
