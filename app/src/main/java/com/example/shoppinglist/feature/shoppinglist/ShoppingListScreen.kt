@@ -53,13 +53,15 @@ import com.example.shoppinglist.feature.shoppinglist.model.ShoppingListAction
 import com.example.shoppinglist.feature.shoppinglist.model.ShoppingListEvent
 import com.example.shoppinglist.feature.shoppinglist.model.ShoppingListState
 import com.example.shoppinglist.ui.theme.SLTheme
+import org.koin.androidx.compose.koinViewModel
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun ShoppingListScreen(
-    viewModel: ShoppingListViewModel,
-    modifier: Modifier = Modifier,
+    onNavigateToProduct: (Long) -> Unit,
 ) {
+    val viewModel: ShoppingListViewModel = koinViewModel()
+
     val state = viewModel.state.collectAsStateWithLifecycle().value
     val lifecycle = LocalLifecycleOwner.current.lifecycle
     val context = LocalContext.current
@@ -73,10 +75,7 @@ fun ShoppingListScreen(
                         Toast.makeText(context,
                             context.getString(R.string.coming_soon), Toast.LENGTH_SHORT).show()
 
-                    ShoppingListAction.ShowItemClick ->
-                        Toast.makeText(context,
-                            context.getString(R.string.list_element_click), Toast.LENGTH_SHORT)
-                            .show()
+                    is ShoppingListAction.ShowItemClick -> onNavigateToProduct(act.id)
 
                     ShoppingListAction.ShowNoElementsToDelete ->
                         Toast.makeText(context,
@@ -128,14 +127,15 @@ fun ShoppingListScreen(
             SLButton.SlFloatingActionButton(
                 iconRes = R.drawable.ic_add_24,
                 onClick = { viewModel.obtainEvent(ShoppingListEvent.AddClick) },
-                contentDescription = null
+                contentDescription = null,
+                modifier = Modifier.padding(bottom = 16.dp)
             )
         }
     ) { innerPadding ->
         ShoppingListScreen(
             state = state,
             onEvent = { event -> viewModel.obtainEvent(event) },
-            modifier = modifier.padding(innerPadding),
+            modifier = Modifier.padding(innerPadding),
         )
     }
 }
@@ -383,10 +383,20 @@ private fun PreviewShoppingListScreenLight() {
 
 @Preview(showBackground = true, showSystemUi = true)
 @Composable
-private fun PreviewShoppingListScreen() {
-    SLTheme(darkTheme = false) {
+private fun PreviewShoppingListScreenDark() {
+    SLTheme(darkTheme = true) {
         ShoppingListScreen(
-            viewModel = ShoppingListViewModel(),
+            state = ShoppingListState(
+                shoppingLists = listOf(
+                    ShoppingList(
+                        id = 1,
+                        name = "Продукты",
+                        icon = R.drawable.ic_minus_24
+                    )
+                ),
+                isOpenedIconPicker = false
+            ),
+            onEvent = {}
         )
     }
 }

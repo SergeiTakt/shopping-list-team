@@ -185,7 +185,7 @@ class ShoppingListViewModel :
     }
 
     private fun itemClick(itemId: Long) {
-        _action.tryEmit(ShoppingListAction.ShowItemClick)
+        _action.tryEmit(ShoppingListAction.ShowItemClick(id = itemId))
     }
 
     private fun deleteAll() {

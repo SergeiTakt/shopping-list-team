@@ -63,11 +63,15 @@ import com.example.shoppinglist.feature.products.presentation.model.ProductsActi
 import com.example.shoppinglist.feature.products.presentation.model.ProductsEvent
 import com.example.shoppinglist.feature.products.presentation.model.ProductsState
 import com.example.shoppinglist.ui.theme.SLTheme
+import org.koin.androidx.compose.koinViewModel
 
 @Composable
 fun ProductsScreen(
-    viewModel: ProductsViewModel,
+    id: Long,
+    onNavigateToShoppingList: () -> Unit,
 ) {
+    val viewModel: ProductsViewModel = koinViewModel()
+
     val context = LocalContext.current
     val state by viewModel.state.collectAsStateWithLifecycle()
 
@@ -79,10 +83,7 @@ fun ProductsScreen(
                         .show()
                 }
 
-                ProductsAction.NavigationBack -> {
-                    Toast.makeText(context, context.getText(R.string.coming_soon), Toast.LENGTH_SHORT)
-                        .show()
-                }
+                ProductsAction.NavigationBack -> onNavigateToShoppingList()
 
                 ProductsAction.ProductNameError -> {
                     Toast.makeText(
@@ -121,7 +122,7 @@ fun ProductsScreen(
         state = state,
         onEvent = { event ->
             viewModel.obtainEvent(event)
-        }
+        },
     )
 }
 
@@ -129,10 +130,10 @@ fun ProductsScreen(
 @Stable
 @Composable
 private fun ProductsScreen(
-    modifier: Modifier = Modifier,
     context: Context,
     state: ProductsState,
-    onEvent: (ProductsEvent) -> Unit
+    onEvent: (ProductsEvent) -> Unit,
+    modifier: Modifier = Modifier
 ) {
     val productBottomSheetState = rememberStandardBottomSheetState(
         initialValue = SheetValue.Hidden,
