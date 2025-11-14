@@ -2,6 +2,6 @@ package com.example.shoppinglist.feature.shoppinglist.model
 
 sealed interface ShoppingListAction {
     data object ShowThemeChanged : ShoppingListAction
-    data object ShowItemClick: ShoppingListAction
+    data class ShowItemClick(val id: Long): ShoppingListAction
     data object ShowNoElementsToDelete: ShoppingListAction
 }
